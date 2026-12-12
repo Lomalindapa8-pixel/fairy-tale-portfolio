@@ -236,6 +236,102 @@
         .timetable-cell:hover {
             background-color: rgba(204, 251, 241, 0.45);
         }
+
+        /* ========================================== */
+        /* 3D FLIP BUSINESS CARD (peemcn25 layout)    */
+        /* ========================================== */
+        .bcard-scene {
+            perspective: 1100px;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 1.72 / 1;
+        }
+        .bcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+        .bcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .bcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            border: 2px solid #134e4a;
+            box-shadow: 6px 6px 0px #134e4a;
+            overflow: hidden;
+        }
+        .bcard-front {
+            background: #134e4a;
+            background-image: radial-gradient(rgba(94, 234, 212, 0.16) 1px, transparent 1px);
+            background-size: 14px 14px;
+            color: #f0fdfa;
+        }
+        .bcard-back {
+            background: #fffdf8;
+            color: #134e4a;
+            transform: rotateY(180deg);
+        }
+        .bcard-keycap {
+            background: #ffffff;
+            color: #134e4a;
+            border: 1.5px solid #0f766e;
+            box-shadow: 0 3px 0 #0f766e;
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bcard-keycap.accent-teal {
+            background: #14b8a6;
+            color: #ffffff;
+            border-color: #0d9488;
+            box-shadow: 0 3px 0 #0f766e;
+        }
+        .bcard-keycap.accent-gold {
+            background: #eab308;
+            color: #134e4a;
+            border-color: #a16207;
+            box-shadow: 0 3px 0 #854d0e;
+        }
+
+        /* Offset Shadow Cards (peemcn25 shop/booking layout) */
+        .studio-card {
+            border: 1.5px solid #134e4a;
+            box-shadow: 5px 5px 0px rgba(19, 78, 74, 0.85);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .studio-card:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0px rgba(19, 78, 74, 0.92);
+        }
+        .studio-card-hot {
+            background: linear-gradient(155deg, #134e4a 0%, #0f766e 100%);
+            color: #ffffff;
+            border: 2px solid #eab308;
+            box-shadow: 6px 6px 0px #eab308;
+        }
+        .studio-btn {
+            border: 1.5px solid #134e4a;
+            box-shadow: 3px 3px 0px #134e4a;
+            transition: all 0.15s ease;
+        }
+        .studio-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #134e4a;
+        }
+        .studio-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px #134e4a;
+        }
     </style>
 </head>
 <body class="relative antialiased selection:bg-turquoise-200 selection:text-turquoise-900">
@@ -283,6 +379,10 @@
                     <button onclick="switchPage('schedule')" data-page="schedule" class="nav-btn px-3.5 py-2 rounded-2xl text-sm font-medium text-teal-800 hover:bg-turquoise-100/80 transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-hourglass-half text-teal-600"></i>
                         <span data-i18n="navSchedule">ตารางเรียน/สอน</span>
+                    </button>
+                    <button onclick="switchPage('contact')" data-page="contact" class="nav-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-teal-900 text-amber-200 border border-amber-400/70 hover:bg-teal-800 transition-all flex items-center gap-1.5 shadow-sm">
+                        <span data-i18n="navBook">BOOK / ติดต่อ</span>
+                        <i class="fa-solid fa-play text-[10px]"></i>
                     </button>
                 </nav>
 
@@ -492,6 +592,41 @@
                     </button>
                 </div>
             </div>
+
+            <!-- ========================================================= -->
+            <!-- HOME SHOP: ช่องโพสต์ขายสินค้า & หนังสือ (peemcn25 layout)  -->
+            <!-- ========================================================= -->
+            <div id="home-shop-section" class="fairy-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-teal-200/80 pb-5">
+                    <div>
+                        <div class="font-mono text-xs font-semibold tracking-wider text-amber-600 uppercase">LOMA_STUDY \ SHOP &amp; BOOKS</div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 mt-1" data-i18n="shopHeading">คลังสินค้า &amp; หนังสือแนะนำ</h2>
+                        <p class="text-sm text-teal-700 mt-1" data-i18n="shopSub">หนังสือ ชีทสรุป และสินค้าจาก LOMA STUDY — กดสั่งซื้อหรือสอบถามได้ทันที</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openProductModal()" class="admin-only btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span data-i18n="btnAddProduct">โพสต์ขายสินค้า / หนังสือ</span>
+                        </button>
+                        <button onclick="switchPage('contact')" class="studio-btn px-4 py-2 rounded-xl bg-white text-teal-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-id-card text-amber-500"></i>
+                            <span data-i18n="btnGoContactCard">นามบัตร &amp; จองคิว</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shop Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="shop-filters">
+                    <button onclick="filterProducts('all')" data-shop-cat="all" class="shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-teal-600 text-white shadow-sm transition-all" data-i18n="filterAll">ทั้งหมด (All)</button>
+                    <button onclick="filterProducts('book')" data-shop-cat="book" class="shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/85 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all" data-i18n="catBook">📚 หนังสือ</button>
+                    <button onclick="filterProducts('sheet')" data-shop-cat="sheet" class="shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/85 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all" data-i18n="catSheet">📝 ชีทสรุป</button>
+                    <button onclick="filterProducts('product')" data-shop-cat="product" class="shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/85 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all" data-i18n="catProduct">🎁 สินค้า</button>
+                    <button onclick="filterProducts('service')" data-shop-cat="service" class="shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/85 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all" data-i18n="catService">✨ คอร์ส / บริการ</button>
+                </div>
+
+                <!-- 3-Column Shop / Packages Grid -->
+                <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2"></div>
+            </div>
         </section>
 
         <!-- ========================================================= -->
@@ -691,14 +826,23 @@
                             </div>
                         </div>
 
-                        <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <div class="pt-2 flex flex-wrap items-center gap-2.5">
                             <span class="text-xs font-medium text-teal-700" data-i18n="contactLabel">ช่องทางส่งสารนกพิราบ:</span>
-                            <button onclick="copyContact('pearwa510516@gmail.com')" class="px-3.5 py-1.5 rounded-full bg-teal-700 text-white text-xs hover:bg-teal-800 transition flex items-center gap-1.5">
+                            <a href="mailto:pearwa510516@gmail.com" class="px-3.5 py-1.5 rounded-full bg-teal-700 text-white text-xs hover:bg-teal-800 transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-envelope"></i> pearwa510516@gmail.com
-                            </button>
-                            <button onclick="showToast(t('toastInstagram'))" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
-                                <i class="fa-brands fa-instagram text-pink-600"></i> @lumina.magic
-                            </button>
+                            </a>
+                            <a href="tel:0800527491" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone text-teal-600"></i> 080-052-7491
+                            </a>
+                            <a href="https://www.instagram.com/loma_16_05/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram text-pink-600"></i> @loma_16_05
+                            </a>
+                            <a href="https://www.facebook.com/search/top?q=LOMA%20STUDY" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-facebook text-blue-600"></i> LOMA STUDY
+                            </a>
+                            <a href="https://www.tiktok.com/@lopapola.08" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-tiktok text-teal-900"></i> @lopapola.08
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -780,6 +924,231 @@
                 <!-- 3. FULL WEEK CARDS OVERVIEW -->
                 <div id="schedule-week-wrapper" class="hidden">
                     <div id="schedule-week-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 6: CONTACT, 3D BUSINESS CARD & BOOKING (peemcn25)    -->
+        <!-- ========================================================= -->
+        <section id="page-contact" class="page-section space-y-6 mt-2">
+            <div class="fairy-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <!-- Section Header (peemcn25 style) -->
+                <div class="border-b-2 border-teal-900/20 pb-5">
+                    <div class="font-mono text-xs font-semibold tracking-widest text-amber-600 uppercase">C:\LOMA_STUDY\BOOKING</div>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-teal-900 tracking-tight mt-1">
+                        LET'S WORK TOGETHER
+                    </h2>
+                    <p class="text-sm sm:text-base text-teal-700 mt-2" data-i18n="contactSub">
+                        จองคิวเรียน/สอน ติดต่อสอบถามงาน หรือสั่งซื้อหนังสือและสินค้า ตอบกลับภายใน 24 ชม.
+                    </p>
+                </div>
+
+                <!-- 2-Column Layout: Left Business Card | Right Booking Form -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- LEFT COLUMN: 3D Flip Business Card + Actions + Social Pills -->
+                    <div class="lg:col-span-5 flex flex-col items-center lg:items-start space-y-5">
+                        <!-- 3D Business Card -->
+                        <div class="bcard-scene">
+                            <div id="bcard-inner" class="bcard-inner is-flipped" onclick="flipBusinessCard()">
+                                <!-- FRONT FACE -->
+                                <div class="bcard-face bcard-front p-5 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <div class="w-8 h-8 rounded-lg bg-white text-teal-900 font-mono font-extrabold text-sm flex items-center justify-center border border-amber-300 shadow-sm relative">
+                                            L
+                                            <span class="w-2 h-2 rounded-sm bg-amber-400 absolute -top-0.5 -right-0.5"></span>
+                                        </div>
+                                        <span class="font-mono text-[10px] tracking-widest uppercase text-turquoise-200">LOMA STUDY / CREATOR</span>
+                                    </div>
+
+                                    <!-- Center Keycap Tiles (2x4 like peemcn25) -->
+                                    <div class="flex flex-col items-center gap-2 my-1">
+                                        <div class="flex gap-2">
+                                            <span class="bcard-keycap w-9 h-9 text-sm">L</span>
+                                            <span class="bcard-keycap w-9 h-9 text-sm">O</span>
+                                            <span class="bcard-keycap w-9 h-9 text-sm">M</span>
+                                            <span class="bcard-keycap w-9 h-9 text-sm">A</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <span class="bcard-keycap w-9 h-9 text-sm">S</span>
+                                            <span class="bcard-keycap w-9 h-9 text-sm">T</span>
+                                            <span class="bcard-keycap accent-teal w-9 h-9 text-sm">U</span>
+                                            <span class="bcard-keycap accent-gold w-9 h-9 text-sm">D</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-end justify-between">
+                                        <div>
+                                            <div class="font-bold text-sm text-white leading-tight">แพรวา · LOMA STUDY</div>
+                                            <div class="font-mono text-[10px] text-turquoise-200 mt-0.5">study · books · design · shop</div>
+                                        </div>
+                                        <span class="font-mono text-[10px] font-bold text-amber-300 tracking-wider">TAP ↻</span>
+                                    </div>
+                                </div>
+
+                                <!-- BACK FACE (Clickable Links + QR Code) -->
+                                <div class="bcard-face bcard-back p-4 flex items-center gap-3">
+                                    <!-- Left Contact Links -->
+                                    <div class="flex-1 min-w-0 space-y-1.5 text-[11px] sm:text-xs pr-2 border-r border-dashed border-teal-900/25">
+                                        <div class="flex items-start justify-between gap-1.5">
+                                            <span class="font-mono text-[10px] text-teal-600 font-semibold shrink-0 pt-0.5">EMAIL</span>
+                                            <a href="mailto:pearwa510516@gmail.com" onclick="event.stopPropagation()" class="font-medium text-teal-950 underline decoration-teal-400 hover:text-teal-600 truncate text-right" title="pearwa510516@gmail.com">
+                                                pearwa510516@gmail.com
+                                            </a>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1.5">
+                                            <span class="font-mono text-[10px] text-teal-600 font-semibold shrink-0">TEL</span>
+                                            <a href="tel:0800527491" onclick="event.stopPropagation()" class="font-medium text-teal-950 underline decoration-teal-400 hover:text-teal-600">
+                                                080-052-7491
+                                            </a>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1.5">
+                                            <span class="font-mono text-[10px] text-teal-600 font-semibold shrink-0">IG</span>
+                                            <a href="https://www.instagram.com/loma_16_05/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium text-teal-950 underline decoration-teal-400 hover:text-pink-600 truncate">
+                                                @loma_16_05
+                                            </a>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1.5">
+                                            <span class="font-mono text-[10px] text-teal-600 font-semibold shrink-0">FB</span>
+                                            <a href="https://www.facebook.com/search/top?q=LOMA%20STUDY" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium text-teal-950 underline decoration-teal-400 hover:text-blue-600 truncate">
+                                                LOMA STUDY
+                                            </a>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1.5">
+                                            <span class="font-mono text-[10px] text-teal-600 font-semibold shrink-0">TIKTOK</span>
+                                            <a href="https://www.tiktok.com/@lopapola.08" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium text-teal-950 underline decoration-teal-400 hover:text-teal-600 truncate">
+                                                @lopapola.08
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right QR Code -->
+                                    <div class="w-24 shrink-0 flex flex-col items-center text-center" onclick="event.stopPropagation()">
+                                        <div class="p-1 bg-white border border-teal-900 rounded-md">
+                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=134e4a&bgcolor=ffffff&data=https://lomalindapa8-pixel.github.io/fairy-tale-portfolio/%23contact" alt="QR Code" class="w-20 h-20 block">
+                                        </div>
+                                        <div class="font-mono text-[9px] font-bold text-amber-600 tracking-widest mt-1.5">SCAN ME</div>
+                                        <div class="font-mono text-[8.5px] font-bold text-teal-900 leading-tight mt-0.5">LOMA STUDY</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Action Buttons (Exact peemcn25 structure) -->
+                        <div class="w-full max-w-[380px] space-y-2.5">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="flipBusinessCard()" class="studio-btn bg-white text-teal-900 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span data-i18n="btnFlipCard">พลิกบัตร</span>
+                                </button>
+                                <button onclick="openPresentCardModal()" class="studio-btn bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span data-i18n="btnShowClient">โชว์ให้ลูกค้า</span>
+                                </button>
+                            </div>
+                            <button onclick="downloadVCard()" class="studio-btn w-full bg-amber-50 hover:bg-amber-100 text-teal-950 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-download text-teal-700"></i>
+                                <span data-i18n="btnSaveVCard">บันทึกรายชื่อ (.vcf)</span>
+                            </button>
+                        </div>
+
+                        <!-- SOCIAL Direct Links Block -->
+                        <div class="w-full max-w-[380px] border-t border-b border-dashed border-teal-900/25 py-4 space-y-2.5">
+                            <div class="font-mono text-[11px] font-semibold tracking-widest text-teal-600 uppercase">SOCIAL &amp; DIRECT LINKS</div>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.facebook.com/search/top?q=LOMA%20STUDY" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-blue-50 text-teal-900 border border-teal-900/60 font-mono text-[11px] font-semibold transition flex items-center gap-1">
+                                    FACEBOOK <span>↗</span>
+                                </a>
+                                <a href="https://www.instagram.com/loma_16_05/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-pink-50 text-teal-900 border border-teal-900/60 font-mono text-[11px] font-semibold transition flex items-center gap-1">
+                                    INSTAGRAM <span>↗</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@lopapola.08" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-turquoise-50 text-teal-900 border border-teal-900/60 font-mono text-[11px] font-semibold transition flex items-center gap-1">
+                                    TIKTOK <span>↗</span>
+                                </a>
+                                <a href="mailto:pearwa510516@gmail.com" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-amber-50 text-teal-900 border border-teal-900/60 font-mono text-[11px] font-semibold transition flex items-center gap-1">
+                                    EMAIL <span>↗</span>
+                                </a>
+                                <a href="tel:0800527491" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-emerald-50 text-teal-900 border border-teal-900/60 font-mono text-[11px] font-semibold transition flex items-center gap-1">
+                                    CALL 080-052-7491 <span>↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Booking / Work Inquiry / Product Order Form -->
+                    <div class="lg:col-span-7">
+                        <div class="studio-card bg-white/95 rounded-2xl p-6 sm:p-7 space-y-5">
+                            <div>
+                                <h3 class="text-xl font-bold text-teal-950 flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar-check text-teal-600"></i>
+                                    <span data-i18n="bookFormTitle">จองคิว / สอบถามงาน / สั่งซื้อสินค้า</span>
+                                </h3>
+                                <p class="text-xs sm:text-sm text-teal-700 mt-1" data-i18n="bookFormSub">
+                                    กรอกข้อมูลแล้วกดส่ง ข้อความจะถึงแอดมินทันที ตอบกลับภายใน 24 ชม.
+                                </p>
+                            </div>
+
+                            <form id="booking-form" onsubmit="submitInquiryForm(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-teal-900 mb-1.5" data-i18n="bookNameLabel">ชื่อ *</label>
+                                        <input type="text" id="book-name" required class="w-full rounded-xl border border-teal-900/40 bg-turquoise-50/30 p-2.5 text-sm focus:outline-none focus:border-teal-600 focus:bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-teal-900 mb-1.5" data-i18n="bookContactLabel">LINE ID / เบอร์ / อีเมล *</label>
+                                        <input type="text" id="book-contact" required class="w-full rounded-xl border border-teal-900/40 bg-turquoise-50/30 p-2.5 text-sm focus:outline-none focus:border-teal-600 focus:bg-white">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-teal-900 mb-1.5" data-i18n="bookTypeLabel">ประเภทการติดต่อ</label>
+                                        <select id="book-type" class="w-full rounded-xl border border-teal-900/40 bg-white p-2.5 text-sm focus:outline-none focus:border-teal-600">
+                                            <option value="booking">📅 จองคิวเรียน / สอน (Booking)</option>
+                                            <option value="work">💼 ติดต่อสอบถามงาน (Work Inquiry)</option>
+                                            <option value="order">🛍️ สั่งซื้อสินค้า / หนังสือ (Order)</option>
+                                            <option value="other">✨ อื่นๆ / สอบถามทั่วไป (Other)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-teal-900 mb-1.5" data-i18n="bookDateLabel">วันที่ต้องการ</label>
+                                        <input type="date" id="book-date" class="w-full rounded-xl border border-teal-900/40 bg-turquoise-50/30 p-2.5 text-sm focus:outline-none focus:border-teal-600 focus:bg-white">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-teal-900 mb-1.5" data-i18n="bookItemLabel">สินค้า / หนังสือ / หัวข้อที่สนใจ (ถ้ามี)</label>
+                                    <input type="text" id="book-item" placeholder="เช่น หนังสือสรุปคณิต, คอร์สติวส่วนตัว..." class="w-full rounded-xl border border-teal-900/40 bg-turquoise-50/30 p-2.5 text-sm focus:outline-none focus:border-teal-600 focus:bg-white">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-teal-900 mb-1.5" data-i18n="bookMsgLabel">รายละเอียดเพิ่มเติม</label>
+                                    <textarea id="book-message" rows="4" required placeholder="เช่น จำนวนเล่ม ที่อยู่จัดส่ง ช่วงเวลาที่สะดวก หรือรายละเอียดงานที่ต้องการ..." class="w-full rounded-xl border border-teal-900/40 bg-turquoise-50/30 p-2.5 text-sm focus:outline-none focus:border-teal-600 focus:bg-white"></textarea>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                    <button type="submit" id="btn-book-submit" class="studio-btn bg-teal-600 hover:bg-teal-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
+                                        <i class="fa-solid fa-play text-xs"></i>
+                                        <span data-i18n="btnSendBooking">ส่งข้อความ</span>
+                                    </button>
+                                    <span id="book-status-msg" class="text-xs font-medium text-emerald-700 hidden"></span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN-ONLY INBOX: Incoming Bookings, Work Inquiries & Orders -->
+                <div class="admin-only pt-6 border-t-2 border-dashed border-teal-900/20 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="font-mono text-xs font-semibold uppercase text-amber-600">ADMIN INBOX • PRIVATE</div>
+                            <h3 class="font-serif text-2xl font-bold text-teal-900" data-i18n="inboxHeading">กล่องข้อความจองคิว &amp; คำสั่งซื้อทั้งหมด</h3>
+                        </div>
+                        <span id="inbox-count-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">0 รายการ</span>
+                    </div>
+                    <div id="admin-inquiries-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
             </div>
         </section>
@@ -1131,6 +1500,155 @@
         </div>
     </div>
 
+    <!-- 6. PRESENTATION MODE OVERLAY FOR BUSINESS CARD (โชว์ให้ลูกค้า) -->
+    <div id="modal-present-card" onclick="if(event.target === this) closeModal('modal-present-card')" class="fixed inset-0 z-50 hidden bg-teal-950/90 backdrop-blur-md flex flex-col items-center justify-center p-4 gap-6">
+        <button onclick="closeModal('modal-present-card')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="bcard-scene" style="max-width: 480px;">
+            <div id="present-bcard-inner" class="bcard-inner is-flipped" onclick="flipPresentCard()">
+                <div class="bcard-face bcard-front p-6 flex flex-col justify-between" style="box-shadow: 10px 10px 0px #eab308;">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-lg bg-white text-teal-900 font-mono font-extrabold text-base flex items-center justify-center border border-amber-300 relative">
+                            L
+                            <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 absolute -top-0.5 -right-0.5"></span>
+                        </div>
+                        <span class="font-mono text-xs tracking-widest uppercase text-turquoise-200">LOMA STUDY / CREATOR</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2.5">
+                        <div class="flex gap-2.5">
+                            <span class="bcard-keycap w-11 h-11 text-base">L</span>
+                            <span class="bcard-keycap w-11 h-11 text-base">O</span>
+                            <span class="bcard-keycap w-11 h-11 text-base">M</span>
+                            <span class="bcard-keycap w-11 h-11 text-base">A</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="bcard-keycap w-11 h-11 text-base">S</span>
+                            <span class="bcard-keycap w-11 h-11 text-base">T</span>
+                            <span class="bcard-keycap accent-teal w-11 h-11 text-base">U</span>
+                            <span class="bcard-keycap accent-gold w-11 h-11 text-base">D</span>
+                        </div>
+                    </div>
+                    <div class="flex items-end justify-between">
+                        <div>
+                            <div class="font-bold text-base text-white">แพรวา · LOMA STUDY</div>
+                            <div class="font-mono text-xs text-turquoise-200">study · books · design · shop</div>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-amber-300">TAP ↻</span>
+                    </div>
+                </div>
+                <div class="bcard-face bcard-back p-6 flex items-center gap-4" style="box-shadow: 10px 10px 0px #14b8a6;">
+                    <div class="flex-1 min-w-0 space-y-2 text-xs sm:text-sm pr-3 border-r border-dashed border-teal-900/25">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-teal-600 font-semibold">EMAIL</span>
+                            <a href="mailto:pearwa510516@gmail.com" onclick="event.stopPropagation()" class="font-medium underline truncate">pearwa510516@gmail.com</a>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-teal-600 font-semibold">TEL</span>
+                            <a href="tel:0800527491" onclick="event.stopPropagation()" class="font-medium underline">080-052-7491</a>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-teal-600 font-semibold">IG</span>
+                            <a href="https://www.instagram.com/loma_16_05/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium underline">@loma_16_05</a>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-teal-600 font-semibold">FB</span>
+                            <a href="https://www.facebook.com/search/top?q=LOMA%20STUDY" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium underline">LOMA STUDY</a>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-teal-600 font-semibold">TIKTOK</span>
+                            <a href="https://www.tiktok.com/@lopapola.08" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium underline">@lopapola.08</a>
+                        </div>
+                    </div>
+                    <div class="w-28 shrink-0 flex flex-col items-center text-center" onclick="event.stopPropagation()">
+                        <div class="p-1.5 bg-white border border-teal-900 rounded-lg">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=134e4a&bgcolor=ffffff&data=https://lomalindapa8-pixel.github.io/fairy-tale-portfolio/%23contact" alt="QR Code" class="w-24 h-24 block">
+                        </div>
+                        <div class="font-mono text-[10px] font-bold text-amber-600 tracking-widest mt-1.5">SCAN ME</div>
+                        <div class="font-mono text-[9px] font-bold text-teal-900">LOMA STUDY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="flipPresentCard()" class="px-5 py-2.5 rounded-xl bg-white text-teal-900 font-semibold text-sm flex items-center gap-2 shadow-lg hover:bg-turquoise-50 transition">
+                <i class="fa-solid fa-rotate"></i> <span data-i18n="btnFlipCard">พลิกบัตร</span>
+            </button>
+            <button onclick="downloadVCard()" class="px-5 py-2.5 rounded-xl bg-amber-400 text-teal-950 font-semibold text-sm flex items-center gap-2 shadow-lg hover:bg-amber-300 transition">
+                <i class="fa-solid fa-download"></i> <span data-i18n="btnSaveVCard">บันทึกรายชื่อ (.vcf)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 7. ADD / EDIT SHOP PRODUCT / BOOK MODAL (ADMIN ONLY) -->
+    <div id="modal-product" onclick="if(event.target === this) closeModal('modal-product')" class="fixed inset-0 z-50 hidden bg-teal-950/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="fairy-card bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 my-auto">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <h3 id="modal-prod-heading" class="font-serif text-xl font-bold text-teal-900" data-i18n="modalProdAddTitle">โพสต์ขายสินค้า / หนังสือใหม่</h3>
+                <button onclick="closeModal('modal-product')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <input type="hidden" id="prod-edit-id" value="">
+            <input type="hidden" id="prod-image-data" value="">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelProdTitle">ชื่อสินค้า / หนังสือ *</label>
+                    <input type="text" id="prod-title" placeholder="เช่น หนังสือสรุปเนื้อหา LOMA STUDY เล่ม 1" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelCategory">หมวดหมู่</label>
+                        <select id="prod-category" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="book">📚 หนังสือ</option>
+                            <option value="sheet">📝 ชีทสรุป</option>
+                            <option value="product">🎁 สินค้า</option>
+                            <option value="service">✨ คอร์ส/บริการ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelProdPrice">ราคา *</label>
+                        <input type="text" id="prod-price" placeholder="฿290" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelIcon">ไอคอน</label>
+                        <select id="prod-icon" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="📖">📖 Book</option>
+                            <option value="📝">📝 Sheet</option>
+                            <option value="🎁">🎁 Gift</option>
+                            <option value="✨">✨ Magic</option>
+                            <option value="🎓">🎓 Course</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelProdImage">รูปภาพสินค้า / หน้าปกหนังสือ (ไม่บังคับ)</label>
+                    <div class="flex items-center gap-3">
+                        <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-turquoise-50 hover:bg-turquoise-100 text-teal-800 border border-teal-200 text-xs font-medium flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i> <span data-i18n="btnChooseImage">เลือกรูปภาพ</span>
+                            <input type="file" id="prod-image-input" accept="image/*" class="hidden" onchange="handleProductImageSelect(event)">
+                        </label>
+                        <span id="prod-image-status" class="text-xs text-teal-600">ยังไม่ได้เลือกรูป</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelProdDesc">คำอธิบายสินค้า / หนังสือ</label>
+                    <textarea id="prod-desc" rows="2" placeholder="รายละเอียดสั้นๆ ของหนังสือหรือสินค้า..." class="w-full rounded-xl border border-teal-200 p-2.5 text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelProdFeatures">จุดเด่น (แยกแต่ละข้อด้วยการขึ้นบรรทัดใหม่ สูงสุด 5 ข้อ)</label>
+                    <textarea id="prod-features" rows="3" placeholder="พิมพ์สี่สีทั้งเล่ม อ่านเข้าใจง่าย&#10;แถมไฟล์สรุป PDF&#10;จัดส่งฟรีทั่วประเทศ" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm"></textarea>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-medium text-teal-900 cursor-pointer">
+                    <input type="checkbox" id="prod-featured" class="rounded border-teal-300 text-teal-600">
+                    <span data-i18n="labelProdFeatured">ติดป้าย "แนะนำ" (การ์ดสีเข้มเด่นพิเศษ)</span>
+                </label>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-product')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50" data-i18n="btnCancel">ยกเลิก</button>
+                <button onclick="saveProductItem()" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium" data-i18n="btnSave">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Firebase Modular SDK + Application Logic -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
@@ -1177,7 +1695,11 @@
         let dbProjectsLoaded = false;
         let dbMemoriesLoaded = false;
         let dbScheduleLoaded = false;
+        let dbProductsLoaded = false;
         let hasSeededDefaults = false;
+        let inquiriesUnsubscribe = null;
+        let shopFilter = 'all';
+        let adminInquiries = [];
 
         // ==========================================
         // 1. BILINGUAL DICTIONARY (TH / EN)
@@ -1193,6 +1715,58 @@
                 navMemory: 'ความทรงจำ',
                 navAbout: 'เกี่ยวกับฉัน',
                 navSchedule: 'ตารางเรียน/สอน',
+                navBook: 'BOOK / ติดต่อ',
+                shopHeading: 'คลังสินค้า & หนังสือแนะนำ',
+                shopSub: 'หนังสือ ชีทสรุป และสินค้าจาก LOMA STUDY — กดสั่งซื้อหรือสอบถามได้ทันที',
+                btnAddProduct: 'โพสต์ขายสินค้า / หนังสือ',
+                btnGoContactCard: 'นามบัตร & จองคิว',
+                catBook: '📚 หนังสือ',
+                catSheet: '📝 ชีทสรุป',
+                catProduct: '🎁 สินค้า',
+                catService: '✨ คอร์ส / บริการ',
+                featuredBadge: 'แนะนำ',
+                btnOrderNow: 'สั่งซื้อ / สอบถาม',
+                emptyShop: 'ยังไม่มีสินค้าหรือหนังสือในหมวดหมู่นี้',
+                contactSub: 'จองคิวเรียน/สอน ติดต่อสอบถามงาน หรือสั่งซื้อหนังสือและสินค้า ตอบกลับภายใน 24 ชม.',
+                btnFlipCard: 'พลิกบัตร',
+                btnShowClient: 'โชว์ให้ลูกค้า',
+                btnSaveVCard: 'บันทึกรายชื่อ (.vcf)',
+                bookFormTitle: 'จองคิว / สอบถามงาน / สั่งซื้อสินค้า',
+                bookFormSub: 'กรอกข้อมูลแล้วกดส่ง ข้อความจะถึงแอดมินทันที ตอบกลับภายใน 24 ชม.',
+                bookNameLabel: 'ชื่อ *',
+                bookContactLabel: 'LINE ID / เบอร์ / อีเมล *',
+                bookTypeLabel: 'ประเภทการติดต่อ',
+                bookDateLabel: 'วันที่ต้องการ',
+                bookItemLabel: 'สินค้า / หนังสือ / หัวข้อที่สนใจ (ถ้ามี)',
+                bookMsgLabel: 'รายละเอียดเพิ่มเติม',
+                btnSendBooking: 'ส่งข้อความ',
+                inboxHeading: 'กล่องข้อความจองคิว & คำสั่งซื้อทั้งหมด',
+                inboxEmpty: 'ยังไม่มีข้อความจองคิวหรือคำสั่งซื้อเข้ามา',
+                modalProdAddTitle: 'โพสต์ขายสินค้า / หนังสือใหม่',
+                modalProdEditTitle: 'แก้ไขโพสต์สินค้า / หนังสือ',
+                labelProdTitle: 'ชื่อสินค้า / หนังสือ *',
+                labelProdPrice: 'ราคา *',
+                labelProdImage: 'รูปภาพสินค้า / หน้าปกหนังสือ (ไม่บังคับ)',
+                btnChooseImage: 'เลือกรูปภาพ',
+                labelProdDesc: 'คำอธิบายสินค้า / หนังสือ',
+                labelProdFeatures: 'จุดเด่น (แยกแต่ละข้อด้วยการขึ้นบรรทัดใหม่ สูงสุด 5 ข้อ)',
+                labelProdFeatured: 'ติดป้าย "แนะนำ" (การ์ดสีเข้มเด่นพิเศษ)',
+                toastProdAdded: 'โพสต์ขายสินค้า/หนังสือขึ้นฐานข้อมูลเรียบร้อย!',
+                toastProdUpdated: 'อัปเดตโพสต์สินค้าเรียบร้อย!',
+                toastProdDeleted: 'ลบโพสต์สินค้าออกจากฐานข้อมูลแล้ว',
+                toastProdNeedFields: 'กรุณาระบุชื่อสินค้าและราคาก่อนบันทึก',
+                toastBookingSent: 'ส่งข้อความเรียบร้อยแล้ว! แอดมินจะติดต่อกลับภายใน 24 ชม. ✨',
+                toastBookingErr: 'ส่งข้อความไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
+                toastVCardSaved: 'ดาวน์โหลดไฟล์นามบัตร LOMA_STUDY.vcf แล้ว!',
+                toastStatusUpdated: 'อัปเดตสถานะคำขอแล้ว',
+                toastInquiryDeleted: 'ลบข้อความแล้ว',
+                statusPending: 'รอดำเนินการ',
+                statusConfirmed: 'ยืนยันแล้ว',
+                statusCompleted: 'เสร็จสิ้น',
+                typeBooking: '📅 จองคิว',
+                typeWork: '💼 ติดต่องาน',
+                typeOrder: '🛍️ สั่งซื้อสินค้า',
+                typeOther: '✨ อื่นๆ',
                 btnAdminLogin: 'แอดมิน',
                 btnLogout: 'ออก',
                 adminBanner: 'เข้าสู่ระบบแอดมินแล้ว:',
@@ -1353,6 +1927,58 @@
                 navMemory: 'Memories',
                 navAbout: 'About Me',
                 navSchedule: 'Schedule',
+                navBook: 'BOOK / CONTACT',
+                shopHeading: 'Shop & Recommended Books',
+                shopSub: 'Books, study sheets & products by LOMA STUDY — order or inquire directly',
+                btnAddProduct: 'Post Product / Book',
+                btnGoContactCard: 'Business Card & Book',
+                catBook: '📚 Books',
+                catSheet: '📝 Study Sheets',
+                catProduct: '🎁 Products',
+                catService: '✨ Courses / Services',
+                featuredBadge: 'FEATURED',
+                btnOrderNow: 'Order / Inquire',
+                emptyShop: 'No products or books in this category yet.',
+                contactSub: 'Book a class, inquire about work, or order books & products. Reply within 24 hrs.',
+                btnFlipCard: 'Flip Card',
+                btnShowClient: 'Show Client',
+                btnSaveVCard: 'Save Contact (.vcf)',
+                bookFormTitle: 'Booking / Work Inquiry / Product Order',
+                bookFormSub: 'Fill out the form below — your message reaches the admin immediately.',
+                bookNameLabel: 'Name *',
+                bookContactLabel: 'LINE ID / Phone / Email *',
+                bookTypeLabel: 'Inquiry Type',
+                bookDateLabel: 'Preferred Date',
+                bookItemLabel: 'Product / Book / Topic (optional)',
+                bookMsgLabel: 'Additional Details',
+                btnSendBooking: 'Send Message',
+                inboxHeading: 'Incoming Bookings & Orders Inbox',
+                inboxEmpty: 'No incoming bookings or orders yet.',
+                modalProdAddTitle: 'Post New Product / Book',
+                modalProdEditTitle: 'Edit Product / Book',
+                labelProdTitle: 'Product / Book Title *',
+                labelProdPrice: 'Price *',
+                labelProdImage: 'Cover / Product Image (optional)',
+                btnChooseImage: 'Choose Image',
+                labelProdDesc: 'Description',
+                labelProdFeatures: 'Highlights (one per line, up to 5)',
+                labelProdFeatured: 'Highlight as "Featured" (dark accent card)',
+                toastProdAdded: 'Product / Book posted to Firestore!',
+                toastProdUpdated: 'Product updated!',
+                toastProdDeleted: 'Product deleted from Firestore.',
+                toastProdNeedFields: 'Please enter both title and price.',
+                toastBookingSent: 'Message sent! We will reply within 24 hours ✨',
+                toastBookingErr: 'Failed to send message. Please try again.',
+                toastVCardSaved: 'Downloaded LOMA_STUDY.vcf contact card!',
+                toastStatusUpdated: 'Inquiry status updated.',
+                toastInquiryDeleted: 'Inquiry removed.',
+                statusPending: 'Pending',
+                statusConfirmed: 'Confirmed',
+                statusCompleted: 'Completed',
+                typeBooking: '📅 Booking',
+                typeWork: '💼 Work Inquiry',
+                typeOrder: '🛍️ Order',
+                typeOther: '✨ Other',
                 btnAdminLogin: 'Admin',
                 btnLogout: 'Logout',
                 adminBanner: 'Signed in as Admin:',
@@ -1547,6 +2173,8 @@
             renderAbout();
             renderDayTabs();
             renderScheduleAll();
+            renderShop();
+            renderAdminInquiries();
 
             if (!document.getElementById('modal-grimoire').classList.contains('hidden')) {
                 renderGrimoirePage();
@@ -1721,6 +2349,44 @@
                 { id: 'default-s6', day: 'Friday', time: '13:00 - 15:00', subject: { th: 'สัมมนาการออกแบบประสบการณ์ผู้ใช้', en: 'UX Design Seminar' }, type: 'เรียน', location: { th: 'หอประชุมแก้วผลึก', en: 'Crystal Auditorium' }, createdAt: 1700000006000 },
                 { id: 'default-s7', day: 'Saturday', time: '10:00 - 12:00', subject: { th: 'คลาสพิเศษ: สร้างเว็บไซต์พอร์ตโฟลิโอ', en: 'Special Class: Portfolio Website' }, type: 'สอน', location: 'Online Zoom', createdAt: 1700000007000 },
                 { id: 'default-s8', day: 'Sunday', time: '15:00 - 17:00', subject: { th: 'พักผ่อน & อัปเดตสมุดบันทึกความทรงจำ', en: 'Rest & Update Memory Grimoire' }, type: 'ภารกิจ', location: { th: 'สวนพฤกษาแห่งความฝัน', en: 'Dream Botanical Garden' }, createdAt: 1700000008000 }
+            ],
+            products: [
+                {
+                    id: 'default-prod1',
+                    title: { th: 'ชุดหนังสือสรุป LOMA STUDY (Complete Set)', en: 'LOMA STUDY Complete Book Set' },
+                    category: 'book',
+                    price: '฿390',
+                    icon: '📖',
+                    imageDataUrl: '',
+                    desc: { th: 'หนังสือสรุปเนื้อหาแบบเข้าใจง่าย พิมพ์สีทั้งเล่ม พร้อมแบบฝึกหัดและเฉลยละเอียด', en: 'Full-color study guide book set with clear summaries, exercises, and detailed solutions.' },
+                    features: ['พิมพ์สี่สีทั้งเล่ม กระดาษถนอมสายตา', 'แถมไฟล์ PDF + โน้ตสรุปสูตรลัด', 'ส่งฟรีทั่วประเทศ พร้อมของแถมพิเศษ'],
+                    featured: true,
+                    createdAt: 1700000003000
+                },
+                {
+                    id: 'default-prod2',
+                    title: { th: 'ชีทสรุปเตรียมสอบ (PDF / พิมพ์สี)', en: 'Exam Prep Summary Sheet (PDF / Print)' },
+                    category: 'sheet',
+                    price: '฿159',
+                    icon: '📝',
+                    imageDataUrl: '',
+                    desc: { th: 'สรุปใจความสำคัญและทริคจำไว อ่านทบทวนก่อนสอบได้ทันที', en: 'Concise key takeaways and memory tricks for fast exam review.' },
+                    features: ['ไฟล์ PDF ความละเอียดสูง อ่านบน iPad ได้', 'ไฮไลต์จุดออกสอบบ่อยครบทุกบท', 'รับไฟล์ได้ทันทีหลังยืนยันการสั่งซื้อ'],
+                    featured: false,
+                    createdAt: 1700000002000
+                },
+                {
+                    id: 'default-prod3',
+                    title: { th: 'คลาสติวส่วนตัว / ติดต่องานออกแบบ', en: '1-on-1 Tutoring / Design Commission' },
+                    category: 'service',
+                    price: 'เริ่มต้น ฿350',
+                    icon: '✨',
+                    imageDataUrl: '',
+                    desc: { th: 'จองคิวเรียนตัวต่อตัวออนไลน์ หรือติดต่อสอบถามงานออกแบบและโปรเจกต์', en: 'Book private online tutoring sessions or inquire about design & web projects.' },
+                    features: ['เลือกวันและเวลาที่สะดวกได้เอง', 'มีเอกสารประกอบการเรียนให้ฟรี', 'ปรึกษาและสอบถามเพิ่มเติมได้ตลอด'],
+                    featured: false,
+                    createdAt: 1700000001000
+                }
             ]
         };
 
@@ -1749,6 +2415,24 @@
             renderProjects();
             renderMemories();
             renderScheduleAll();
+            renderShop();
+            setupAdminInquiriesListener();
+        }
+
+        function setupAdminInquiriesListener() {
+            if (inquiriesUnsubscribe) {
+                inquiriesUnsubscribe();
+                inquiriesUnsubscribe = null;
+            }
+            if (!isAdminUser) {
+                adminInquiries = [];
+                renderAdminInquiries();
+                return;
+            }
+            inquiriesUnsubscribe = onSnapshot(query(collection(db, 'inquiries'), orderBy('createdAt', 'desc')), (snap) => {
+                adminInquiries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAdminInquiries();
+            }, (err) => console.warn('Inquiries listener error:', err));
         }
 
         async function seedInitialFirestoreDataIfNeeded() {
@@ -1785,6 +2469,12 @@
                     for (const s of defaultData.schedule) {
                         const { id, ...payload } = s;
                         await addDoc(collection(db, 'schedule'), { ...payload, updatedAt: Date.now() });
+                    }
+                }
+                if (dbProductsLoaded && appData.products.every(p => String(p.id).startsWith('default-'))) {
+                    for (const p of defaultData.products) {
+                        const { id, ...payload } = p;
+                        await addDoc(collection(db, 'products'), { ...payload, updatedAt: Date.now() });
                     }
                 }
             } catch (err) {
@@ -1854,6 +2544,18 @@
                 renderScheduleAll();
                 if (isAdminUser) seedInitialFirestoreDataIfNeeded();
             }, (err) => console.warn('Schedule listener error:', err));
+
+            // 6. Products / Books collection
+            onSnapshot(query(collection(db, 'products'), orderBy('createdAt', 'desc')), (snap) => {
+                dbProductsLoaded = true;
+                if (!snap.empty) {
+                    appData.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                } else if (dbHasStatus) {
+                    appData.products = [];
+                }
+                renderShop();
+                if (isAdminUser) seedInitialFirestoreDataIfNeeded();
+            }, (err) => console.warn('Products listener error:', err));
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -1926,6 +2628,14 @@
             if (target) target.classList.add('active');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === 'contact') {
+                    if (pageId === 'contact') {
+                        btn.classList.add('ring-2', 'ring-amber-300');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-amber-300');
+                    }
+                    return;
+                }
                 if (btn.dataset.page === pageId) {
                     btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
                     btn.classList.remove('text-teal-800', 'hover:bg-turquoise-100/80');
@@ -1956,6 +2666,7 @@
             renderProjects();
             renderMemories();
             renderScheduleAll();
+            renderShop();
         }
 
         // ==========================================
@@ -2875,7 +3586,7 @@
         document.addEventListener('keydown', (e) => {
             const grimoireOpen = !document.getElementById('modal-grimoire').classList.contains('hidden');
             if (e.key === 'Escape') {
-                ['modal-admin-login', 'modal-grimoire', 'modal-status', 'modal-project', 'modal-memory', 'modal-about', 'modal-schedule'].forEach(closeModal);
+                ['modal-admin-login', 'modal-grimoire', 'modal-status', 'modal-project', 'modal-memory', 'modal-about', 'modal-schedule', 'modal-present-card', 'modal-product'].forEach(closeModal);
             } else if (grimoireOpen && e.key === 'ArrowLeft') {
                 flipGrimoirePage(-1);
             } else if (grimoireOpen && e.key === 'ArrowRight') {
@@ -2904,6 +3615,397 @@
             toastTimeout = setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 3200);
+        }
+
+        // ==========================================
+        // 10B. SHOP / BOOKS + BUSINESS CARD + BOOKING
+        // ==========================================
+        function getShopCategoryLabel(cat) {
+            if (cat === 'book') return t('catBook');
+            if (cat === 'sheet') return t('catSheet');
+            if (cat === 'service') return t('catService');
+            return t('catProduct');
+        }
+
+        function filterProducts(cat) {
+            shopFilter = cat;
+            document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+                if (btn.dataset.shopCat === cat) {
+                    btn.className = 'shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-teal-600 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'shop-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/85 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all';
+                }
+            });
+            renderShop();
+        }
+
+        function renderShop() {
+            const grid = document.getElementById('shop-grid');
+            if (!grid) return;
+            const list = shopFilter === 'all'
+                ? (appData.products || [])
+                : (appData.products || []).filter(p => p.category === shopFilter);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-teal-600 text-sm">${t('emptyShop')}</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(prod => {
+                const isHot = Boolean(prod.featured);
+                const cardClass = isHot
+                    ? 'studio-card-hot rounded-2xl p-5 flex flex-col justify-between relative'
+                    : 'studio-card bg-white/95 rounded-2xl p-5 flex flex-col justify-between relative text-teal-950';
+                const dividerClass = isHot ? 'border-teal-400/40' : 'border-teal-900/20';
+                const arrowColor = isHot ? 'text-amber-300' : 'text-teal-600';
+                const btnClass = isHot
+                    ? 'studio-btn w-full bg-amber-300 hover:bg-amber-200 text-teal-950 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2'
+                    : 'studio-btn w-full bg-teal-600 hover:bg-teal-700 text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2';
+
+                return `
+                    <div class="${cardClass}">
+                        ${isHot ? `<span class="absolute -top-3 left-4 px-3 py-0.5 rounded-md bg-amber-400 text-teal-950 font-mono text-[11px] font-extrabold border border-teal-950 shadow-sm">${t('featuredBadge')}</span>` : ''}
+                        ${isAdminUser ? `
+                            <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                                <button onclick="openProductModal('${prod.id}')" class="w-7 h-7 rounded-lg bg-white/90 text-teal-800 hover:bg-turquoise-100 flex items-center justify-center shadow-sm" title="Edit">
+                                    <i class="fa-solid fa-pen text-[11px]"></i>
+                                </button>
+                                <button onclick="deleteProductItem('${prod.id}')" class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center shadow-sm" title="Delete">
+                                    <i class="fa-solid fa-trash-can text-[11px]"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            ${prod.imageDataUrl ? `
+                                <div class="mb-3 rounded-xl overflow-hidden border ${isHot ? 'border-amber-300/60' : 'border-teal-200'} h-40 bg-teal-950/10">
+                                    <img src="${prod.imageDataUrl}" alt="${loc(prod.title)}" class="w-full h-full object-cover">
+                                </div>
+                            ` : `
+                                <div class="mb-3 flex items-center justify-between">
+                                    <span class="w-11 h-11 rounded-xl ${isHot ? 'bg-white/15 border border-amber-300/50' : 'bg-turquoise-100 border border-teal-200'} flex items-center justify-center text-2xl">
+                                        ${prod.icon || '📖'}
+                                    </span>
+                                </div>
+                            `}
+
+                            <div class="font-mono text-[11px] font-semibold ${isHot ? 'text-turquoise-200' : 'text-teal-600'}">
+                                ${getShopCategoryLabel(prod.category)}
+                            </div>
+                            <h3 class="font-bold text-lg leading-snug mt-1 ${isHot ? 'text-white' : 'text-teal-950'}">${loc(prod.title)}</h3>
+                            <div class="font-mono text-2xl font-extrabold mt-2 ${isHot ? 'text-amber-300' : 'text-teal-800'}">${prod.price}</div>
+                            <p class="text-xs leading-relaxed mt-2 ${isHot ? 'text-turquoise-100/90' : 'text-teal-700'}">${loc(prod.desc)}</p>
+
+                            ${(prod.features && prod.features.length > 0) ? `
+                                <ul class="mt-4 pt-3 border-t border-dashed ${dividerClass} space-y-1.5 text-xs ${isHot ? 'text-turquoise-50' : 'text-teal-800'}">
+                                    ${prod.features.map(f => `<li class="flex items-start gap-2"><span class="${arrowColor} font-bold">→</span><span>${f}</span></li>`).join('')}
+                                </ul>
+                            ` : ''}
+                        </div>
+
+                        <div class="mt-5 pt-2">
+                            <button onclick="orderProduct('${prod.id}')" class="${btnClass}">
+                                <i class="fa-solid fa-play text-[10px]"></i>
+                                <span>${t('btnOrderNow')}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function orderProduct(productId) {
+            const prod = (appData.products || []).find(p => String(p.id) === String(productId));
+            switchPage('contact');
+            if (prod) {
+                document.getElementById('book-type').value = prod.category === 'service' ? 'booking' : 'order';
+                document.getElementById('book-item').value = `${loc(prod.title)} (${prod.price})`;
+                document.getElementById('book-name').focus();
+            }
+        }
+
+        function openProductModal(editId = null) {
+            if (!requireAdmin()) return;
+            const heading = document.getElementById('modal-prod-heading');
+            const idInput = document.getElementById('prod-edit-id');
+            const imgData = document.getElementById('prod-image-data');
+            const imgStatus = document.getElementById('prod-image-status');
+            document.getElementById('prod-image-input').value = '';
+
+            if (editId) {
+                const prod = (appData.products || []).find(p => String(p.id) === String(editId));
+                if (!prod) return;
+                heading.textContent = t('modalProdEditTitle');
+                idInput.value = prod.id;
+                document.getElementById('prod-title').value = loc(prod.title);
+                document.getElementById('prod-category').value = prod.category || 'book';
+                document.getElementById('prod-price').value = prod.price || '';
+                document.getElementById('prod-icon').value = prod.icon || '📖';
+                document.getElementById('prod-desc').value = loc(prod.desc);
+                document.getElementById('prod-features').value = (prod.features || []).join('\n');
+                document.getElementById('prod-featured').checked = Boolean(prod.featured);
+                imgData.value = prod.imageDataUrl || '';
+                imgStatus.textContent = prod.imageDataUrl ? 'มีรูปภาพเดิมอยู่แล้ว ✓' : 'ยังไม่ได้เลือกรูป';
+            } else {
+                heading.textContent = t('modalProdAddTitle');
+                idInput.value = '';
+                document.getElementById('prod-title').value = '';
+                document.getElementById('prod-category').value = 'book';
+                document.getElementById('prod-price').value = '฿290';
+                document.getElementById('prod-icon').value = '📖';
+                document.getElementById('prod-desc').value = '';
+                document.getElementById('prod-features').value = '';
+                document.getElementById('prod-featured').checked = false;
+                imgData.value = '';
+                imgStatus.textContent = 'ยังไม่ได้เลือกรูป';
+            }
+            openModal('modal-product');
+        }
+
+        async function handleProductImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageToDataUrl(file, 640, 0.8);
+                document.getElementById('prod-image-data').value = compressed;
+                document.getElementById('prod-image-status').textContent = `${file.name} ✓`;
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
+        }
+
+        async function saveProductItem() {
+            if (!requireAdmin()) return;
+            const editId = document.getElementById('prod-edit-id').value;
+            const title = document.getElementById('prod-title').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = document.getElementById('prod-price').value.trim();
+            const icon = document.getElementById('prod-icon').value;
+            const desc = document.getElementById('prod-desc').value.trim();
+            const imageDataUrl = document.getElementById('prod-image-data').value || '';
+            const featuresRaw = document.getElementById('prod-features').value;
+            const features = featuresRaw.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 5);
+            const featured = document.getElementById('prod-featured').checked;
+
+            if (!title || !price) {
+                showToast(t('toastProdNeedFields'));
+                return;
+            }
+
+            const now = Date.now();
+            try {
+                if (editId && !String(editId).startsWith('default-')) {
+                    const existing = (appData.products || []).find(p => String(p.id) === String(editId));
+                    await updateDoc(doc(db, 'products', String(editId)), {
+                        title, category, price, icon, imageDataUrl, desc, features, featured,
+                        createdAt: (existing && existing.createdAt) || now,
+                        updatedAt: now
+                    });
+                    showToast(t('toastProdUpdated'));
+                } else {
+                    await addDoc(collection(db, 'products'), {
+                        title, category, price, icon, imageDataUrl, desc, features, featured,
+                        createdAt: now,
+                        updatedAt: now
+                    });
+                    showToast(t('toastProdAdded'));
+                }
+                closeModal('modal-product');
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
+        }
+
+        async function deleteProductItem(id) {
+            if (!requireAdmin()) return;
+            try {
+                if (!String(id).startsWith('default-')) {
+                    await deleteDoc(doc(db, 'products', String(id)));
+                } else {
+                    appData.products = appData.products.filter(p => p.id !== id);
+                    renderShop();
+                }
+                showToast(t('toastProdDeleted'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
+        }
+
+        function flipBusinessCard() {
+            document.getElementById('bcard-inner').classList.toggle('is-flipped');
+        }
+
+        function openPresentCardModal() {
+            const isFlipped = document.getElementById('bcard-inner').classList.contains('is-flipped');
+            const presentCard = document.getElementById('present-bcard-inner');
+            presentCard.classList.toggle('is-flipped', isFlipped);
+            openModal('modal-present-card');
+        }
+
+        function flipPresentCard() {
+            document.getElementById('present-bcard-inner').classList.toggle('is-flipped');
+        }
+
+        function downloadVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'FN:LOMA STUDY (Pearwa)',
+                'ORG:LOMA STUDY',
+                'TEL;TYPE=CELL:0800527491',
+                'EMAIL;TYPE=INTERNET:pearwa510516@gmail.com',
+                'URL:https://lomalindapa8-pixel.github.io/fairy-tale-portfolio/#contact',
+                'NOTE:IG: @loma_16_05 | FB: LOMA STUDY | TikTok: @lopapola.08',
+                'END:VCARD'
+            ].join('\r\n');
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'LOMA_STUDY.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(t('toastVCardSaved'));
+        }
+
+        async function submitInquiryForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('book-name').value.trim();
+            const contact = document.getElementById('book-contact').value.trim();
+            const type = document.getElementById('book-type').value;
+            const preferredDate = document.getElementById('book-date').value || '';
+            const item = document.getElementById('book-item').value.trim();
+            const message = document.getElementById('book-message').value.trim();
+            const btn = document.getElementById('btn-book-submit');
+            const statusEl = document.getElementById('book-status-msg');
+
+            if (!name || !contact) return;
+
+            btn.disabled = true;
+            statusEl.classList.add('hidden');
+            try {
+                const now = Date.now();
+                await addDoc(collection(db, 'inquiries'), {
+                    name,
+                    contact,
+                    type,
+                    preferredDate,
+                    item,
+                    message,
+                    status: 'pending',
+                    createdAt: now,
+                    updatedAt: now
+                });
+                document.getElementById('booking-form').reset();
+                statusEl.textContent = t('toastBookingSent');
+                statusEl.classList.remove('hidden');
+                showToast(t('toastBookingSent'));
+            } catch (err) {
+                console.error('Inquiry submit error:', err);
+                showToast(t('toastBookingErr'));
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function getInquiryTypeBadge(type) {
+            if (type === 'booking') return t('typeBooking');
+            if (type === 'work') return t('typeWork');
+            if (type === 'order') return t('typeOrder');
+            return t('typeOther');
+        }
+
+        function renderAdminInquiries() {
+            const listEl = document.getElementById('admin-inquiries-list');
+            const badgeEl = document.getElementById('inbox-count-badge');
+            if (!listEl || !badgeEl) return;
+
+            badgeEl.textContent = `${adminInquiries.length} ${t('itemsUnit')}`;
+
+            if (adminInquiries.length === 0) {
+                listEl.innerHTML = `<div class="col-span-full text-center py-8 bg-white/60 rounded-2xl border border-dashed border-teal-300 text-sm text-teal-600">${t('inboxEmpty')}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = adminInquiries.map(inq => {
+                const statusColor = inq.status === 'completed'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    : inq.status === 'confirmed'
+                    ? 'bg-turquoise-100 text-teal-800 border-teal-300'
+                    : 'bg-amber-100 text-amber-800 border-amber-300';
+                const createdStr = inq.createdAt ? new Date(inq.createdAt).toLocaleString(currentLang === 'en' ? 'en-GB' : 'th-TH') : '';
+
+                return `
+                    <div class="bg-white/95 rounded-2xl p-4 border border-teal-200 shadow-sm space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${getInquiryTypeBadge(inq.type)}</span>
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusColor}">
+                                    ${inq.status === 'completed' ? t('statusCompleted') : inq.status === 'confirmed' ? t('statusConfirmed') : t('statusPending')}
+                                </span>
+                            </div>
+                            <button onclick="deleteInquiry('${inq.id}')" class="text-rose-500 hover:text-rose-700 text-xs p-1" title="Delete">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+
+                        <div>
+                            <div class="font-bold text-teal-950 text-sm">${inq.name} <span class="font-normal text-xs text-teal-600">• ${inq.contact}</span></div>
+                            ${inq.item ? `<div class="text-xs font-semibold text-amber-700 mt-1"><i class="fa-solid fa-bag-shopping mr-1"></i> ${inq.item}</div>` : ''}
+                            ${inq.preferredDate ? `<div class="text-xs text-teal-700 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i> ${inq.preferredDate}</div>` : ''}
+                            <p class="text-xs text-teal-800 bg-turquoise-50/70 p-2.5 rounded-xl border border-turquoise-100 mt-2 whitespace-pre-line">${inq.message}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-teal-100 gap-2">
+                            <span class="text-[10px] text-teal-500">${createdStr}</span>
+                            <select onchange="updateInquiryStatus('${inq.id}', this.value)" class="text-xs rounded-lg border border-teal-200 px-2 py-1 bg-white text-teal-800">
+                                <option value="pending" ${inq.status === 'pending' ? 'selected' : ''}>${t('statusPending')}</option>
+                                <option value="confirmed" ${inq.status === 'confirmed' ? 'selected' : ''}>${t('statusConfirmed')}</option>
+                                <option value="completed" ${inq.status === 'completed' ? 'selected' : ''}>${t('statusCompleted')}</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function updateInquiryStatus(id, newStatus) {
+            if (!requireAdmin()) return;
+            try {
+                const existing = adminInquiries.find(i => i.id === id);
+                if (!existing) return;
+                await updateDoc(doc(db, 'inquiries', id), {
+                    name: existing.name,
+                    contact: existing.contact,
+                    type: existing.type,
+                    preferredDate: existing.preferredDate || '',
+                    item: existing.item || '',
+                    message: existing.message,
+                    status: newStatus,
+                    createdAt: existing.createdAt,
+                    updatedAt: Date.now()
+                });
+                showToast(t('toastStatusUpdated'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
+        }
+
+        async function deleteInquiry(id) {
+            if (!requireAdmin()) return;
+            try {
+                await deleteDoc(doc(db, 'inquiries', id));
+                showToast(t('toastInquiryDeleted'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         // ==========================================
@@ -2998,6 +4100,19 @@
             saveScheduleItem,
             deleteScheduleItem,
             deleteScheduleFromModal,
+            filterProducts,
+            orderProduct,
+            openProductModal,
+            handleProductImageSelect,
+            saveProductItem,
+            deleteProductItem,
+            flipBusinessCard,
+            openPresentCardModal,
+            flipPresentCard,
+            downloadVCard,
+            submitInquiryForm,
+            updateInquiryStatus,
+            deleteInquiry,
             openModal,
             closeModal,
             copyContact,
@@ -3009,6 +4124,9 @@
         setLanguage(currentLang, true);
         setScheduleView('grid');
         initFirestoreListeners();
+        if (window.location.hash === '#contact') {
+            switchPage('contact');
+        }
     </script>
 </body>
 </html>
