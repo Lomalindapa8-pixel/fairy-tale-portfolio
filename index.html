@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อาณาจักรแห่งความฝัน | Personal Fairy Tale Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Charmonman for Thai Fantasy elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Fairy Tale Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        turquoise: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        gold: {
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        pearl: '#fafdfc'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Charmonman', 'Cinzel Decorative', 'serif'],
+                        display: ['Cinzel Decorative', 'Charmonman', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Fairy Tale Styling & Animations */
+        body {
+            background: radial-gradient(circle at top left, #e6fffa 0%, #f0fdfa 35%, #ccfbf1 70%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #134e4a;
+        }
+
+        /* Magical Sparkle Canvas */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Pearl Cards with Gold Rim */
+        .fairy-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(234, 179, 8, 0.35);
+            box-shadow: 0 10px 30px -5px rgba(13, 148, 136, 0.12), 
+                        inset 0 0 15px rgba(255, 255, 255, 0.8);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .fairy-card:hover {
+            border-color: rgba(234, 179, 8, 0.75);
+            box-shadow: 0 15px 35px -5px rgba(20, 184, 166, 0.22), 
+                        0 0 15px rgba(250, 204, 21, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* Fairy Arch Frame for Avatar */
+        .fairy-arch {
+            border-radius: 50% 50% 16px 16px / 40% 40% 16px 16px;
+            border: 3px solid #eab308;
+            box-shadow: 0 0 25px rgba(45, 212, 191, 0.4), inset 0 0 15px rgba(234, 179, 8, 0.4);
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(135deg, #b45309 0%, #eab308 50%, #92400e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Magical Button */
+        .btn-magic {
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            border: 1px solid rgba(254, 240, 138, 0.6);
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-magic:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.45), 0 0 10px rgba(250, 204, 21, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Page Transition Animation */
+        .page-section {
+            display: none;
+            animation: fadeInScale 0.45s ease forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0fdfa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5eead4;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #14b8a6;
+        }
+
+        /* Scrapbook Tape Effect */
+        .washi-tape {
+            background: rgba(94, 234, 212, 0.45);
+            border-left: 1px dashed rgba(234, 179, 8, 0.5);
+            border-right: 1px dashed rgba(234, 179, 8, 0.5);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-turquoise-200 selection:text-turquoise-900">
+
+    <!-- Background Sparkles & Fireflies Canvas -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+        <!-- Top Enchanted Header & Navigation -->
+        <header class="pt-6 pb-4">
+            <div class="fairy-card rounded-3xl px-5 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Brand / Realm Title -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchPage('home')">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-turquoise-400 to-teal-600 flex items-center justify-center text-white border-2 border-gold-300 shadow-md animate-float">
+                        <i class="fa-solid fa-wand-sparkles text-lg text-gold-100"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl sm:text-2xl font-bold text-teal-800 tracking-wide">
+                            Aethelgard <span class="gold-text text-lg sm:text-xl">Sanctuary</span>
+                        </h1>
+                        <p class="text-xs text-teal-600">บันทึกการเดินทางในโลกแห่งเวทมนตร์และจินตนาการ</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu (5 Main Pages) -->
+                <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" id="main-nav">
+                    <button onclick="switchPage('home')" data-page="home" class="nav-btn active px-3.5 py-2 rounded-2xl text-sm font-medium transition-all flex items-center gap-1.5 bg-teal-600 text-white shadow-sm">
+                        <i class="fa-solid fa-castle"></i>
+                        <span>โฮม & สถานะ</span>
+                    </button>
+                    <button onclick="switchPage('projects')" data-page="projects" class="nav-btn px-3.5 py-2 rounded-2xl text-sm font-medium text-teal-800 hover:bg-turquoise-100/80 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-gem text-amber-500"></i>
+                        <span>ผลงาน (Projects)</span>
+                    </button>
+                    <button onclick="switchPage('memory')" data-page="memory" class="nav-btn px-3.5 py-2 rounded-2xl text-sm font-medium text-teal-800 hover:bg-turquoise-100/80 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-sparkles text-teal-600"></i>
+                        <span>ความทรงจำ</span>
+                    </button>
+                    <button onclick="switchPage('about')" data-page="about" class="nav-btn px-3.5 py-2 rounded-2xl text-sm font-medium text-teal-800 hover:bg-turquoise-100/80 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-feather-pointed text-amber-600"></i>
+                        <span>เกี่ยวกับฉัน</span>
+                    </button>
+                    <button onclick="switchPage('schedule')" data-page="schedule" class="nav-btn px-3.5 py-2 rounded-2xl text-sm font-medium text-teal-800 hover:bg-turquoise-100/80 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-hourglass-half text-teal-600"></i>
+                        <span>ตารางเรียน/สอน</span>
+                    </button>
+                </nav>
+
+                <!-- Global Edit Mode Toggle -->
+                <div class="flex items-center gap-2">
+                    <button id="edit-mode-toggle" onclick="toggleEditMode()" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border border-amber-400/70 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition-all flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <span id="edit-mode-label">โหมดแก้ไข: ปิด</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HOME & INTERACTIVE STATUS                         -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section active space-y-6 mt-2">
+            <!-- Hero Welcome Banner -->
+            <div class="fairy-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <!-- Decorative Corner Ornaments -->
+                <div class="absolute top-3 left-4 text-amber-400/50 text-2xl"><i class="fa-solid fa-sparkles"></i></div>
+                <div class="absolute bottom-3 right-5 text-turquoise-400/50 text-3xl"><i class="fa-solid fa-moon"></i></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Welcome Text -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-turquoise-100/90 border border-turquoise-300 text-teal-800 text-xs font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            ยินดีต้อนรับสู่วิหารแห่งแสงเทอร์ควอยซ์
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-teal-900 leading-tight">
+                            สวัสดีนักเดินทาง... <br>
+                            <span class="gold-text">ขอให้ดวงดาวนำทางคุณ</span>
+                        </h2>
+                        <p id="home-welcome-text" class="text-teal-700/90 text-sm sm:text-base leading-relaxed">
+                            พื้นที่ส่วนตัวเล็กๆ ที่รวบรวมเวทมนตร์แห่งการสร้างสรรค์ ผลงานการออกแบบ บันทึกความทรงจำระหว่างการเดินทาง และตารางภารกิจในแต่ละสัปดาห์
+                        </p>
+
+                        <!-- Quick Navigation Shortcuts -->
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="switchPage('projects')" class="btn-magic text-white px-5 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> สำรวจคลังผลงาน
+                            </button>
+                            <button onclick="switchPage('schedule')" class="px-5 py-2.5 rounded-2xl text-sm font-medium bg-white/90 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-check text-teal-600"></i> ดูตารางเรียน/สอนวันนี้
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Current Status Crystal Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-teal-800 via-teal-700 to-turquoise-800 text-white rounded-3xl p-6 border-2 border-amber-300/70 shadow-xl relative">
+                            <div class="flex items-center justify-between border-b border-teal-500/40 pb-3 mb-4">
+                                <span class="text-xs uppercase tracking-widest text-amber-200 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crystal-ball"></i> สถานะปัจจุบัน (Live Status)
+                                </span>
+                                <span id="status-updated-time" class="text-[11px] text-turquoise-200">อัปเดตเมื่อสักครู่</span>
+                            </div>
+
+                            <!-- Current Status Display -->
+                            <div class="flex items-center gap-4 mb-5">
+                                <div id="current-status-icon" class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-amber-300/50 flex items-center justify-center text-3xl shadow-inner shrink-0">
+                                    ✨
+                                </div>
+                                <div>
+                                    <h3 id="current-status-title" class="text-lg font-semibold text-amber-200">
+                                        กำลังร่ายเวทมนตร์เขียนโค้ด
+                                    </h3>
+                                    <p id="current-status-note" class="text-xs sm:text-sm text-turquoise-100 mt-1">
+                                        "จิบชาสมุนไพรอุ่นๆ พร้อมสร้างสรรค์เว็บไซต์ในฝัน"
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Mana & Energy Bars -->
+                            <div class="space-y-3 mb-5 bg-teal-950/40 p-3.5 rounded-2xl border border-teal-500/30">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-turquoise-200"><i class="fa-solid fa-bolt text-amber-300 mr-1"></i> พลังเวทมนตร์ (Mana)</span>
+                                        <span id="mana-text" class="font-medium text-amber-200">85%</span>
+                                    </div>
+                                    <div class="w-full bg-teal-950 rounded-full h-2 overflow-hidden">
+                                        <div id="mana-bar" class="bg-gradient-to-r from-turquoise-300 to-amber-300 h-2 rounded-full transition-all duration-500" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-turquoise-200"><i class="fa-solid fa-heart text-rose-300 mr-1"></i> แรงบันดาลใจ (Inspiration)</span>
+                                        <span id="insp-text" class="font-medium text-turquoise-200">92%</span>
+                                    </div>
+                                    <div class="w-full bg-teal-950 rounded-full h-2 overflow-hidden">
+                                        <div id="insp-bar" class="bg-gradient-to-r from-emerald-300 to-turquoise-200 h-2 rounded-full transition-all duration-500" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Mood / Status Switcher -->
+                            <div>
+                                <p class="text-xs text-turquoise-200 mb-2">เปลี่ยนสถานะหรือส่งพลังเวทมนตร์:</p>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <button onclick="setQuickStatus('✨', 'กำลังร่ายเวทมนตร์เขียนโค้ด', 'จิบชาสมุนไพรอุ่นๆ พร้อมสร้างสรรค์โปรเจกต์ใหม่', 85, 92)" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all" title="เขียนโค้ด">
+                                        <div class="text-lg">✨</div>
+                                        <div class="text-[10px] mt-0.5">เขียนโค้ด</div>
+                                    </button>
+                                    <button onclick="setQuickStatus('📚', 'กำลังศึกษาตำราโบราณ', 'เตรียมตัวสำหรับการเรียนและค้นคว้าความรู้', 70, 88)" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all" title="อ่านหนังสือ">
+                                        <div class="text-lg">📚</div>
+                                        <div class="text-[10px] mt-0.5">อ่านตำรา</div>
+                                    </button>
+                                    <button onclick="setQuickStatus('🌿', 'พักผ่อนในป่าต้องมนต์', 'ชาร์จพลังธรรมชาติ ฟังเสียงสายลมและใบไม้', 100, 95)" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all" title="พักผ่อน">
+                                        <div class="text-lg">🌿</div>
+                                        <div class="text-[10px] mt-0.5">พักผ่อน</div>
+                                    </button>
+                                    <button onclick="openCustomStatusModal()" class="p-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 text-center transition-all text-amber-200" title="กำหนดสถานะเอง">
+                                        <div class="text-lg">🪄</div>
+                                        <div class="text-[10px] mt-0.5">กำหนดเอง</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Magical Dashboard Highlights (3 Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Today's Quest Summary -->
+                <div class="fairy-card rounded-3xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-2xl bg-turquoise-100 text-teal-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-scroll"></i>
+                            </span>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-100 text-amber-800" id="home-today-day">วันนี้</span>
+                        </div>
+                        <h3 class="font-semibold text-teal-900 text-lg mb-1">พันธกิจวันนี้ (Today's Schedule)</h3>
+                        <p id="home-today-summary" class="text-sm text-teal-700">กำลังโหลดตารางเวลา...</p>
+                    </div>
+                    <button onclick="switchPage('schedule')" class="mt-4 text-xs font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1">
+                        เปิดดูตารางทั้งหมด <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Featured Artifact -->
+                <div class="fairy-card rounded-3xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-crown"></i>
+                            </span>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-turquoise-100 text-teal-800" id="project-count-badge">4 ผลงาน</span>
+                        </div>
+                        <h3 class="font-semibold text-teal-900 text-lg mb-1">คลังสมบัติเวทมนตร์</h3>
+                        <p class="text-sm text-teal-700">รวบรวมผลงานการออกแบบเว็บไซต์ งานศิลปะ และโปรเจกต์ที่ภาคภูมิใจ</p>
+                    </div>
+                    <button onclick="switchPage('projects')" class="mt-4 text-xs font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1">
+                        เข้าชมคลังผลงาน <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Latest Memory -->
+                <div class="fairy-card rounded-3xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-feather"></i>
+                            </span>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-teal-50 text-teal-700" id="memory-count-badge">3 บันทึก</span>
+                        </div>
+                        <h3 class="font-semibold text-teal-900 text-lg mb-1">สมุดบันทึกแห่งกาลเวลา</h3>
+                        <p class="text-sm text-teal-700">ภาพถ่ายและเรื่องราวความทรงจำแสนพิเศษในแต่ละช่วงเวลาของชีวิต</p>
+                    </div>
+                    <button onclick="switchPage('memory')" class="mt-4 text-xs font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1">
+                        เปิดอ่านสมุดบันทึก <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: PROJECTS (คลังสมบัติผลงาน)                        -->
+        <!-- ========================================================= -->
+        <section id="page-projects" class="page-section space-y-6 mt-2">
+            <div class="fairy-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-100 pb-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Enchanted Artifacts</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 mt-1">คลังสมบัติและผลงานสร้างสรรค์</h2>
+                        <p class="text-sm text-teal-700 mt-1">ผลงานที่ถูกรังสรรค์ขึ้นด้วยจินตนาการและทักษะแห่งเวทมนตร์</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Add Project Button -->
+                        <button onclick="openAddProjectModal()" class="btn-magic text-white px-4 py-2 rounded-2xl text-sm font-medium flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> เพิ่มผลงานใหม่
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 my-5" id="project-filters">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-teal-600 text-white shadow-sm transition-all">
+                        ทั้งหมด (All)
+                    </button>
+                    <button onclick="filterProjects('Web Design')" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all">
+                        Web Design
+                    </button>
+                    <button onclick="filterProjects('Art & Illustration')" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all">
+                        Art & Illustration
+                    </button>
+                    <button onclick="filterProjects('Coding')" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all">
+                        Coding & Magic
+                    </button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: MEMORY (สมุดบันทึกความทรงจำ)                      -->
+        <!-- ========================================================= -->
+        <section id="page-memory" class="page-section space-y-6 mt-2">
+            <div class="fairy-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-teal-100 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Chronicles of Time</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 mt-1">สมุดบันทึกแห่งความทรงจำ</h2>
+                        <p class="text-sm text-teal-700 mt-1">เก็บรักษาเรื่องราว ภาพประทับใจ และช่วงเวลาแสนวิเศษเอาไว้ตลอดกาล</p>
+                    </div>
+                    <button onclick="openAddMemoryModal()" class="btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2 self-start sm:self-auto">
+                        <i class="fa-solid fa-feather-pointed"></i> เขียนบันทึกใหม่
+                    </button>
+                </div>
+
+                <!-- Scrapbook / Memory Cards Grid -->
+                <div id="memory-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: ABOUT (ประวัติผู้ร่ายเวท)                          -->
+        <!-- ========================================================= -->
+        <section id="page-about" class="page-section space-y-6 mt-2">
+            <div class="fairy-card rounded-3xl p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Fairy Arch Portrait & Upload -->
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <div class="relative group">
+                            <!-- Decorative Halo -->
+                            <div class="absolute -inset-2 bg-gradient-to-tr from-turquoise-300 via-amber-200 to-teal-300 rounded-t-full rounded-b-3xl blur opacity-60 group-hover:opacity-90 transition duration-500"></div>
+                            
+                            <!-- Portrait Container -->
+                            <div class="relative w-56 h-72 sm:w-64 sm:h-80 fairy-arch overflow-hidden bg-gradient-to-b from-turquoise-100 to-teal-200 flex items-center justify-center">
+                                <img id="profile-avatar-img" src="" alt="Profile Portrait" class="w-full h-full object-cover hidden">
+                                <!-- Default Fantasy SVG Illustration if no image uploaded -->
+                                <div id="profile-avatar-svg" class="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-b from-teal-700 via-turquoise-700 to-teal-900 text-white">
+                                    <svg viewBox="0 0 200 240" class="w-44 h-52 drop-shadow-lg">
+                                        <defs>
+                                            <radialGradient id="moonGlow" cx="50%" cy="35%" r="50%">
+                                                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                                                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <circle cx="100" cy="85" r="70" fill="url(#moonGlow)"/>
+                                        <circle cx="100" cy="80" r="36" fill="#fef9c3" opacity="0.9"/>
+                                        <!-- Silhouette of a Fairy / Mage -->
+                                        <path d="M100 75 C85 75 78 88 78 102 C78 112 85 120 100 120 C115 120 122 112 122 102 C122 88 115 75 100 75 Z" fill="#134e4a"/>
+                                        <!-- Mage Hat / Tiara -->
+                                        <path d="M68 85 L100 35 L132 85 Q100 95 68 85 Z" fill="#0f766e" stroke="#facc15" stroke-width="2"/>
+                                        <!-- Cloak -->
+                                        <path d="M55 210 Q65 130 100 125 Q135 130 145 210 Z" fill="#115e59" stroke="#5eead4" stroke-width="1.5"/>
+                                        <!-- Sparkles -->
+                                        <circle cx="50" cy="60" r="2.5" fill="#fef08a"/>
+                                        <circle cx="150" cy="70" r="3" fill="#fef08a"/>
+                                        <circle cx="140" cy="140" r="2" fill="#99f6e4"/>
+                                    </svg>
+                                    <span class="text-xs text-amber-200 font-serif tracking-wider mt-1">ภาพเงาผู้ร่ายเวท</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upload Photo Button -->
+                        <label class="mt-5 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/90 hover:bg-turquoise-50 text-teal-800 border border-amber-400/60 text-xs sm:text-sm font-medium shadow-sm transition-all">
+                            <i class="fa-solid fa-camera-retro text-teal-600"></i>
+                            <span>อัปโหลดรูปภาพโปรไฟล์</span>
+                            <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                        </label>
+                        <p class="text-[11px] text-teal-600 mt-1.5">รองรับไฟล์รูปภาพ JPG, PNG (แสดงผลทันที)</p>
+                    </div>
+
+                    <!-- Right Column: Bio, Info & Magic Skills -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-teal-100 pb-4">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-widest text-amber-600">Keeper of the Turquoise Realm</span>
+                                <h2 id="about-name" class="font-serif text-3xl sm:text-4xl font-bold text-teal-900 mt-1">
+                                    ลูมิน่า เทอร์ควอยซ์ (Lumina)
+                                </h2>
+                                <p id="about-role" class="text-sm text-teal-600 font-medium mt-0.5">
+                                    นักออกแบบเว็บไซต์ • นักพัฒนา • ผู้หลงใหลในโลกเทพนิยาย
+                                </p>
+                            </div>
+                            <button onclick="openEditAboutModal()" class="self-start px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-medium flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-pen"></i> แก้ไขประวัติ
+                            </button>
+                        </div>
+
+                        <!-- Bio Description -->
+                        <div class="bg-white/60 rounded-2xl p-5 border border-turquoise-100">
+                            <h3 class="text-sm font-semibold text-teal-800 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-amber-500"></i> เรื่องราวของฉัน (Biography)
+                            </h3>
+                            <p id="about-bio" class="text-sm sm:text-base text-teal-800/90 leading-relaxed">
+                                สวัสดีค่ะ! ฉันเป็นคนที่หลงใหลในการผสมผสานความงดงามของศิลปะเทพนิยายเข้ากับเทคโนโลยีสมัยใหม่ ชอบการออกแบบพื้นที่ดิจิทัลให้มีชีวิตชีวา อบอุ่น และชวนฝัน เวลาว่างมักจะใช้ไปกับการวาดภาพประกอบ อ่านวรรณกรรมแฟนตาซี และแบ่งปันความรู้ด้านการเขียนโค้ดและการออกแบบ
+                            </p>
+                        </div>
+
+                        <!-- Personal Attributes Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-turquoise-50/80 p-3.5 rounded-2xl border border-turquoise-200/70">
+                                <div class="text-xs text-teal-600">ฉายา / คลาส</div>
+                                <div id="about-class" class="font-semibold text-teal-900 text-sm mt-0.5">Web Enchanter</div>
+                            </div>
+                            <div class="bg-turquoise-50/80 p-3.5 rounded-2xl border border-turquoise-200/70">
+                                <div class="text-xs text-teal-600">ธาตุประจำตัว</div>
+                                <div id="about-element" class="font-semibold text-teal-900 text-sm mt-0.5">วารี & แสงดาว</div>
+                            </div>
+                            <div class="bg-turquoise-50/80 p-3.5 rounded-2xl border border-turquoise-200/70">
+                                <div class="text-xs text-teal-600">สิ่งที่ชื่นชอบ</div>
+                                <div id="about-likes" class="font-semibold text-teal-900 text-sm mt-0.5">ชาเอิร์ลเกรย์, ดนตรีพิณ</div>
+                            </div>
+                            <div class="bg-turquoise-50/80 p-3.5 rounded-2xl border border-turquoise-200/70">
+                                <div class="text-xs text-teal-600">อาณาจักร</div>
+                                <div id="about-location" class="font-semibold text-teal-900 text-sm mt-0.5">Bangkok, Thailand</div>
+                            </div>
+                        </div>
+
+                        <!-- Magic Skills (Progress Bars) -->
+                        <div>
+                            <h3 class="text-sm font-semibold text-teal-800 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-wand-sparkles text-teal-600"></i> ทักษะเวทมนตร์ (Magical Skills)
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="skills-container">
+                                <!-- Skill 1 -->
+                                <div class="bg-white/70 p-3.5 rounded-2xl border border-teal-100">
+                                    <div class="flex justify-between text-xs font-medium text-teal-900 mb-1.5">
+                                        <span>UI/UX & Fairy Tale Web Design</span>
+                                        <span class="text-amber-600">Lv. 95</span>
+                                    </div>
+                                    <div class="w-full bg-turquoise-100 rounded-full h-2.5">
+                                        <div class="bg-gradient-to-r from-teal-500 to-turquoise-400 h-2.5 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill 2 -->
+                                <div class="bg-white/70 p-3.5 rounded-2xl border border-teal-100">
+                                    <div class="flex justify-between text-xs font-medium text-teal-900 mb-1.5">
+                                        <span>Frontend Coding (HTML/CSS/JS)</span>
+                                        <span class="text-amber-600">Lv. 90</span>
+                                    </div>
+                                    <div class="w-full bg-turquoise-100 rounded-full h-2.5">
+                                        <div class="bg-gradient-to-r from-teal-500 to-amber-400 h-2.5 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill 3 -->
+                                <div class="bg-white/70 p-3.5 rounded-2xl border border-teal-100">
+                                    <div class="flex justify-between text-xs font-medium text-teal-900 mb-1.5">
+                                        <span>Digital Illustration & Art</span>
+                                        <span class="text-amber-600">Lv. 85</span>
+                                    </div>
+                                    <div class="w-full bg-turquoise-100 rounded-full h-2.5">
+                                        <div class="bg-gradient-to-r from-turquoise-500 to-teal-400 h-2.5 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill 4 -->
+                                <div class="bg-white/70 p-3.5 rounded-2xl border border-teal-100">
+                                    <div class="flex justify-between text-xs font-medium text-teal-900 mb-1.5">
+                                        <span>Teaching & Storytelling</span>
+                                        <span class="text-amber-600">Lv. 88</span>
+                                    </div>
+                                    <div class="w-full bg-turquoise-100 rounded-full h-2.5">
+                                        <div class="bg-gradient-to-r from-teal-600 to-turquoise-300 h-2.5 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Crystals -->
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
+                            <span class="text-xs font-medium text-teal-700">ช่องทางส่งสารนกพิราบ:</span>
+                            <button onclick="copyContact('lumina.fairy@sanctuary.com')" class="px-3.5 py-1.5 rounded-full bg-teal-700 text-white text-xs hover:bg-teal-800 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-envelope"></i> lumina.fairy@sanctuary.com
+                            </button>
+                            <button onclick="showToast('เปิดหน้าต่างเชื่อมต่อไปยัง Instagram @lumina.magic')" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram text-pink-600"></i> @lumina.magic
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5: SCHEDULE (ตารางเรียน / ตารางสอน)                  -->
+        <!-- ========================================================= -->
+        <section id="page-schedule" class="page-section space-y-6 mt-2">
+            <div class="fairy-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-100 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Weekly Astral Timetable</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 mt-1">ตารางเรียน & ตารางสอนประจำสัปดาห์</h2>
+                        <p class="text-sm text-teal-700 mt-1">จัดการตารางเวลาการเรียนรู้ การสอน และภารกิจสำคัญในแต่ละวัน</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openScheduleModal()" class="btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-plus"></i> เพิ่มตารางเรียน/สอน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Day Selector Tabs (Mobile & Desktop Friendly) -->
+                <div class="flex overflow-x-auto pb-2 gap-2 mb-6" id="day-tabs">
+                    <!-- Generated dynamically via JS -->
+                </div>
+
+                <!-- Schedule List for Selected Day + Full Week Overview Toggle -->
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="selected-day-heading" class="font-semibold text-lg text-teal-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sun text-amber-500"></i> วันจันทร์ (Monday)
+                    </h3>
+                    <button id="toggle-week-view-btn" onclick="toggleWeekView()" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-turquoise-100 text-teal-800 hover:bg-turquoise-200 transition">
+                        <i class="fa-solid fa-table-columns mr-1"></i> แสดงภาพรวมทั้งสัปดาห์
+                    </button>
+                </div>
+
+                <!-- Single Day Detailed View -->
+                <div id="schedule-day-container" class="space-y-3">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Full Week Grid Overview (Hidden by default, toggleable) -->
+                <div id="schedule-week-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALS (Custom Dialogs - No alert() or confirm())         -->
+    <!-- ========================================================= -->
+
+    <!-- 1. Custom Status Modal -->
+    <div id="modal-status" class="fixed inset-0 z-50 hidden bg-teal-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fairy-card bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <h3 class="font-serif text-xl font-bold text-teal-900">อัปเดตสถานะเวทมนตร์</h3>
+                <button onclick="closeModal('modal-status')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">เลือกไอคอนสัญลักษณ์</label>
+                    <select id="input-status-icon" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-turquoise-50/50 focus:outline-none focus:border-teal-500">
+                        <option value="✨">✨ ประกายเวทมนตร์ (Sparkles)</option>
+                        <option value="💻">💻 กำลังเขียนโค้ด (Coding)</option>
+                        <option value="📖">📖 กำลังเรียน / อ่านหนังสือ (Studying)</option>
+                        <option value="👩‍🏫">👩‍🏫 กำลังสอน (Teaching)</option>
+                        <option value="🎨">🎨 กำลังวาดรูป / ออกแบบ (Creating Art)</option>
+                        <option value="🍵">🍵 พักจิบชา (Tea Time)</option>
+                        <option value="🌙">🌙 พักผ่อนยามค่ำคืน (Resting)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">หัวข้อสถานะ</label>
+                    <input type="text" id="input-status-title" placeholder="เช่น กำลังเตรียมสไลด์สอน..." class="w-full rounded-xl border border-teal-200 p-2.5 text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ข้อความเพิ่มเติม</label>
+                    <input type="text" id="input-status-note" placeholder="บอกเล่าความรู้สึกสั้นๆ..." class="w-full rounded-xl border border-teal-200 p-2.5 text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">พลัง Mana (%)</label>
+                        <input type="number" id="input-status-mana" min="0" max="100" value="90" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">แรงบันดาลใจ (%)</label>
+                        <input type="number" id="input-status-insp" min="0" max="100" value="95" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-status')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50">ยกเลิก</button>
+                <button onclick="saveCustomStatus()" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium">บันทึกสถานะ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Project Detail / Add Project Modal -->
+    <div id="modal-project" class="fixed inset-0 z-50 hidden bg-teal-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fairy-card bg-white rounded-3xl max-w-lg w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <h3 id="modal-project-heading" class="font-serif text-xl font-bold text-teal-900">เพิ่มผลงานใหม่</h3>
+                <button onclick="closeModal('modal-project')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="modal-project-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ชื่อผลงาน / โปรเจกต์</label>
+                    <input type="text" id="proj-title" placeholder="เช่น ระบบจัดการห้องสมุดเวทมนตร์" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">หมวดหมู่</label>
+                        <select id="proj-category" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="Web Design">Web Design</option>
+                            <option value="Art & Illustration">Art & Illustration</option>
+                            <option value="Coding">Coding</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">ไอคอนประจำผลงาน</label>
+                        <select id="proj-icon" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="💎">💎 อัญมณี (Gem)</option>
+                            <option value="🏰">🏰 ปราสาท (Castle)</option>
+                            <option value="🦋">🦋 ผีเสื้อ (Butterfly)</option>
+                            <option value="🔮">🔮 ลูกแก้ว (Crystal)</option>
+                            <option value="🎨">🎨 จานสี (Palette)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">รายละเอียดผลงาน</label>
+                    <textarea id="proj-desc" rows="3" placeholder="อธิบายแนวคิดและสิ่งที่สร้างสรรค์..." class="w-full rounded-xl border border-teal-200 p-2.5 text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">เทคโนโลยี / เครื่องมือที่ใช้ (คั่นด้วยจุลภาค)</label>
+                    <input type="text" id="proj-tags" placeholder="เช่น HTML, Tailwind CSS, Figma" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+            </div>
+            <div id="modal-project-view" class="hidden space-y-4">
+                <!-- Populated dynamically when viewing project details -->
+            </div>
+            <div id="modal-project-footer" class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-project')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50">ปิดหน้าต่าง</button>
+                <button id="btn-save-project" onclick="saveNewProject()" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium">เสกผลงานเข้าคลัง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Add Memory Modal -->
+    <div id="modal-memory" class="fixed inset-0 z-50 hidden bg-teal-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fairy-card bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <h3 class="font-serif text-xl font-bold text-teal-900">เขียนบันทึกความทรงจำใหม่</h3>
+                <button onclick="closeModal('modal-memory')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ชื่อความทรงจำ</label>
+                    <input type="text" id="mem-title" placeholder="เช่น ค่ำคืนแห่งฝนดาวตก" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">วันที่</label>
+                        <input type="text" id="mem-date" placeholder="เช่น 12 ธ.ค. 2026" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">บรรยากาศภาพวาด</label>
+                        <select id="mem-theme" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="lagoon">ทะเลสาบเทอร์ควอยซ์</option>
+                            <option value="starlight">ป่าแสงดาวสีทอง</option>
+                            <option value="blossom">สวนดอกไม้แห่งความฝัน</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">เรื่องราวความประทับใจ</label>
+                    <textarea id="mem-story" rows="3" placeholder="บันทึกความรู้สึกและเรื่องราวในวันนั้น..." class="w-full rounded-xl border border-teal-200 p-2.5 text-sm"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-memory')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50">ยกเลิก</button>
+                <button onclick="saveNewMemory()" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium">บันทึกความทรงจำ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Edit About Modal -->
+    <div id="modal-about" class="fixed inset-0 z-50 hidden bg-teal-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fairy-card bg-white rounded-3xl max-w-lg w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <h3 class="font-serif text-xl font-bold text-teal-900">แก้ไขข้อมูลประวัติส่วนตัว</h3>
+                <button onclick="closeModal('modal-about')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ชื่อ / นามแฝง</label>
+                    <input type="text" id="edit-about-name" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ตำแหน่ง / บทบาท</label>
+                    <input type="text" id="edit-about-role" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">คำอธิบายตัวเอง</label>
+                    <textarea id="edit-about-bio" rows="3" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">ฉายา / คลาส</label>
+                        <input type="text" id="edit-about-class" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">สิ่งที่ชื่นชอบ</label>
+                        <input type="text" id="edit-about-likes" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-about')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50">ยกเลิก</button>
+                <button onclick="saveAboutInfo()" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium">บันทึกข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Add / Edit Schedule Modal -->
+    <div id="modal-schedule" class="fixed inset-0 z-50 hidden bg-teal-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fairy-card bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <h3 id="modal-sched-heading" class="font-serif text-xl font-bold text-teal-900">เพิ่มตารางเรียน / ตารางสอน</h3>
+                <button onclick="closeModal('modal-schedule')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <input type="hidden" id="sched-edit-id" value="">
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">วันในสัปดาห์</label>
+                        <select id="sched-day" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="Monday">วันจันทร์ (Monday)</option>
+                            <option value="Tuesday">วันอังคาร (Tuesday)</option>
+                            <option value="Wednesday">วันพุธ (Wednesday)</option>
+                            <option value="Thursday">วันพฤหัสบดี (Thursday)</option>
+                            <option value="Friday">วันศุกร์ (Friday)</option>
+                            <option value="Saturday">วันเสาร์ (Saturday)</option>
+                            <option value="Sunday">วันอาทิตย์ (Sunday)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-teal-800 mb-1">ประเภท</label>
+                        <select id="sched-type" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-white">
+                            <option value="เรียน">📚 คาบเรียน (Study)</option>
+                            <option value="สอน">🪄 คาบสอน (Teaching)</option>
+                            <option value="ภารกิจ">✨ ภารกิจ / โปรเจกต์</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ช่วงเวลา</label>
+                    <input type="text" id="sched-time" placeholder="เช่น 09:00 - 11:30 น." class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">ชื่อวิชา / หัวข้อ</label>
+                    <input type="text" id="sched-subject" placeholder="เช่น การออกแบบส่วนติดต่อผู้ใช้ (UI Design)" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1">สถานที่ / ห้องเรียน / ลิงก์</label>
+                    <input type="text" id="sched-location" placeholder="เช่น หอคอยวิทยาการ ห้อง 302 หรือ Online" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-schedule')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50">ยกเลิก</button>
+                <button onclick="saveScheduleItem()" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium">บันทึกตาราง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Fairy Toast Notification (Replaces alert) -->
+    <div id="fairy-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-teal-900/95 text-white border border-amber-300/80 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md">
+            <span class="text-amber-300 text-lg"><i class="fa-solid fa-sparkles"></i></span>
+            <span id="fairy-toast-msg" class="text-sm font-medium">บันทึกเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. INITIAL STATE & DATA (LocalStorage Ready)
+        // ==========================================
+        let isEditMode = false;
+        let currentFilter = 'all';
+        let selectedDay = 'Monday';
+        let isWeekView = false;
+
+        const daysOfWeek = [
+            { key: 'Monday', th: 'จันทร์', en: 'Mon' },
+            { key: 'Tuesday', th: 'อังคาร', en: 'Tue' },
+            { key: 'Wednesday', th: 'พุธ', en: 'Wed' },
+            { key: 'Thursday', th: 'พฤหัสบดี', en: 'Thu' },
+            { key: 'Friday', th: 'ศุกร์', en: 'Fri' },
+            { key: 'Saturday', th: 'เสาร์', en: 'Sat' },
+            { key: 'Sunday', th: 'อาทิตย์', en: 'Sun' }
+        ];
+
+        const defaultData = {
+            status: {
+                icon: '✨',
+                title: 'กำลังร่ายเวทมนตร์เขียนโค้ด',
+                note: 'จิบชาสมุนไพรอุ่นๆ พร้อมสร้างสรรค์เว็บไซต์ในฝัน',
+                mana: 85,
+                insp: 92,
+                updated: 'อัปเดตเมื่อสักครู่'
+            },
+            projects: [
+                {
+                    id: 1,
+                    title: 'Crystal Lagoon UI Kit',
+                    category: 'Web Design',
+                    icon: '💎',
+                    desc: 'ชุดออกแบบส่วนติดต่อผู้ใช้ธีมทะเลสาบคริสตัลและเทพนิยาย เน้นความนุ่มนวลสบายตาและแอนิเมชันระยิบระยับ',
+                    tags: ['Figma', 'UI/UX', 'Fairy Theme']
+                },
+                {
+                    id: 2,
+                    title: 'Starlight Grimoire App',
+                    category: 'Coding',
+                    icon: '🔮',
+                    desc: 'เว็บแอปพลิเคชันจดบันทึกและจัดการตารางเวลาประจำวันในรูปแบบสมุดเวทมนตร์โต้ตอบได้',
+                    tags: ['HTML5', 'Tailwind CSS', 'JavaScript']
+                },
+                {
+                    id: 3,
+                    title: 'Whispering Woods Illustration',
+                    category: 'Art & Illustration',
+                    icon: '🦋',
+                    desc: 'ชุดภาพวาดดิจิทัลบอกเล่าเรื่องราวของภูตน้อยในป่าสีฟ้าเทอร์ควอยซ์ยามค่ำคืน',
+                    tags: ['Procreate', 'Digital Art', 'Concept Art']
+                },
+                {
+                    id: 4,
+                    title: 'Enchanted Academy Portal',
+                    category: 'Web Design',
+                    icon: '🏰',
+                    desc: 'เว็บไซต์พอร์ทัลสำหรับการเรียนการสอนออนไลน์ที่เปลี่ยนบทเรียนให้กลายเป็นการผจญภัย',
+                    tags: ['Web Design', 'Interactive', 'Education']
+                }
+            ],
+            memories: [
+                {
+                    id: 1,
+                    title: 'ค่ำคืนแห่งหิ่งห้อยริมทะเลสาบ',
+                    date: '14 พฤศจิกายน 2026',
+                    theme: 'lagoon',
+                    story: 'วันที่ได้ออกไปเดินเล่นรับลมเย็นๆ ริมน้ำ แสงไฟระยิบระยับสะท้อนผิวน้ำสีเทอร์ควอยซ์ ทำให้เกิดแรงบันดาลใจในการสร้างเว็บไซต์นี้ขึ้นมา'
+                },
+                {
+                    id: 2,
+                    title: 'คลาสเรียนเวทมนตร์แห่งการออกแบบครั้งแรก',
+                    date: '28 ตุลาคม 2026',
+                    theme: 'starlight',
+                    story: 'ความประทับใจที่ได้แบ่งปันความรู้และเห็นรอยยิ้มของผู้เรียนทุกคนที่สามารถสร้างผลงานชิ้นแรกของตัวเองได้สำเร็จ'
+                },
+                {
+                    id: 3,
+                    title: 'จิบชายามบ่ายในสวนพฤกษา',
+                    date: '05 ตุลาคม 2026',
+                    theme: 'blossom',
+                    story: 'ช่วงเวลาพักผ่อนแสนสงบกับหนังสือเล่มโปรดและชาคาโมมายล์หอมกรุ่น เติมพลังให้หัวใจพร้อมลุยงานต่อไป'
+                }
+            ],
+            about: {
+                name: 'ลูมิน่า เทอร์ควอยซ์ (Lumina)',
+                role: 'นักออกแบบเว็บไซต์ • นักพัฒนา • ผู้หลงใหลในโลกเทพนิยาย',
+                bio: 'สวัสดีค่ะ! ฉันเป็นคนที่หลงใหลในการผสมผสานความงดงามของศิลปะเทพนิยายเข้ากับเทคโนโลยีสมัยใหม่ ชอบการออกแบบพื้นที่ดิจิทัลให้มีชีวิตชีวา อบอุ่น และชวนฝัน เวลาว่างมักจะใช้ไปกับการวาดภาพประกอบ อ่านวรรณกรรมแฟนตาซี และแบ่งปันความรู้ด้านการเขียนโค้ดและการออกแบบ',
+                charClass: 'Web Enchanter',
+                likes: 'ชาเอิร์ลเกรย์, ดนตรีพิณ',
+                avatarDataUrl: ''
+            },
+            schedule: [
+                { id: 101, day: 'Monday', time: '09:00 - 11:30 น.', subject: 'การออกแบบส่วนติดต่อผู้ใช้ (UI/UX Design)', type: 'เรียน', location: 'อาคารนวัตกรรม ห้อง 402' },
+                { id: 102, day: 'Monday', time: '13:30 - 15:30 น.', subject: 'ติวพื้นฐาน HTML & Tailwind CSS', type: 'สอน', location: 'ห้องปฏิบัติการเวทมนตร์ 2' },
+                { id: 103, day: 'Tuesday', time: '10:00 - 12:00 น.', subject: 'การพัฒนาเว็บแอปพลิเคชันเชิงโต้ตอบ', type: 'เรียน', location: 'Online Astral Room' },
+                { id: 104, day: 'Wednesday', time: '14:00 - 16:30 น.', subject: 'เวิร์กชอปการวาดภาพประกอบดิจิทัล', type: 'สอน', location: 'สตูดิโอศิลปะชั้น 3' },
+                { id: 105, day: 'Thursday', time: '09:30 - 12:00 น.', subject: 'โครงสร้างข้อมูลและอัลกอริทึม', type: 'เรียน', location: 'ตึกวิทยาการ ห้อง 105' },
+                { id: 106, day: 'Friday', time: '13:00 - 15:00 น.', subject: 'สัมมนาการออกแบบประสบการณ์ผู้ใช้', type: 'เรียน', location: 'หอประชุมแก้วผลึก' },
+                { id: 107, day: 'Saturday', time: '10:00 - 12:00 น.', subject: 'คลาสพิเศษ: สร้างเว็บไซต์พอร์ตโฟลิโอ', type: 'สอน', location: 'Online Zoom' },
+                { id: 108, day: 'Sunday', time: '15:00 - 17:00 น.', subject: 'พักผ่อน & อัปเดตสมุดบันทึกความทรงจำ', type: 'ภารกิจ', location: 'สวนพฤกษาแห่งความฝัน' }
+            ]
+        };
+
+        // Load from localStorage or use defaultData
+        let appData = JSON.parse(localStorage.getItem('fairy_portfolio_data')) || defaultData;
+
+        function saveData() {
+            try {
+                localStorage.setItem('fairy_portfolio_data', JSON.stringify(appData));
+            } catch (e) {
+                console.warn('Storage limit reached, keeping in memory.');
+            }
+        }
+
+        // ==========================================
+        // 2. NAVIGATION & EDIT MODE
+        // ==========================================
+        function switchPage(pageId) {
+            // Update Sections
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            // Update Nav Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-teal-800', 'hover:bg-turquoise-100/80');
+                } else {
+                    btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-teal-800', 'hover:bg-turquoise-100/80');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('edit-mode-toggle');
+            const label = document.getElementById('edit-mode-label');
+            if (isEditMode) {
+                btn.classList.remove('bg-amber-50/80', 'text-amber-800');
+                btn.classList.add('bg-amber-400', 'text-teal-950', 'font-semibold');
+                label.textContent = 'โหมดแก้ไข: เปิด';
+                showToast('เปิดโหมดแก้ไขแล้ว สามารถลบหรือปรับแต่งรายการต่างๆ ได้');
+            } else {
+                btn.classList.add('bg-amber-50/80', 'text-amber-800');
+                btn.classList.remove('bg-amber-400', 'text-teal-950', 'font-semibold');
+                label.textContent = 'โหมดแก้ไข: ปิด';
+            }
+            renderProjects();
+            renderMemories();
+            renderSchedule();
+        }
+
+        // ==========================================
+        // 3. HOME & INTERACTIVE STATUS LOGIC
+        // ==========================================
+        function renderStatus() {
+            const s = appData.status;
+            document.getElementById('current-status-icon').textContent = s.icon;
+            document.getElementById('current-status-title').textContent = s.title;
+            document.getElementById('current-status-note').textContent = `"${s.note}"`;
+            document.getElementById('mana-text').textContent = `${s.mana}%`;
+            document.getElementById('mana-bar').style.width = `${s.mana}%`;
+            document.getElementById('insp-text').textContent = `${s.insp}%`;
+            document.getElementById('insp-bar').style.width = `${s.insp}%`;
+            document.getElementById('status-updated-time').textContent = s.updated;
+        }
+
+        function setQuickStatus(icon, title, note, mana, insp) {
+            appData.status = {
+                icon,
+                title,
+                note,
+                mana,
+                insp,
+                updated: 'อัปเดตเมื่อสักครู่'
+            };
+            saveData();
+            renderStatus();
+            showToast(`เปลี่ยนสถานะเป็น "${title}" เรียบร้อย!`);
+        }
+
+        function openCustomStatusModal() {
+            document.getElementById('input-status-icon').value = appData.status.icon;
+            document.getElementById('input-status-title').value = appData.status.title;
+            document.getElementById('input-status-note').value = appData.status.note;
+            document.getElementById('input-status-mana').value = appData.status.mana;
+            document.getElementById('input-status-insp').value = appData.status.insp;
+            openModal('modal-status');
+        }
+
+        function saveCustomStatus() {
+            const icon = document.getElementById('input-status-icon').value;
+            const title = document.getElementById('input-status-title').value.trim() || 'กำลังร่ายเวทมนตร์';
+            const note = document.getElementById('input-status-note').value.trim() || 'ขอให้วันนี้เป็นวันที่ดี';
+            const mana = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-mana').value) || 80));
+            const insp = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-insp').value) || 85));
+
+            setQuickStatus(icon, title, note, mana, insp);
+            closeModal('modal-status');
+        }
+
+        // ==========================================
+        // 4. PROJECTS (ผลงาน) LOGIC
+        // ==========================================
+        function filterProjects(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.includes(category) || (category === 'all' && btn.textContent.includes('ทั้งหมด'))) {
+                    btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white/80', 'text-teal-800', 'border', 'border-teal-200');
+                } else {
+                    btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white/80', 'text-teal-800', 'border', 'border-teal-200');
+                }
+            });
+            renderProjects();
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const filtered = currentFilter === 'all' 
+                ? appData.projects 
+                : appData.projects.filter(p => p.category === currentFilter);
+
+            document.getElementById('project-count-badge').textContent = `${appData.projects.length} ผลงาน`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-teal-600">ยังไม่มีผลงานในหมวดหมู่นี้ ลองกดปุ่ม "เพิ่มผลงานใหม่" ด้านบนสิ!</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(proj => `
+                <div class="bg-white/85 rounded-2xl p-5 border border-amber-300/60 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group">
+                    ${isEditMode ? `
+                        <button onclick="deleteProject(${proj.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center transition" title="ลบผลงาน">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    ` : ''}
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-turquoise-100 to-teal-200 border border-amber-300 flex items-center justify-center text-2xl shadow-inner">
+                                ${proj.icon}
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-turquoise-100 text-teal-800">
+                                    ${proj.category}
+                                </span>
+                                <h3 class="font-bold text-teal-900 text-lg mt-1">${proj.title}</h3>
+                            </div>
+                        </div>
+                        <p class="text-sm text-teal-700/90 leading-relaxed mb-4">
+                            ${proj.desc}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-teal-50 flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${proj.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70">#${t}</span>`).join('')}
+                        </div>
+                        <button onclick="viewProjectDetail(${proj.id})" class="text-xs font-semibold text-teal-600 hover:text-teal-900 flex items-center gap-1">
+                            ดูรายละเอียด <i class="fa-solid fa-sparkles text-amber-500"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAddProjectModal() {
+            document.getElementById('modal-project-heading').textContent = 'เพิ่มผลงานใหม่เข้าคลังสมบัติ';
+            document.getElementById('modal-project-form').classList.remove('hidden');
+            document.getElementById('modal-project-view').classList.add('hidden');
+            document.getElementById('btn-save-project').classList.remove('hidden');
+            document.getElementById('proj-title').value = '';
+            document.getElementById('proj-desc').value = '';
+            document.getElementById('proj-tags').value = '';
+            openModal('modal-project');
+        }
+
+        function saveNewProject() {
+            const title = document.getElementById('proj-title').value.trim();
+            const category = document.getElementById('proj-category').value;
+            const icon = document.getElementById('proj-icon').value;
+            const desc = document.getElementById('proj-desc').value.trim();
+            const tagsRaw = document.getElementById('proj-tags').value.trim();
+
+            if (!title) {
+                showToast('กรุณาระบุชื่อผลงานก่อนบันทึก');
+                return;
+            }
+
+            const tags = tagsRaw ? tagsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Magic', 'Creative'];
+
+            appData.projects.unshift({
+                id: Date.now(),
+                title,
+                category,
+                icon,
+                desc: desc || 'ผลงานสร้างสรรค์ชิ้นพิเศษในอาณาจักรแห่งความฝัน',
+                tags
+            });
+
+            saveData();
+            renderProjects();
+            closeModal('modal-project');
+            showToast(`เพิ่มผลงาน "${title}" เข้าคลังสมบัติแล้ว!`);
+        }
+
+        function viewProjectDetail(id) {
+            const proj = appData.projects.find(p => p.id === id);
+            if (!proj) return;
+
+            document.getElementById('modal-project-heading').textContent = 'รายละเอียดสมบัติเวทมนตร์';
+            document.getElementById('modal-project-form').classList.add('hidden');
+            document.getElementById('btn-save-project').classList.add('hidden');
+            
+            const viewBox = document.getElementById('modal-project-view');
+            viewBox.classList.remove('hidden');
+            viewBox.innerHTML = `
+                <div class="bg-gradient-to-br from-teal-800 to-turquoise-700 text-white p-6 rounded-2xl text-center border border-amber-300">
+                    <div class="text-5xl mb-3">${proj.icon}</div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-white/20 text-amber-200">${proj.category}</span>
+                    <h4 class="font-serif text-2xl font-bold mt-2 text-white">${proj.title}</h4>
+                </div>
+                <div class="space-y-2">
+                    <h5 class="text-xs font-semibold text-teal-800 uppercase">คำอธิบายผลงาน</h5>
+                    <p class="text-sm text-teal-700 leading-relaxed bg-turquoise-50/70 p-4 rounded-xl border border-turquoise-100">${proj.desc}</p>
+                </div>
+                <div>
+                    <h5 class="text-xs font-semibold text-teal-800 uppercase mb-2">เครื่องมือและเวทมนตร์ที่ใช้</h5>
+                    <div class="flex flex-wrap gap-2">
+                        ${proj.tags.map(t => `<span class="text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-medium">${t}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            openModal('modal-project');
+        }
+
+        function deleteProject(id) {
+            appData.projects = appData.projects.filter(p => p.id !== id);
+            saveData();
+            renderProjects();
+            showToast('ลบผลงานออกจากคลังแล้ว');
+        }
+
+        // ==========================================
+        // 5. MEMORY (สมุดบันทึกความทรงจำ) LOGIC
+        // ==========================================
+        function getMemoryArtwork(theme) {
+            if (theme === 'starlight') {
+                return `
+                <svg viewBox="0 0 300 160" class="w-full h-36 object-cover rounded-xl">
+                    <defs>
+                        <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0f766e"/>
+                            <stop offset="100%" stop-color="#134e4a"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="300" height="160" fill="url(#gStar)"/>
+                    <circle cx="230" cy="40" r="22" fill="#fef08a" opacity="0.85"/>
+                    <path d="M0 160 L80 95 L150 140 L220 80 L300 160 Z" fill="#115e59"/>
+                    <circle cx="60" cy="40" r="2" fill="#fef08a"/>
+                    <circle cx="120" cy="30" r="2.5" fill="#99f6e4"/>
+                    <circle cx="180" cy="55" r="2" fill="#fef08a"/>
+                </svg>`;
+            } else if (theme === 'blossom') {
+                return `
+                <svg viewBox="0 0 300 160" class="w-full h-36 object-cover rounded-xl">
+                    <defs>
+                        <linearGradient id="gBlossom" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#99f6e4"/>
+                            <stop offset="100%" stop-color="#fef9c3"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="300" height="160" fill="url(#gBlossom)"/>
+                    <circle cx="150" cy="80" r="45" fill="#ffffff" opacity="0.5"/>
+                    <path d="M0 130 Q150 90 300 130 L300 160 L0 160 Z" fill="#2dd4bf" opacity="0.6"/>
+                    <circle cx="90" cy="60" r="6" fill="#facc15" opacity="0.8"/>
+                    <circle cx="210" cy="70" r="5" fill="#14b8a6" opacity="0.7"/>
+                </svg>`;
+            }
+            // Default: lagoon
+            return `
+            <svg viewBox="0 0 300 160" class="w-full h-36 object-cover rounded-xl">
+                <defs>
+                    <linearGradient id="gLagoon" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2dd4bf"/>
+                        <stop offset="100%" stop-color="#0f766e"/>
+                    </linearGradient>
+                </defs>
+                <rect width="300" height="160" fill="url(#gLagoon)"/>
+                <circle cx="150" cy="55" r="28" fill="#fef9c3" opacity="0.8"/>
+                <path d="M0 110 Q75 95 150 110 T300 110 L300 160 L0 160 Z" fill="#134e4a" opacity="0.65"/>
+                <path d="M0 130 Q75 120 150 130 T300 130 L300 160 L0 160 Z" fill="#5eead4" opacity="0.4"/>
+            </svg>`;
+        }
+
+        function renderMemories() {
+            const grid = document.getElementById('memory-grid');
+            document.getElementById('memory-count-badge').textContent = `${appData.memories.length} บันทึก`;
+
+            grid.innerHTML = appData.memories.map((mem, idx) => `
+                <div class="bg-[#fffdf9] rounded-2xl p-4 border border-amber-300/70 shadow-md relative flex flex-col justify-between transform ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'} hover:rotate-0 transition-all duration-300">
+                    <!-- Decorative Washi Tape -->
+                    <div class="washi-tape w-24 h-5 mx-auto -mt-6 mb-2 rounded-sm"></div>
+                    
+                    ${isEditMode ? `
+                        <button onclick="deleteMemory(${mem.id})" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    ` : ''}
+
+                    <div>
+                        <div class="overflow-hidden rounded-xl border border-teal-100 mb-3 shadow-inner">
+                            ${getMemoryArtwork(mem.theme)}
+                        </div>
+                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-amber-700 mb-1">
+                            <i class="fa-regular fa-clock"></i> ${mem.date}
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-teal-900 mb-2">${mem.title}</h3>
+                        <p class="text-xs sm:text-sm text-teal-800/85 leading-relaxed">
+                            ${mem.story}
+                        </p>
+                    </div>
+
+                    <div class="mt-4 pt-2 border-t border-amber-100 flex justify-between items-center text-[11px] text-teal-500">
+                        <span>หน้าบันทึกที่ #${appData.memories.length - idx}</span>
+                        <i class="fa-solid fa-sparkles text-amber-400"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAddMemoryModal() {
+            document.getElementById('mem-title').value = '';
+            document.getElementById('mem-date').value = '12 ธันวาคม 2026';
+            document.getElementById('mem-story').value = '';
+            openModal('modal-memory');
+        }
+
+        function saveNewMemory() {
+            const title = document.getElementById('mem-title').value.trim();
+            const date = document.getElementById('mem-date').value.trim() || 'วันนี้';
+            const theme = document.getElementById('mem-theme').value;
+            const story = document.getElementById('mem-story').value.trim();
+
+            if (!title) {
+                showToast('กรุณาตั้งชื่อความทรงจำก่อนบันทึก');
+                return;
+            }
+
+            appData.memories.unshift({
+                id: Date.now(),
+                title,
+                date,
+                theme,
+                story: story || 'ช่วงเวลาแสนพิเศษที่ถูกจารึกไว้ในสมุดบันทึกแห่งกาลเวลา'
+            });
+
+            saveData();
+            renderMemories();
+            closeModal('modal-memory');
+            showToast('บันทึกความทรงจำลงในสมุดเรียบร้อยแล้ว!');
+        }
+
+        function deleteMemory(id) {
+            appData.memories = appData.memories.filter(m => m.id !== id);
+            saveData();
+            renderMemories();
+            showToast('ลบหน้าบันทึกความทรงจำแล้ว');
+        }
+
+        // ==========================================
+        // 6. ABOUT (เกี่ยวกับฉัน & รูปโปรไฟล์) LOGIC
+        // ==========================================
+        function renderAbout() {
+            const a = appData.about;
+            document.getElementById('about-name').textContent = a.name;
+            document.getElementById('about-role').textContent = a.role;
+            document.getElementById('about-bio').textContent = a.bio;
+            document.getElementById('about-class').textContent = a.charClass;
+            document.getElementById('about-likes').textContent = a.likes;
+
+            const imgEl = document.getElementById('profile-avatar-img');
+            const svgEl = document.getElementById('profile-avatar-svg');
+            if (a.avatarDataUrl) {
+                imgEl.src = a.avatarDataUrl;
+                imgEl.classList.remove('hidden');
+                svgEl.classList.add('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                svgEl.classList.remove('hidden');
+            }
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appData.about.avatarDataUrl = e.target.result;
+                saveData();
+                renderAbout();
+                showToast('อัปเดตรูปภาพโปรไฟล์ในกรอบเทพนิยายแล้ว!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openEditAboutModal() {
+            const a = appData.about;
+            document.getElementById('edit-about-name').value = a.name;
+            document.getElementById('edit-about-role').value = a.role;
+            document.getElementById('edit-about-bio').value = a.bio;
+            document.getElementById('edit-about-class').value = a.charClass;
+            document.getElementById('edit-about-likes').value = a.likes;
+            openModal('modal-about');
+        }
+
+        function saveAboutInfo() {
+            appData.about.name = document.getElementById('edit-about-name').value.trim() || appData.about.name;
+            appData.about.role = document.getElementById('edit-about-role').value.trim() || appData.about.role;
+            appData.about.bio = document.getElementById('edit-about-bio').value.trim() || appData.about.bio;
+            appData.about.charClass = document.getElementById('edit-about-class').value.trim() || appData.about.charClass;
+            appData.about.likes = document.getElementById('edit-about-likes').value.trim() || appData.about.likes;
+
+            saveData();
+            renderAbout();
+            closeModal('modal-about');
+            showToast('บันทึกข้อมูลส่วนตัวเรียบร้อยแล้ว!');
+        }
+
+        // ==========================================
+        // 7. SCHEDULE (ตารางเรียน / ตารางสอน) LOGIC
+        // ==========================================
+        function renderDayTabs() {
+            const container = document.getElementById('day-tabs');
+            container.innerHTML = daysOfWeek.map(d => {
+                const isSelected = d.key === selectedDay;
+                const count = appData.schedule.filter(s => s.day === d.key).length;
+                return `
+                    <button onclick="selectScheduleDay('${d.key}')" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-2 ${
+                        isSelected 
+                        ? 'bg-teal-600 text-white shadow-md border border-amber-300' 
+                        : 'bg-white/80 text-teal-800 border border-teal-200 hover:bg-turquoise-50'
+                    }">
+                        <span>วัน${d.th}</span>
+                        <span class="px-1.5 py-0.5 text-[10px] rounded-full ${isSelected ? 'bg-amber-300 text-teal-950 font-bold' : 'bg-turquoise-100 text-teal-700'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectScheduleDay(dayKey) {
+            selectedDay = dayKey;
+            isWeekView = false;
+            document.getElementById('schedule-day-container').classList.remove('hidden');
+            document.getElementById('schedule-week-container').classList.add('hidden');
+            document.getElementById('toggle-week-view-btn').innerHTML = '<i class="fa-solid fa-table-columns mr-1"></i> แสดงภาพรวมทั้งสัปดาห์';
+            renderDayTabs();
+            renderSchedule();
+        }
+
+        function toggleWeekView() {
+            isWeekView = !isWeekView;
+            const dayBox = document.getElementById('schedule-day-container');
+            const weekBox = document.getElementById('schedule-week-container');
+            const btn = document.getElementById('toggle-week-view-btn');
+
+            if (isWeekView) {
+                dayBox.classList.add('hidden');
+                weekBox.classList.remove('hidden');
+                document.getElementById('selected-day-heading').innerHTML = '<i class="fa-solid fa-calendar-week text-amber-500"></i> ภาพรวมตารางเรียน/สอนทั้งสัปดาห์';
+                btn.innerHTML = '<i class="fa-solid fa-calendar-day mr-1"></i> กลับสู่มุมมองรายวัน';
+                renderWeekOverview();
+            } else {
+                dayBox.classList.remove('hidden');
+                weekBox.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-table-columns mr-1"></i> แสดงภาพรวมทั้งสัปดาห์';
+                renderSchedule();
+            }
+        }
+
+        function renderSchedule() {
+            const dayObj = daysOfWeek.find(d => d.key === selectedDay);
+            if (!isWeekView && dayObj) {
+                document.getElementById('selected-day-heading').innerHTML = `<i class="fa-solid fa-sun text-amber-500"></i> วัน${dayObj.th} (${dayObj.key})`;
+            }
+
+            const items = appData.schedule.filter(s => s.day === selectedDay);
+            const container = document.getElementById('schedule-day-container');
+
+            // Update Home Today Summary (using Monday or current selected day)
+            updateHomeScheduleSummary();
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-white/50 rounded-2xl border border-dashed border-teal-300">
+                        <div class="text-3xl mb-2">🌿</div>
+                        <p class="text-sm text-teal-700">ไม่มีตารางเรียนหรือตารางสอนในวันนี้ เป็นวันแห่งการพักผ่อน!</p>
+                        <button onclick="openScheduleModal()" class="mt-3 text-xs font-semibold text-teal-600 hover:underline">+ เพิ่มรายการใหม่</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const badgeStyle = item.type === 'สอน' 
+                    ? 'bg-amber-100 text-amber-800 border-amber-300' 
+                    : item.type === 'เรียน'
+                    ? 'bg-turquoise-100 text-teal-800 border-turquoise-300'
+                    : 'bg-purple-100 text-purple-800 border-purple-200';
+
+                return `
+                <div class="bg-white/85 rounded-2xl p-4 sm:p-5 border border-teal-200/80 hover:border-amber-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div class="px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-center min-w-[125px]">
+                            <div class="text-xs text-teal-600 font-medium">ช่วงเวลา</div>
+                            <div class="text-xs sm:text-sm font-bold text-teal-900 mt-0.5">${item.time}</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
+                                    ${item.type === 'สอน' ? '🪄 คาบสอน' : item.type === 'เรียน' ? '📚 คาบเรียน' : '✨ ภารกิจ'}
+                                </span>
+                                <span class="text-xs text-teal-600 flex items-center gap-1">
+                                    <i class="fa-solid fa-location-dot text-amber-500"></i> ${item.location}
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-teal-900 text-base">${item.subject}</h4>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                        <button onclick="openScheduleModal(${item.id})" class="px-3 py-1.5 rounded-xl bg-turquoise-50 hover:bg-turquoise-100 text-teal-700 text-xs font-medium transition flex items-center gap-1">
+                            <i class="fa-solid fa-pen"></i> แก้ไข
+                        </button>
+                        <button onclick="deleteScheduleItem(${item.id})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium transition flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can"></i> ลบ
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderWeekOverview() {
+            const weekBox = document.getElementById('schedule-week-container');
+            weekBox.innerHTML = daysOfWeek.map(d => {
+                const items = appData.schedule.filter(s => s.day === d.key);
+                return `
+                    <div class="bg-white/80 rounded-2xl p-4 border border-teal-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center border-b border-teal-100 pb-2 mb-3">
+                                <span class="font-bold text-teal-900 text-sm">วัน${d.th}</span>
+                                <span class="text-[11px] text-teal-500">${items.length} รายการ</span>
+                            </div>
+                            <div class="space-y-2">
+                                ${items.length === 0 ? '<p class="text-xs text-teal-400 italic">ว่าง / พักผ่อน</p>' : items.map(i => `
+                                    <div class="p-2 rounded-xl bg-turquoise-50/80 border border-turquoise-100 text-xs">
+                                        <div class="font-semibold text-amber-700 text-[10px]">${i.time} • ${i.type}</div>
+                                        <div class="font-medium text-teal-900 mt-0.5">${i.subject}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button onclick="selectScheduleDay('${d.key}')" class="mt-3 text-[11px] text-teal-600 hover:text-teal-900 font-medium text-right">
+                            จัดการวัน${d.th} →
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openScheduleModal(editId = null) {
+            const heading = document.getElementById('modal-sched-heading');
+            const idInput = document.getElementById('sched-edit-id');
+
+            if (editId) {
+                const item = appData.schedule.find(s => s.id === editId);
+                if (!item) return;
+                heading.textContent = 'แก้ไขตารางเรียน / ตารางสอน';
+                idInput.value = item.id;
+                document.getElementById('sched-day').value = item.day;
+                document.getElementById('sched-type').value = item.type;
+                document.getElementById('sched-time').value = item.time;
+                document.getElementById('sched-subject').value = item.subject;
+                document.getElementById('sched-location').value = item.location;
+            } else {
+                heading.textContent = 'เพิ่มตารางเรียน / ตารางสอน';
+                idInput.value = '';
+                document.getElementById('sched-day').value = selectedDay;
+                document.getElementById('sched-type').value = 'เรียน';
+                document.getElementById('sched-time').value = '09:00 - 11:00 น.';
+                document.getElementById('sched-subject').value = '';
+                document.getElementById('sched-location').value = '';
+            }
+            openModal('modal-schedule');
+        }
+
+        function saveScheduleItem() {
+            const editId = document.getElementById('sched-edit-id').value;
+            const day = document.getElementById('sched-day').value;
+            const type = document.getElementById('sched-type').value;
+            const time = document.getElementById('sched-time').value.trim() || 'ตลอดวัน';
+            const subject = document.getElementById('sched-subject').value.trim();
+            const location = document.getElementById('sched-location').value.trim() || 'อาณาจักรออนไลน์';
+
+            if (!subject) {
+                showToast('กรุณาระบุชื่อวิชาหรือหัวข้อก่อนบันทึก');
+                return;
+            }
+
+            if (editId) {
+                const idx = appData.schedule.findIndex(s => s.id === parseInt(editId));
+                if (idx !== -1) {
+                    appData.schedule[idx] = { id: parseInt(editId), day, type, time, subject, location };
+                }
+                showToast('อัปเดตตารางเรียน/สอนเรียบร้อย!');
+            } else {
+                appData.schedule.push({
+                    id: Date.now(),
+                    day,
+                    type,
+                    time,
+                    subject,
+                    location
+                });
+                showToast('เพิ่มรายการลงในตารางเวลาแล้ว!');
+            }
+
+            selectedDay = day;
+            saveData();
+            renderDayTabs();
+            if (isWeekView) renderWeekOverview();
+            else renderSchedule();
+            closeModal('modal-schedule');
+        }
+
+        function deleteScheduleItem(id) {
+            appData.schedule = appData.schedule.filter(s => s.id !== id);
+            saveData();
+            renderDayTabs();
+            if (isWeekView) renderWeekOverview();
+            else renderSchedule();
+            showToast('ลบรายการออกจากตารางแล้ว');
+        }
+
+        function updateHomeScheduleSummary() {
+            const jsDayIndex = new Date().getDay(); // 0 = Sun, 1 = Mon...
+            const mapDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayKey = mapDays[jsDayIndex];
+            const dayObj = daysOfWeek.find(d => d.key === todayKey);
+            const todayItems = appData.schedule.filter(s => s.day === todayKey);
+
+            document.getElementById('home-today-day').textContent = `วัน${dayObj.th}`;
+            const summaryEl = document.getElementById('home-today-summary');
+
+            if (todayItems.length === 0) {
+                summaryEl.textContent = 'วันนี้ไม่มีคาบเรียนหรือคาบสอน สามารถพักผ่อนได้เต็มที่';
+            } else {
+                summaryEl.innerHTML = `มีทั้งหมด <strong>${todayItems.length} รายการ</strong> เริ่มต้นด้วย "${todayItems[0].subject}" (${todayItems[0].time})`;
+            }
+        }
+
+        // ==========================================
+        // 8. UTILITIES (Modals, Clipboard, Toast)
+        // ==========================================
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function copyContact(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`คัดลอกอีเมล "${text}" เรียบร้อยแล้ว!`);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('fairy-toast');
+            const msgEl = document.getElementById('fairy-toast-msg');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // ==========================================
+        // 9. MAGICAL SPARKLES & FIREFLIES CANVAS
+        // ==========================================
+        function initSparkles() {
+            const canvas = document.getElementById('sparkle-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const colors = ['#fef08a', '#5eead4', '#ffffff', '#fde047', '#99f6e4'];
+
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.5 + 0.8,
+                    dx: (Math.random() - 0.5) * 0.4,
+                    dy: -Math.random() * 0.5 - 0.15,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random(),
+                    pulse: Math.random() * 0.03 + 0.01
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.alpha += p.pulse;
+                    if (p.alpha > 1 || p.alpha < 0.1) p.pulse *= -1;
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // ==========================================
+        // 10. INITIALIZE APP ON LOAD
+        // ==========================================
+        window.onload = function() {
+            initSparkles();
+            renderStatus();
+            renderProjects();
+            renderMemories();
+            renderAbout();
+            renderDayTabs();
+            renderSchedule();
+        };
+    </script>
+</body>
+</html>
