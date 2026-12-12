@@ -169,6 +169,11 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
 
+        /* Admin-only element visibility */
+        body:not(.is-admin) .admin-only {
+            display: none !important;
+        }
+
         /* ========================================== */
         /* ENCHANTED GRIMOIRE / STORYBOOK POPUP       */
         /* ========================================== */
@@ -281,8 +286,8 @@
                     </button>
                 </nav>
 
-                <!-- Language Switcher + Global Edit Mode Toggle -->
-                <div class="flex items-center gap-2">
+                <!-- Language Switcher + Admin Auth Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-2">
                     <!-- Bilingual Switcher (TH / EN) -->
                     <div class="inline-flex items-center rounded-2xl bg-turquoise-100/90 border border-teal-300/70 p-0.5 shadow-sm" role="group" aria-label="Language switcher">
                         <button id="lang-btn-th" onclick="setLanguage('th')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all bg-teal-600 text-white shadow-sm">
@@ -293,10 +298,34 @@
                         </button>
                     </div>
 
-                    <button id="edit-mode-toggle" onclick="toggleEditMode()" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border border-amber-400/70 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition-all flex items-center gap-1.5 shadow-sm">
+                    <!-- Admin Login Button (shown when NOT logged in) -->
+                    <button id="btn-admin-login-open" onclick="openAdminLoginModal()" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border border-teal-300/80 bg-white/85 text-teal-800 hover:bg-turquoise-50 transition-all flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-key text-amber-500"></i>
+                        <span data-i18n="btnAdminLogin">แอดมิน</span>
+                    </button>
+
+                    <!-- Admin Logged-In Controls (Edit Mode + Logout) -->
+                    <button id="edit-mode-toggle" onclick="toggleEditMode()" class="admin-only px-3 py-2 rounded-2xl text-xs font-medium border border-amber-400/70 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition-all flex items-center gap-1.5 shadow-sm">
                         <i class="fa-solid fa-pen-nib"></i>
                         <span id="edit-mode-label">โหมดแก้ไข: ปิด</span>
                     </button>
+                    <button id="btn-admin-logout" onclick="handleAdminLogout()" class="admin-only px-3 py-2 rounded-2xl text-xs font-medium border border-rose-200 bg-rose-50/90 text-rose-700 hover:bg-rose-100 transition-all flex items-center gap-1.5 shadow-sm" title="Sign out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span data-i18n="btnLogout">ออก</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subtle Cloud Sync + Admin Status Bar (only visible when Admin is signed in) -->
+            <div class="admin-only mt-2 px-4 py-1.5 rounded-2xl bg-teal-900/90 text-turquoise-100 text-xs flex flex-wrap items-center justify-between gap-2 border border-amber-400/50 shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="font-medium text-amber-200" data-i18n="adminBanner">เข้าสู่ระบบแอดมินแล้ว:</span>
+                    <span id="admin-email-display" class="text-white font-semibold">pearwa510516@gmail.com</span>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] text-turquoise-200">
+                    <i class="fa-solid fa-cloud-check text-emerald-300"></i>
+                    <span id="cloud-sync-status" data-i18n="cloudConnected">เชื่อมต่อฐานข้อมูล Cloud Firestore แล้ว</span>
                 </div>
             </div>
         </header>
@@ -307,7 +336,6 @@
         <section id="page-home" class="page-section active space-y-6 mt-2">
             <!-- Hero Welcome Banner -->
             <div class="fairy-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-                <!-- Decorative Corner Ornaments -->
                 <div class="absolute top-3 left-4 text-amber-400/50 text-2xl"><i class="fa-solid fa-sparkles"></i></div>
                 <div class="absolute bottom-3 right-5 text-turquoise-400/50 text-3xl"><i class="fa-solid fa-moon"></i></div>
 
@@ -387,8 +415,8 @@
                                 </div>
                             </div>
 
-                            <!-- Interactive Mood / Status Switcher -->
-                            <div>
+                            <!-- Admin-Only Mood / Status Switcher -->
+                            <div class="admin-only">
                                 <p class="text-xs text-turquoise-200 mb-2" data-i18n="switchStatusPrompt">เปลี่ยนสถานะหรือส่งพลังเวทมนตร์:</p>
                                 <div class="grid grid-cols-4 gap-2">
                                     <button onclick="setQuickPreset('coding')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
@@ -416,7 +444,6 @@
 
             <!-- Magical Dashboard Highlights (3 Cards) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Today's Quest Summary -->
                 <div class="fairy-card rounded-3xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -433,7 +460,6 @@
                     </button>
                 </div>
 
-                <!-- Featured Artifact -->
                 <div class="fairy-card rounded-3xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -450,7 +476,6 @@
                     </button>
                 </div>
 
-                <!-- Latest Memory -->
                 <div class="fairy-card rounded-3xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -482,7 +507,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="openAddProjectModal()" class="btn-magic text-white px-4 py-2 rounded-2xl text-sm font-medium flex items-center gap-1.5">
+                        <button onclick="openAddProjectModal()" class="admin-only btn-magic text-white px-4 py-2 rounded-2xl text-sm font-medium flex items-center gap-1.5">
                             <i class="fa-solid fa-plus"></i> <span data-i18n="btnAddProject">เพิ่มผลงานใหม่</span>
                         </button>
                     </div>
@@ -505,9 +530,7 @@
                 </div>
 
                 <!-- Projects Grid -->
-                <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
-                    <!-- Rendered dynamically via JS -->
-                </div>
+                <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6"></div>
             </div>
         </section>
 
@@ -527,7 +550,7 @@
                             <i class="fa-solid fa-book-open text-amber-600"></i>
                             <span data-i18n="btnOpenGrimoire">เปิดตำราบันทึก</span>
                         </button>
-                        <button onclick="openAddMemoryModal()" class="btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
+                        <button onclick="openAddMemoryModal()" class="admin-only btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
                             <i class="fa-solid fa-feather-pointed"></i>
                             <span data-i18n="btnAddMemory">เขียนบันทึกใหม่</span>
                         </button>
@@ -535,9 +558,7 @@
                 </div>
 
                 <!-- Scrapbook / Memory Cards Grid -->
-                <div id="memory-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                    <!-- Rendered dynamically via JS -->
-                </div>
+                <div id="memory-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
             </div>
         </section>
 
@@ -575,12 +596,12 @@
                             </div>
                         </div>
 
-                        <label class="mt-5 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/90 hover:bg-turquoise-50 text-teal-800 border border-amber-400/60 text-xs sm:text-sm font-medium shadow-sm transition-all">
+                        <label class="admin-only mt-5 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/90 hover:bg-turquoise-50 text-teal-800 border border-amber-400/60 text-xs sm:text-sm font-medium shadow-sm transition-all">
                             <i class="fa-solid fa-camera-retro text-teal-600"></i>
                             <span data-i18n="btnUploadAvatar">อัปโหลดรูปภาพโปรไฟล์</span>
                             <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
                         </label>
-                        <p class="text-[11px] text-teal-600 mt-1.5" data-i18n="uploadHint">รองรับไฟล์รูปภาพ JPG, PNG (แสดงผลทันที)</p>
+                        <p class="admin-only text-[11px] text-teal-600 mt-1.5" data-i18n="uploadHint">รองรับไฟล์รูปภาพ JPG, PNG (บันทึกขึ้นฐานข้อมูลทันที)</p>
                     </div>
 
                     <!-- Right Column: Bio, Info & Magic Skills -->
@@ -595,12 +616,11 @@
                                     นักออกแบบเว็บไซต์ • นักพัฒนา • ผู้หลงใหลในโลกเทพนิยาย
                                 </p>
                             </div>
-                            <button onclick="openEditAboutModal()" class="self-start px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-medium flex items-center gap-1.5 transition-all">
+                            <button onclick="openEditAboutModal()" class="admin-only self-start px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-medium flex items-center gap-1.5 transition-all">
                                 <i class="fa-solid fa-pen"></i> <span data-i18n="btnEditAbout">แก้ไขประวัติ</span>
                             </button>
                         </div>
 
-                        <!-- Bio Description -->
                         <div class="bg-white/60 rounded-2xl p-5 border border-turquoise-100">
                             <h3 class="text-sm font-semibold text-teal-800 mb-2 flex items-center gap-2">
                                 <i class="fa-solid fa-book-open text-amber-500"></i> <span data-i18n="bioHeading">เรื่องราวของฉัน (Biography)</span>
@@ -608,7 +628,6 @@
                             <p id="about-bio" class="text-sm sm:text-base text-teal-800/90 leading-relaxed"></p>
                         </div>
 
-                        <!-- Personal Attributes Grid -->
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <div class="bg-turquoise-50/80 p-3.5 rounded-2xl border border-turquoise-200/70">
                                 <div class="text-xs text-teal-600" data-i18n="attrClassLabel">ฉายา / คลาส</div>
@@ -628,7 +647,6 @@
                             </div>
                         </div>
 
-                        <!-- Magic Skills (Progress Bars) -->
                         <div>
                             <h3 class="text-sm font-semibold text-teal-800 mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-wand-sparkles text-teal-600"></i> <span data-i18n="skillsHeading">ทักษะเวทมนตร์ (Magical Skills)</span>
@@ -673,11 +691,10 @@
                             </div>
                         </div>
 
-                        <!-- Contact Crystals -->
                         <div class="pt-2 flex flex-wrap items-center gap-3">
                             <span class="text-xs font-medium text-teal-700" data-i18n="contactLabel">ช่องทางส่งสารนกพิราบ:</span>
-                            <button onclick="copyContact('lumina.fairy@sanctuary.com')" class="px-3.5 py-1.5 rounded-full bg-teal-700 text-white text-xs hover:bg-teal-800 transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-envelope"></i> lumina.fairy@sanctuary.com
+                            <button onclick="copyContact('pearwa510516@gmail.com')" class="px-3.5 py-1.5 rounded-full bg-teal-700 text-white text-xs hover:bg-teal-800 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-envelope"></i> pearwa510516@gmail.com
                             </button>
                             <button onclick="showToast(t('toastInstagram'))" class="px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 text-xs hover:bg-turquoise-50 transition flex items-center gap-1.5">
                                 <i class="fa-brands fa-instagram text-pink-600"></i> @lumina.magic
@@ -700,13 +717,13 @@
                         <p class="text-sm text-teal-700 mt-1" data-i18n="scheduleSub">จัดการตารางเวลาการเรียนรู้ การสอน และภารกิจสำคัญในแต่ละวัน</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="openScheduleModal()" class="btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
+                        <button onclick="openScheduleModal()" class="admin-only btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
                             <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btnAddSchedule">เพิ่มตารางเรียน/สอน</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- View Mode Switcher Bar (3 Modes: Grid Table / Daily / Weekly Cards) -->
+                <!-- View Mode Switcher Bar -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div class="inline-flex flex-wrap items-center gap-1.5 bg-turquoise-50/90 p-1.5 rounded-2xl border border-teal-200/80">
                         <button id="view-btn-grid" onclick="setScheduleView('grid')" class="sched-view-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 bg-teal-600 text-white shadow-sm">
@@ -742,35 +759,27 @@
 
                 <!-- 1. RECTANGULAR TIMETABLE GRID VIEW -->
                 <div id="schedule-grid-wrapper" class="space-y-2">
-                    <p class="text-xs text-teal-600 flex items-center gap-1.5" data-i18n="gridHint">
+                    <p class="admin-only text-xs text-teal-600 flex items-center gap-1.5">
                         <i class="fa-solid fa-circle-info text-amber-500"></i>
-                        คลิกที่ช่องว่างเพื่อเพิ่มตาราง หรือคลิกที่การ์ดวิชาเพื่อแก้ไข
+                        <span data-i18n="gridHint">คลิกที่ช่องว่างเพื่อเพิ่มตาราง หรือคลิกที่การ์ดวิชาเพื่อแก้ไข</span>
                     </p>
                     <div class="overflow-x-auto rounded-2xl border border-teal-200 bg-white/85 shadow-sm">
-                        <table class="timetable-grid-table w-full text-left" id="schedule-grid-table">
-                            <!-- Rendered dynamically via JS -->
-                        </table>
+                        <table class="timetable-grid-table w-full text-left" id="schedule-grid-table"></table>
                     </div>
                 </div>
 
                 <!-- 2. SINGLE DAY DETAILED VIEW -->
                 <div id="schedule-day-wrapper" class="hidden space-y-4">
-                    <div class="flex overflow-x-auto pb-2 gap-2" id="day-tabs">
-                        <!-- Generated dynamically via JS -->
-                    </div>
+                    <div class="flex overflow-x-auto pb-2 gap-2" id="day-tabs"></div>
                     <h3 id="selected-day-heading" class="font-semibold text-lg text-teal-900 flex items-center gap-2">
                         <i class="fa-solid fa-sun text-amber-500"></i> วันจันทร์ (Monday)
                     </h3>
-                    <div id="schedule-day-container" class="space-y-3">
-                        <!-- Rendered dynamically via JS -->
-                    </div>
+                    <div id="schedule-day-container" class="space-y-3"></div>
                 </div>
 
                 <!-- 3. FULL WEEK CARDS OVERVIEW -->
                 <div id="schedule-week-wrapper" class="hidden">
-                    <div id="schedule-week-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <!-- Rendered dynamically via JS -->
-                    </div>
+                    <div id="schedule-week-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
                 </div>
             </div>
         </section>
@@ -778,13 +787,45 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODALS (Custom Dialogs - No alert() or confirm())         -->
+    <!-- MODALS                                                    -->
     <!-- ========================================================= -->
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="modal-admin-login" onclick="if(event.target === this) closeModal('modal-admin-login')" class="fixed inset-0 z-50 hidden bg-teal-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fairy-card bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-teal-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <i class="fa-solid fa-crown"></i>
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-teal-900" data-i18n="modalLoginTitle">เข้าสู่ระบบแอดมิน</h3>
+                </div>
+                <button onclick="closeModal('modal-admin-login')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-teal-700" data-i18n="modalLoginDesc">เฉพาะผู้ดูแลอาณาจักรเท่านั้นที่สามารถแก้ไขข้อมูลบนฐานข้อมูลได้</p>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelEmail">อีเมลแอดมิน (Email)</label>
+                    <input type="email" id="login-email" required placeholder="pearwa510516@gmail.com" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelPassword">รหัสผ่าน (Password)</label>
+                    <input type="password" id="login-password" required placeholder="••••••" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <p id="login-error-msg" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-admin-login')" class="px-4 py-2 rounded-xl text-sm text-teal-700 hover:bg-teal-50" data-i18n="btnCancel">ยกเลิก</button>
+                    <button type="submit" id="btn-login-submit" class="btn-magic text-white px-5 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="btnSignIn">เข้าสู่ระบบ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- 0. ENCHANTED GRIMOIRE / MEMORY BOOK POPUP -->
     <div id="modal-grimoire" onclick="if(event.target === this) closeModal('modal-grimoire')" class="fixed inset-0 z-50 hidden bg-teal-950/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="grimoire-cover rounded-3xl max-w-4xl w-full p-2.5 sm:p-4 relative my-auto">
-            <!-- Top Ribbon & Close Button -->
             <div class="flex items-center justify-between px-3 pb-2.5 text-amber-200">
                 <div class="flex items-center gap-2 text-xs sm:text-sm font-serif tracking-wider">
                     <i class="fa-solid fa-book-sparkles text-amber-300"></i>
@@ -795,11 +836,9 @@
                 </button>
             </div>
 
-            <!-- Open Two-Page Book Spread -->
             <div class="grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-inner">
-                <!-- LEFT PAGE: Enchanted Artwork & Seal -->
+                <!-- LEFT PAGE -->
                 <div class="parchment-page book-spine-left p-5 sm:p-7 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-amber-300/60">
-                    <!-- Gold Corner Ornaments -->
                     <div class="gold-corner absolute top-3 left-3 border-t-2 border-l-2 rounded-tl-md pointer-events-none"></div>
                     <div class="gold-corner absolute bottom-3 left-3 border-b-2 border-l-2 rounded-bl-md pointer-events-none"></div>
 
@@ -808,15 +847,9 @@
                             <span id="grimoire-chapter" class="font-serif font-bold tracking-wide">Chapter I</span>
                             <span id="grimoire-theme-badge" class="px-2.5 py-0.5 rounded-full bg-turquoise-100/90 text-teal-800 border border-teal-300/60 text-[11px] font-medium">Lagoon</span>
                         </div>
-
-                        <!-- Framed Illustration -->
                         <div class="p-2 bg-white/90 rounded-2xl border-2 border-amber-300/80 shadow-md">
-                            <div id="grimoire-artwork" class="overflow-hidden rounded-xl">
-                                <!-- SVG injected via JS -->
-                            </div>
+                            <div id="grimoire-artwork" class="overflow-hidden rounded-xl"></div>
                         </div>
-
-                        <!-- Date Wax Seal -->
                         <div class="mt-5 flex items-center justify-center">
                             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-400/70 text-amber-900 text-xs font-medium shadow-sm">
                                 <i class="fa-solid fa-feather-pointed text-amber-600"></i>
@@ -831,29 +864,22 @@
                     </div>
                 </div>
 
-                <!-- RIGHT PAGE: Title, Story & Page Flip Controls -->
+                <!-- RIGHT PAGE -->
                 <div class="parchment-page book-spine-right p-5 sm:p-7 relative flex flex-col justify-between min-h-[320px]">
-                    <!-- Gold Corner Ornaments -->
                     <div class="gold-corner absolute top-3 right-3 border-t-2 border-r-2 rounded-tr-md pointer-events-none"></div>
                     <div class="gold-corner absolute bottom-3 right-3 border-b-2 border-r-2 rounded-br-md pointer-events-none"></div>
 
                     <div>
                         <div class="text-center mb-4">
                             <div class="text-amber-500 text-sm mb-1"><i class="fa-solid fa-sparkles"></i></div>
-                            <h3 id="grimoire-entry-title" class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 leading-snug">
-                                ค่ำคืนแห่งหิ่งห้อยริมทะเลสาบ
-                            </h3>
+                            <h3 id="grimoire-entry-title" class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 leading-snug"></h3>
                             <div class="w-24 h-0.5 mx-auto mt-3 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
                         </div>
-
                         <div class="bg-white/55 rounded-2xl p-4 sm:p-5 border border-amber-200/70 min-h-[150px]">
-                            <p id="grimoire-story" class="text-sm sm:text-base text-teal-900/90 leading-relaxed whitespace-pre-line">
-                                ...
-                            </p>
+                            <p id="grimoire-story" class="text-sm sm:text-base text-teal-900/90 leading-relaxed whitespace-pre-line"></p>
                         </div>
                     </div>
 
-                    <!-- Page Flipper Controls -->
                     <div class="mt-6 pt-3 border-t border-amber-200/70 flex items-center justify-between gap-2">
                         <button id="grimoire-prev-btn" onclick="flipGrimoirePage(-1)" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-medium flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-chevron-left"></i>
@@ -1105,8 +1131,54 @@
         </div>
     </div>
 
-    <!-- JavaScript Application Logic -->
-    <script>
+    <!-- Firebase Modular SDK + Application Logic -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            getDoc,
+            collection,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            query,
+            orderBy
+        } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+        // ==========================================
+        // 0. FIREBASE INITIALIZATION
+        // ==========================================
+        const ADMIN_EMAIL = 'pearwa510516@gmail.com';
+        const firebaseConfig = {
+            apiKey: "AIzaSyChWJV169AgKfAkuv2RkGLQsDzT6WYixXQ",
+            authDomain: "fairy-tale-portfolio.firebaseapp.com",
+            projectId: "fairy-tale-portfolio",
+            storageBucket: "fairy-tale-portfolio.firebasestorage.app",
+            messagingSenderId: "446303534900",
+            appId: "1:446303534900:web:582dd8062c3971876caf61"
+        };
+
+        const fbApp = initializeApp(firebaseConfig);
+        const auth = getAuth(fbApp);
+        const db = getFirestore(fbApp);
+
+        let isAdminUser = false;
+        let dbHasStatus = false;
+        let dbHasAbout = false;
+        let dbProjectsLoaded = false;
+        let dbMemoriesLoaded = false;
+        let dbScheduleLoaded = false;
+        let hasSeededDefaults = false;
+
         // ==========================================
         // 1. BILINGUAL DICTIONARY (TH / EN)
         // ==========================================
@@ -1121,6 +1193,20 @@
                 navMemory: 'ความทรงจำ',
                 navAbout: 'เกี่ยวกับฉัน',
                 navSchedule: 'ตารางเรียน/สอน',
+                btnAdminLogin: 'แอดมิน',
+                btnLogout: 'ออก',
+                adminBanner: 'เข้าสู่ระบบแอดมินแล้ว:',
+                cloudConnected: 'เชื่อมต่อฐานข้อมูล Cloud Firestore แล้ว',
+                modalLoginTitle: 'เข้าสู่ระบบแอดมิน',
+                modalLoginDesc: 'เฉพาะผู้ดูแลอาณาจักรเท่านั้นที่สามารถแก้ไขข้อมูลบนฐานข้อมูลได้',
+                labelEmail: 'อีเมลแอดมิน (Email)',
+                labelPassword: 'รหัสผ่าน (Password)',
+                btnSignIn: 'เข้าสู่ระบบ',
+                loginSuccess: 'ยินดีต้อนรับกลับสู่อาณาจักร! เข้าสู่ระบบแอดมินเรียบร้อย ✨',
+                logoutSuccess: 'ออกจากระบบแอดมินแล้ว',
+                loginError: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง',
+                unauthorizedAdmin: 'บัญชีนี้ไม่มีสิทธิ์แอดมินของเว็บไซต์นี้',
+                adminOnlyNotice: 'เฉพาะแอดมินเท่านั้นที่แก้ไขข้อมูลได้ กรุณาเข้าสู่ระบบแอดมินก่อน',
                 editOn: 'โหมดแก้ไข: เปิด',
                 editOff: 'โหมดแก้ไข: ปิด',
                 heroBadge: 'ยินดีต้อนรับสู่วิหารแห่งแสงเทอร์ควอยซ์',
@@ -1150,7 +1236,7 @@
                 btnAddProject: 'เพิ่มผลงานใหม่',
                 filterAll: 'ทั้งหมด (All)',
                 viewDetails: 'ดูรายละเอียด',
-                emptyProjects: 'ยังไม่มีผลงานในหมวดหมู่นี้ ลองกดปุ่ม "เพิ่มผลงานใหม่" ด้านบนสิ!',
+                emptyProjects: 'ยังไม่มีผลงานในหมวดหมู่นี้',
                 memoryHeading: 'สมุดบันทึกแห่งความทรงจำ',
                 memorySub: 'เก็บรักษาเรื่องราว ภาพประทับใจ และช่วงเวลาแสนวิเศษเอาไว้ตลอดกาล — คลิกที่การ์ดเพื่อเปิดอ่านในตำราบันทึก',
                 btnOpenGrimoire: 'เปิดตำราบันทึก',
@@ -1163,7 +1249,7 @@
                 grimoireNext: 'หน้าถัดไป',
                 avatarPlaceholder: 'ภาพเงาผู้ร่ายเวท',
                 btnUploadAvatar: 'อัปโหลดรูปภาพโปรไฟล์',
-                uploadHint: 'รองรับไฟล์รูปภาพ JPG, PNG (แสดงผลทันที)',
+                uploadHint: 'รองรับไฟล์รูปภาพ JPG, PNG (บันทึกขึ้นฐานข้อมูลทันที)',
                 btnEditAbout: 'แก้ไขประวัติ',
                 bioHeading: 'เรื่องราวของฉัน (Biography)',
                 attrClassLabel: 'ฉายา / คลาส',
@@ -1190,7 +1276,7 @@
                 btnEdit: 'แก้ไข',
                 btnDelete: 'ลบ',
                 freeRest: 'ว่าง / พักผ่อน',
-                manageDay: 'จัดการ',
+                manageDay: 'ดูตาราง',
                 itemsUnit: 'รายการ',
                 projectsUnit: 'ผลงาน',
                 memoriesUnit: 'บันทึก',
@@ -1232,25 +1318,26 @@
                 btnSaveSchedule: 'บันทึกตาราง',
                 modalSchedAddTitle: 'เพิ่มตารางเรียน / ตารางสอน',
                 modalSchedEditTitle: 'แก้ไขตารางเรียน / ตารางสอน',
-                updatedJustNow: 'อัปเดตเมื่อสักครู่',
+                updatedJustNow: 'ซิงค์กับฐานข้อมูลแล้ว',
                 toastEditOn: 'เปิดโหมดแก้ไขแล้ว สามารถลบหรือปรับแต่งรายการต่างๆ ได้',
-                toastStatusChanged: 'เปลี่ยนสถานะเรียบร้อยแล้ว!',
-                toastProjAdded: 'เพิ่มผลงานเข้าคลังสมบัติแล้ว!',
-                toastProjDeleted: 'ลบผลงานออกจากคลังแล้ว',
+                toastStatusChanged: 'บันทึกสถานะขึ้นฐานข้อมูลเรียบร้อย!',
+                toastProjAdded: 'บันทึกผลงานขึ้นฐานข้อมูลเรียบร้อย!',
+                toastProjDeleted: 'ลบผลงานออกจากฐานข้อมูลแล้ว',
                 toastProjNeedTitle: 'กรุณาระบุชื่อผลงานก่อนบันทึก',
-                toastMemAdded: 'บันทึกความทรงจำลงในตำราเรียบร้อยแล้ว!',
+                toastMemAdded: 'บันทึกความทรงจำขึ้นฐานข้อมูลเรียบร้อย!',
                 toastMemDeleted: 'ลบหน้าบันทึกความทรงจำแล้ว',
                 toastMemNeedTitle: 'กรุณาตั้งชื่อความทรงจำก่อนบันทึก',
                 toastMemEmpty: 'ยังไม่มีบันทึกความทรงจำในตำรา',
-                toastAvatarUpdated: 'อัปเดตรูปภาพโปรไฟล์ในกรอบเทพนิยายแล้ว!',
-                toastAboutSaved: 'บันทึกข้อมูลส่วนตัวเรียบร้อยแล้ว!',
-                toastSchedAdded: 'เพิ่มรายการลงในตารางเวลาแล้ว!',
-                toastSchedUpdated: 'อัปเดตตารางเรียน/สอนเรียบร้อย!',
-                toastSchedDeleted: 'ลบรายการออกจากตารางแล้ว',
+                toastAvatarUpdated: 'บันทึกรูปภาพโปรไฟล์ขึ้นฐานข้อมูลแล้ว!',
+                toastAboutSaved: 'บันทึกข้อมูลส่วนตัวขึ้นฐานข้อมูลแล้ว!',
+                toastSchedAdded: 'เพิ่มรายการลงในฐานข้อมูลแล้ว!',
+                toastSchedUpdated: 'อัปเดตตารางเรียน/สอนบนฐานข้อมูลแล้ว!',
+                toastSchedDeleted: 'ลบรายการออกจากฐานข้อมูลแล้ว',
                 toastSchedNeedSubject: 'กรุณาระบุชื่อวิชาหรือหัวข้อก่อนบันทึก',
                 toastCopied: 'คัดลอกอีเมลเรียบร้อยแล้ว!',
                 toastInstagram: 'เปิดหน้าต่างเชื่อมต่อไปยัง Instagram @lumina.magic',
                 toastLangSwitched: 'เปลี่ยนภาษาเป็นภาษาไทยแล้ว ✨',
+                toastSaveError: 'ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบสิทธิ์แอดมิน',
                 badgeTeach: '🪄 คาบสอน',
                 badgeStudy: '📚 คาบเรียน',
                 badgeQuest: '✨ ภารกิจ',
@@ -1266,6 +1353,20 @@
                 navMemory: 'Memories',
                 navAbout: 'About Me',
                 navSchedule: 'Schedule',
+                btnAdminLogin: 'Admin',
+                btnLogout: 'Logout',
+                adminBanner: 'Signed in as Admin:',
+                cloudConnected: 'Cloud Firestore Connected',
+                modalLoginTitle: 'Admin Sign In',
+                modalLoginDesc: 'Only the realm keeper can modify and save database records.',
+                labelEmail: 'Admin Email',
+                labelPassword: 'Password',
+                btnSignIn: 'Sign In',
+                loginSuccess: 'Welcome back, Keeper! Admin mode unlocked ✨',
+                logoutSuccess: 'Signed out of Admin mode.',
+                loginError: 'Invalid email or password. Please try again.',
+                unauthorizedAdmin: 'This account does not have admin privileges.',
+                adminOnlyNotice: 'Admin sign-in is required to edit content.',
                 editOn: 'Edit Mode: ON',
                 editOff: 'Edit Mode: OFF',
                 heroBadge: 'Welcome to the Sanctuary of Turquoise Light',
@@ -1295,7 +1396,7 @@
                 btnAddProject: 'Add Project',
                 filterAll: 'All',
                 viewDetails: 'View Details',
-                emptyProjects: 'No projects in this category yet. Click "Add Project" above!',
+                emptyProjects: 'No projects in this category yet.',
                 memoryHeading: 'Grimoire of Memories',
                 memorySub: 'Preserving stories and cherished moments forever — click any card to open the enchanted storybook',
                 btnOpenGrimoire: 'Open Grimoire',
@@ -1308,7 +1409,7 @@
                 grimoireNext: 'Next Page',
                 avatarPlaceholder: 'Mage Silhouette',
                 btnUploadAvatar: 'Upload Portrait',
-                uploadHint: 'Supports JPG, PNG (instant preview)',
+                uploadHint: 'Supports JPG, PNG (saved directly to Cloud Firestore)',
                 btnEditAbout: 'Edit Profile',
                 bioHeading: 'Biography',
                 attrClassLabel: 'Title / Class',
@@ -1335,7 +1436,7 @@
                 btnEdit: 'Edit',
                 btnDelete: 'Delete',
                 freeRest: 'Free / Rest',
-                manageDay: 'Manage',
+                manageDay: 'View',
                 itemsUnit: 'items',
                 projectsUnit: 'projects',
                 memoriesUnit: 'entries',
@@ -1377,25 +1478,26 @@
                 btnSaveSchedule: 'Save Schedule',
                 modalSchedAddTitle: 'Add Study / Teaching Entry',
                 modalSchedEditTitle: 'Edit Study / Teaching Entry',
-                updatedJustNow: 'Updated just now',
+                updatedJustNow: 'Synced with Cloud DB',
                 toastEditOn: 'Edit Mode enabled — you can now remove or adjust items.',
-                toastStatusChanged: 'Magical status updated!',
-                toastProjAdded: 'Project added to the treasury!',
-                toastProjDeleted: 'Project removed from treasury.',
+                toastStatusChanged: 'Magical status saved to Firestore!',
+                toastProjAdded: 'Project saved to Firestore!',
+                toastProjDeleted: 'Project deleted from Firestore.',
                 toastProjNeedTitle: 'Please enter a project title first.',
-                toastMemAdded: 'Memory inscribed into the Grimoire!',
-                toastMemDeleted: 'Memory entry removed.',
+                toastMemAdded: 'Memory inscribed to Firestore!',
+                toastMemDeleted: 'Memory entry deleted.',
                 toastMemNeedTitle: 'Please enter a memory title first.',
                 toastMemEmpty: 'The Grimoire has no entries yet.',
-                toastAvatarUpdated: 'Portrait updated in the fairy arch!',
-                toastAboutSaved: 'Profile details saved!',
-                toastSchedAdded: 'Added to your timetable!',
+                toastAvatarUpdated: 'Portrait saved to Firestore!',
+                toastAboutSaved: 'Profile saved to Firestore!',
+                toastSchedAdded: 'Added to Firestore timetable!',
                 toastSchedUpdated: 'Timetable entry updated!',
-                toastSchedDeleted: 'Entry removed from timetable.',
+                toastSchedDeleted: 'Entry deleted from timetable.',
                 toastSchedNeedSubject: 'Please enter a subject or topic first.',
                 toastCopied: 'Email copied to clipboard!',
                 toastInstagram: 'Opening link to Instagram @lumina.magic',
                 toastLangSwitched: 'Switched language to English ✨',
+                toastSaveError: 'Failed to save. Please check admin authentication.',
                 badgeTeach: '🪄 Teaching',
                 badgeStudy: '📚 Study',
                 badgeQuest: '✨ Quest',
@@ -1409,7 +1511,6 @@
             return (i18n[currentLang] && i18n[currentLang][key]) || i18n.th[key] || key;
         }
 
-        // Helper for bilingual data fields (supports both `{ th, en }` objects and plain user strings)
         function loc(val) {
             if (val && typeof val === 'object') {
                 return val[currentLang] || val.th || val.en || '';
@@ -1423,7 +1524,6 @@
             document.documentElement.lang = lang;
             document.title = t('pageTitle');
 
-            // Update toggle buttons
             const btnTh = document.getElementById('lang-btn-th');
             const btnEn = document.getElementById('lang-btn-en');
             if (lang === 'th') {
@@ -1434,16 +1534,13 @@
                 btnTh.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-teal-800 hover:bg-white/60';
             }
 
-            // Update all static data-i18n elements
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 el.textContent = t(key);
             });
 
-            // Update Edit mode label
             document.getElementById('edit-mode-label').textContent = isEditMode ? t('editOn') : t('editOff');
 
-            // Re-render all dynamic sections
             renderStatus();
             renderProjects();
             renderMemories();
@@ -1451,7 +1548,6 @@
             renderDayTabs();
             renderScheduleAll();
 
-            // If Grimoire modal is currently open, refresh its content
             if (!document.getElementById('modal-grimoire').classList.contains('hidden')) {
                 renderGrimoirePage();
             }
@@ -1462,12 +1558,12 @@
         }
 
         // ==========================================
-        // 2. INITIAL STATE & DATA (LocalStorage Ready)
+        // 2. STATE & DEFAULT FALLBACK DATA
         // ==========================================
         let isEditMode = false;
         let currentFilter = 'all';
         let selectedDay = 'Monday';
-        let scheduleViewMode = 'grid'; // 'grid' | 'day' | 'week'
+        let scheduleViewMode = 'grid';
         let currentGrimoireIndex = 0;
 
         const daysOfWeek = [
@@ -1480,7 +1576,6 @@
             { key: 'Sunday', th: 'อาทิตย์', en: 'Sunday', shortEn: 'Sun' }
         ];
 
-        // Time slots for the rectangular Timetable Grid
         const timeSlots = [
             { id: 'slot1', label: '08:00 - 10:00', defaultTime: '08:30 - 10:00', minH: 0, maxH: 9 },
             { id: 'slot2', label: '10:00 - 12:00', defaultTime: '10:00 - 12:00', minH: 10, maxH: 11 },
@@ -1523,7 +1618,7 @@
             },
             projects: [
                 {
-                    id: 1,
+                    id: 'default-p1',
                     title: 'Crystal Lagoon UI Kit',
                     category: 'Web Design',
                     icon: '💎',
@@ -1531,10 +1626,11 @@
                         th: 'ชุดออกแบบส่วนติดต่อผู้ใช้ธีมทะเลสาบคริสตัลและเทพนิยาย เน้นความนุ่มนวลสบายตาและแอนิเมชันระยิบระยับ',
                         en: 'A crystal-lagoon fairy-tale UI kit focused on serene turquoise palettes, soft glassmorphism, and sparkling micro-animations.'
                     },
-                    tags: ['Figma', 'UI/UX', 'Fairy Theme']
+                    tags: ['Figma', 'UI/UX', 'Fairy Theme'],
+                    createdAt: 1700000004000
                 },
                 {
-                    id: 2,
+                    id: 'default-p2',
                     title: 'Starlight Grimoire App',
                     category: 'Coding',
                     icon: '🔮',
@@ -1542,10 +1638,11 @@
                         th: 'เว็บแอปพลิเคชันจดบันทึกและจัดการตารางเวลาประจำวันในรูปแบบสมุดเวทมนตร์โต้ตอบได้',
                         en: 'An interactive spellbook web app for journaling daily memories and organizing weekly timetables.'
                     },
-                    tags: ['HTML5', 'Tailwind CSS', 'JavaScript']
+                    tags: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+                    createdAt: 1700000003000
                 },
                 {
-                    id: 3,
+                    id: 'default-p3',
                     title: 'Whispering Woods Illustration',
                     category: 'Art & Illustration',
                     icon: '🦋',
@@ -1553,10 +1650,11 @@
                         th: 'ชุดภาพวาดดิจิทัลบอกเล่าเรื่องราวของภูตน้อยในป่าสีฟ้าเทอร์ควอยซ์ยามค่ำคืน',
                         en: 'A digital illustration series depicting forest sprites wandering through a moonlit turquoise woodland.'
                     },
-                    tags: ['Procreate', 'Digital Art', 'Concept Art']
+                    tags: ['Procreate', 'Digital Art', 'Concept Art'],
+                    createdAt: 1700000002000
                 },
                 {
-                    id: 4,
+                    id: 'default-p4',
                     title: 'Enchanted Academy Portal',
                     category: 'Web Design',
                     icon: '🏰',
@@ -1564,39 +1662,43 @@
                         th: 'เว็บไซต์พอร์ทัลสำหรับการเรียนการสอนออนไลน์ที่เปลี่ยนบทเรียนให้กลายเป็นการผจญภัย',
                         en: 'An online learning portal that transforms everyday lessons into whimsical magical quests.'
                     },
-                    tags: ['Web Design', 'Interactive', 'Education']
+                    tags: ['Web Design', 'Interactive', 'Education'],
+                    createdAt: 1700000001000
                 }
             ],
             memories: [
                 {
-                    id: 1,
+                    id: 'default-m1',
                     title: { th: 'ค่ำคืนแห่งหิ่งห้อยริมทะเลสาบ', en: 'Night of Fireflies by the Lagoon' },
                     date: { th: '14 พฤศจิกายน 2026', en: 'November 14, 2026' },
                     theme: 'lagoon',
                     story: {
                         th: 'วันที่ได้ออกไปเดินเล่นรับลมเย็นๆ ริมน้ำ แสงไฟระยิบระยับสะท้อนผิวน้ำสีเทอร์ควอยซ์ ทำให้เกิดแรงบันดาลใจในการสร้างเว็บไซต์นี้ขึ้นมา ท่ามกลางความเงียบสงบของสายลมยามค่ำคืน ทุกอย่างดูราวกับหลุดออกมาจากหน้าหนังสือนิทาน',
                         en: 'Strolling along the cool waterside as golden reflections shimmered across the turquoise ripples inspired the creation of this very sanctuary. Under the quiet night breeze, everything felt like a living page from a fairy tale.'
-                    }
+                    },
+                    createdAt: 1700000003000
                 },
                 {
-                    id: 2,
+                    id: 'default-m2',
                     title: { th: 'คลาสเรียนเวทมนตร์แห่งการออกแบบครั้งแรก', en: 'First Enchanted Design Workshop' },
                     date: { th: '28 ตุลาคม 2026', en: 'October 28, 2026' },
                     theme: 'starlight',
                     story: {
                         th: 'ความประทับใจที่ได้แบ่งปันความรู้และเห็นรอยยิ้มของผู้เรียนทุกคนที่สามารถสร้างผลงานชิ้นแรกของตัวเองได้สำเร็จ เสียงหัวเราะและประกายตาแห่งความภูมิใจในวันนั้นยังคงชัดเจนในความทรงจำเสมอ',
                         en: 'A heartwarming memory of sharing knowledge and watching every student smile as they completed their very first creation. The laughter and spark of pride in that room still shine brightly in my heart.'
-                    }
+                    },
+                    createdAt: 1700000002000
                 },
                 {
-                    id: 3,
+                    id: 'default-m3',
                     title: { th: 'จิบชายามบ่ายในสวนพฤกษา', en: 'Afternoon Tea in the Botanical Garden' },
                     date: { th: '05 ตุลาคม 2026', en: 'October 5, 2026' },
                     theme: 'blossom',
                     story: {
                         th: 'ช่วงเวลาพักผ่อนแสนสงบกับหนังสือเล่มโปรดและชาคาโมมายล์หอมกรุ่น เติมพลังให้หัวใจพร้อมลุยงานต่อไป แสงแดดอ่อนๆ ลอดผ่านใบไม้ทำให้บ่ายวันนั้นงดงามเป็นพิเศษ',
                         en: 'A peaceful afternoon retreat with a beloved novel and fragrant chamomile tea, gently recharging the spirit for upcoming adventures while soft sunlight filtered through the leaves.'
-                    }
+                    },
+                    createdAt: 1700000001000
                 }
             ],
             about: {
@@ -1611,30 +1713,212 @@
                 avatarDataUrl: ''
             },
             schedule: [
-                { id: 101, day: 'Monday', time: '09:00 - 11:30', subject: { th: 'การออกแบบส่วนติดต่อผู้ใช้ (UI/UX Design)', en: 'UI/UX Interface Design' }, type: 'เรียน', location: { th: 'อาคารนวัตกรรม ห้อง 402', en: 'Innovation Bldg, Room 402' } },
-                { id: 102, day: 'Monday', time: '13:30 - 15:30', subject: { th: 'ติวพื้นฐาน HTML & Tailwind CSS', en: 'HTML & Tailwind CSS Lab' }, type: 'สอน', location: { th: 'ห้องปฏิบัติการเวทมนตร์ 2', en: 'Magic Lab 2' } },
-                { id: 103, day: 'Tuesday', time: '10:00 - 12:00', subject: { th: 'การพัฒนาเว็บแอปพลิเคชันเชิงโต้ตอบ', en: 'Interactive Web Development' }, type: 'เรียน', location: 'Online Astral Room' },
-                { id: 104, day: 'Wednesday', time: '14:00 - 16:30', subject: { th: 'เวิร์กชอปการวาดภาพประกอบดิจิทัล', en: 'Digital Illustration Workshop' }, type: 'สอน', location: { th: 'สตูดิโอศิลปะชั้น 3', en: 'Art Studio 3F' } },
-                { id: 105, day: 'Thursday', time: '09:30 - 12:00', subject: { th: 'โครงสร้างข้อมูลและอัลกอริทึม', en: 'Data Structures & Algorithms' }, type: 'เรียน', location: { th: 'ตึกวิทยาการ ห้อง 105', en: 'Science Hall, Room 105' } },
-                { id: 106, day: 'Friday', time: '13:00 - 15:00', subject: { th: 'สัมมนาการออกแบบประสบการณ์ผู้ใช้', en: 'UX Design Seminar' }, type: 'เรียน', location: { th: 'หอประชุมแก้วผลึก', en: 'Crystal Auditorium' } },
-                { id: 107, day: 'Saturday', time: '10:00 - 12:00', subject: { th: 'คลาสพิเศษ: สร้างเว็บไซต์พอร์ตโฟลิโอ', en: 'Special Class: Portfolio Website' }, type: 'สอน', location: 'Online Zoom' },
-                { id: 108, day: 'Sunday', time: '15:00 - 17:00', subject: { th: 'พักผ่อน & อัปเดตสมุดบันทึกความทรงจำ', en: 'Rest & Update Memory Grimoire' }, type: 'ภารกิจ', location: { th: 'สวนพฤกษาแห่งความฝัน', en: 'Dream Botanical Garden' } }
+                { id: 'default-s1', day: 'Monday', time: '09:00 - 11:30', subject: { th: 'การออกแบบส่วนติดต่อผู้ใช้ (UI/UX Design)', en: 'UI/UX Interface Design' }, type: 'เรียน', location: { th: 'อาคารนวัตกรรม ห้อง 402', en: 'Innovation Bldg, Room 402' }, createdAt: 1700000001000 },
+                { id: 'default-s2', day: 'Monday', time: '13:30 - 15:30', subject: { th: 'ติวพื้นฐาน HTML & Tailwind CSS', en: 'HTML & Tailwind CSS Lab' }, type: 'สอน', location: { th: 'ห้องปฏิบัติการเวทมนตร์ 2', en: 'Magic Lab 2' }, createdAt: 1700000002000 },
+                { id: 'default-s3', day: 'Tuesday', time: '10:00 - 12:00', subject: { th: 'การพัฒนาเว็บแอปพลิเคชันเชิงโต้ตอบ', en: 'Interactive Web Development' }, type: 'เรียน', location: 'Online Astral Room', createdAt: 1700000003000 },
+                { id: 'default-s4', day: 'Wednesday', time: '14:00 - 16:30', subject: { th: 'เวิร์กชอปการวาดภาพประกอบดิจิทัล', en: 'Digital Illustration Workshop' }, type: 'สอน', location: { th: 'สตูดิโอศิลปะชั้น 3', en: 'Art Studio 3F' }, createdAt: 1700000004000 },
+                { id: 'default-s5', day: 'Thursday', time: '09:30 - 12:00', subject: { th: 'โครงสร้างข้อมูลและอัลกอริทึม', en: 'Data Structures & Algorithms' }, type: 'เรียน', location: { th: 'ตึกวิทยาการ ห้อง 105', en: 'Science Hall, Room 105' }, createdAt: 1700000005000 },
+                { id: 'default-s6', day: 'Friday', time: '13:00 - 15:00', subject: { th: 'สัมมนาการออกแบบประสบการณ์ผู้ใช้', en: 'UX Design Seminar' }, type: 'เรียน', location: { th: 'หอประชุมแก้วผลึก', en: 'Crystal Auditorium' }, createdAt: 1700000006000 },
+                { id: 'default-s7', day: 'Saturday', time: '10:00 - 12:00', subject: { th: 'คลาสพิเศษ: สร้างเว็บไซต์พอร์ตโฟลิโอ', en: 'Special Class: Portfolio Website' }, type: 'สอน', location: 'Online Zoom', createdAt: 1700000007000 },
+                { id: 'default-s8', day: 'Sunday', time: '15:00 - 17:00', subject: { th: 'พักผ่อน & อัปเดตสมุดบันทึกความทรงจำ', en: 'Rest & Update Memory Grimoire' }, type: 'ภารกิจ', location: { th: 'สวนพฤกษาแห่งความฝัน', en: 'Dream Botanical Garden' }, createdAt: 1700000008000 }
             ]
         };
 
-        // Load from localStorage (versioned key so bilingual defaults load cleanly)
-        let appData = JSON.parse(localStorage.getItem('fairy_portfolio_data_v2')) || JSON.parse(JSON.stringify(defaultData));
+        let appData = JSON.parse(JSON.stringify(defaultData));
 
-        function saveData() {
+        // ==========================================
+        // 3. FIREBASE AUTH & FIRESTORE REAL-TIME SYNC
+        // ==========================================
+        function updateAdminUI(user) {
+            isAdminUser = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+            document.body.classList.toggle('is-admin', isAdminUser);
+
+            const loginBtn = document.getElementById('btn-admin-login-open');
+            if (isAdminUser) {
+                loginBtn.classList.add('hidden');
+                document.getElementById('admin-email-display').textContent = user.email;
+            } else {
+                loginBtn.classList.remove('hidden');
+                isEditMode = false;
+                const editBtn = document.getElementById('edit-mode-toggle');
+                editBtn.classList.add('bg-amber-50/80', 'text-amber-800');
+                editBtn.classList.remove('bg-amber-400', 'text-teal-950', 'font-semibold');
+                document.getElementById('edit-mode-label').textContent = t('editOff');
+            }
+
+            renderProjects();
+            renderMemories();
+            renderScheduleAll();
+        }
+
+        async function seedInitialFirestoreDataIfNeeded() {
+            if (!isAdminUser || hasSeededDefaults) return;
+            hasSeededDefaults = true;
             try {
-                localStorage.setItem('fairy_portfolio_data_v2', JSON.stringify(appData));
-            } catch (e) {
-                console.warn('Storage limit reached, keeping in memory.');
+                const statusSnap = await getDoc(doc(db, 'portfolio', 'status'));
+                if (!statusSnap.exists()) {
+                    await setDoc(doc(db, 'portfolio', 'status'), {
+                        ...defaultData.status,
+                        updatedAt: Date.now()
+                    });
+                }
+                const aboutSnap = await getDoc(doc(db, 'portfolio', 'about'));
+                if (!aboutSnap.exists()) {
+                    await setDoc(doc(db, 'portfolio', 'about'), {
+                        ...defaultData.about,
+                        updatedAt: Date.now()
+                    });
+                }
+                if (dbProjectsLoaded && appData.projects.every(p => String(p.id).startsWith('default-'))) {
+                    for (const p of defaultData.projects) {
+                        const { id, ...payload } = p;
+                        await addDoc(collection(db, 'projects'), { ...payload, updatedAt: Date.now() });
+                    }
+                }
+                if (dbMemoriesLoaded && appData.memories.every(m => String(m.id).startsWith('default-'))) {
+                    for (const m of defaultData.memories) {
+                        const { id, ...payload } = m;
+                        await addDoc(collection(db, 'memories'), { ...payload, updatedAt: Date.now() });
+                    }
+                }
+                if (dbScheduleLoaded && appData.schedule.every(s => String(s.id).startsWith('default-'))) {
+                    for (const s of defaultData.schedule) {
+                        const { id, ...payload } = s;
+                        await addDoc(collection(db, 'schedule'), { ...payload, updatedAt: Date.now() });
+                    }
+                }
+            } catch (err) {
+                console.error('Error seeding initial Firestore data:', err);
             }
         }
 
+        function initFirestoreListeners() {
+            // 1. Status document
+            onSnapshot(doc(db, 'portfolio', 'status'), (snap) => {
+                if (snap.exists()) {
+                    dbHasStatus = true;
+                    appData.status = snap.data();
+                    renderStatus();
+                }
+            }, (err) => console.warn('Status listener error:', err));
+
+            // 2. About document
+            onSnapshot(doc(db, 'portfolio', 'about'), (snap) => {
+                if (snap.exists()) {
+                    dbHasAbout = true;
+                    appData.about = snap.data();
+                    renderAbout();
+                }
+            }, (err) => console.warn('About listener error:', err));
+
+            // 3. Projects collection
+            onSnapshot(query(collection(db, 'projects'), orderBy('createdAt', 'desc')), (snap) => {
+                dbProjectsLoaded = true;
+                if (!snap.empty) {
+                    appData.projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                } else if (dbHasStatus) {
+                    appData.projects = [];
+                }
+                renderProjects();
+                if (isAdminUser) seedInitialFirestoreDataIfNeeded();
+            }, (err) => console.warn('Projects listener error:', err));
+
+            // 4. Memories collection
+            onSnapshot(query(collection(db, 'memories'), orderBy('createdAt', 'desc')), (snap) => {
+                dbMemoriesLoaded = true;
+                if (!snap.empty) {
+                    appData.memories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                } else if (dbHasStatus) {
+                    appData.memories = [];
+                }
+                renderMemories();
+                if (!document.getElementById('modal-grimoire').classList.contains('hidden')) {
+                    if (appData.memories.length === 0) closeModal('modal-grimoire');
+                    else {
+                        currentGrimoireIndex = Math.min(currentGrimoireIndex, appData.memories.length - 1);
+                        renderGrimoirePage();
+                    }
+                }
+                if (isAdminUser) seedInitialFirestoreDataIfNeeded();
+            }, (err) => console.warn('Memories listener error:', err));
+
+            // 5. Schedule collection
+            onSnapshot(query(collection(db, 'schedule'), orderBy('createdAt', 'asc')), (snap) => {
+                dbScheduleLoaded = true;
+                if (!snap.empty) {
+                    appData.schedule = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                } else if (dbHasStatus) {
+                    appData.schedule = [];
+                }
+                renderDayTabs();
+                renderScheduleAll();
+                if (isAdminUser) seedInitialFirestoreDataIfNeeded();
+            }, (err) => console.warn('Schedule listener error:', err));
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user && user.email && user.email.toLowerCase() !== ADMIN_EMAIL) {
+                await signOut(auth);
+                showToast(t('unauthorizedAdmin'));
+                updateAdminUI(null);
+                return;
+            }
+            updateAdminUI(user);
+            if (isAdminUser) {
+                seedInitialFirestoreDataIfNeeded();
+            }
+        });
+
+        function openAdminLoginModal() {
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-error-msg').classList.add('hidden');
+            openModal('modal-admin-login');
+        }
+
+        async function handleAdminLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error-msg');
+            const submitBtn = document.getElementById('btn-login-submit');
+
+            errEl.classList.add('hidden');
+            if (email.toLowerCase() !== ADMIN_EMAIL) {
+                errEl.textContent = t('unauthorizedAdmin');
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                closeModal('modal-admin-login');
+                showToast(t('loginSuccess'));
+            } catch (err) {
+                console.error('Login error:', err);
+                errEl.textContent = t('loginError');
+                errEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function handleAdminLogout() {
+            await signOut(auth);
+            showToast(t('logoutSuccess'));
+        }
+
+        function requireAdmin() {
+            if (!isAdminUser) {
+                showToast(t('adminOnlyNotice'));
+                return false;
+            }
+            return true;
+        }
+
         // ==========================================
-        // 3. NAVIGATION & EDIT MODE
+        // 4. NAVIGATION & EDIT MODE
         // ==========================================
         function switchPage(pageId) {
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
@@ -1655,6 +1939,7 @@
         }
 
         function toggleEditMode() {
+            if (!requireAdmin()) return;
             isEditMode = !isEditMode;
             const btn = document.getElementById('edit-mode-toggle');
             const label = document.getElementById('edit-mode-label');
@@ -1674,7 +1959,7 @@
         }
 
         // ==========================================
-        // 4. HOME & INTERACTIVE STATUS LOGIC
+        // 5. HOME & INTERACTIVE STATUS LOGIC
         // ==========================================
         function renderStatus() {
             const s = appData.status;
@@ -1688,22 +1973,29 @@
             document.getElementById('status-updated-time').textContent = t('updatedJustNow');
         }
 
-        function setQuickPreset(presetKey) {
+        async function setQuickPreset(presetKey) {
+            if (!requireAdmin()) return;
             const p = statusPresets[presetKey];
             if (!p) return;
-            appData.status = {
+            const payload = {
                 icon: p.icon,
                 title: { ...p.title },
                 note: { ...p.note },
                 mana: p.mana,
-                insp: p.insp
+                insp: p.insp,
+                updatedAt: Date.now()
             };
-            saveData();
-            renderStatus();
-            showToast(t('toastStatusChanged'));
+            try {
+                await setDoc(doc(db, 'portfolio', 'status'), payload);
+                showToast(t('toastStatusChanged'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         function openCustomStatusModal() {
+            if (!requireAdmin()) return;
             document.getElementById('input-status-icon').value = appData.status.icon;
             document.getElementById('input-status-title').value = loc(appData.status.title);
             document.getElementById('input-status-note').value = loc(appData.status.note);
@@ -1712,22 +2004,33 @@
             openModal('modal-status');
         }
 
-        function saveCustomStatus() {
+        async function saveCustomStatus() {
+            if (!requireAdmin()) return;
             const icon = document.getElementById('input-status-icon').value;
             const title = document.getElementById('input-status-title').value.trim() || loc(statusPresets.coding.title);
             const note = document.getElementById('input-status-note').value.trim() || loc(statusPresets.coding.note);
             const mana = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-mana').value) || 80));
             const insp = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-insp').value) || 85));
 
-            appData.status = { icon, title, note, mana, insp };
-            saveData();
-            renderStatus();
-            closeModal('modal-status');
-            showToast(t('toastStatusChanged'));
+            try {
+                await setDoc(doc(db, 'portfolio', 'status'), {
+                    icon,
+                    title,
+                    note,
+                    mana,
+                    insp,
+                    updatedAt: Date.now()
+                });
+                closeModal('modal-status');
+                showToast(t('toastStatusChanged'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         // ==========================================
-        // 5. PROJECTS (ผลงาน) LOGIC
+        // 6. PROJECTS (ผลงาน) LOGIC
         // ==========================================
         function filterProjects(category) {
             currentFilter = category;
@@ -1758,8 +2061,8 @@
 
             grid.innerHTML = filtered.map(proj => `
                 <div class="bg-white/85 rounded-2xl p-5 border border-amber-300/60 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group">
-                    ${isEditMode ? `
-                        <button onclick="deleteProject(${proj.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
+                    ${(isAdminUser && isEditMode) ? `
+                        <button onclick="deleteProject('${proj.id}')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
                             <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                     ` : ''}
@@ -1781,9 +2084,9 @@
                     </div>
                     <div class="pt-3 border-t border-teal-50 flex items-center justify-between gap-2 flex-wrap">
                         <div class="flex flex-wrap gap-1.5">
-                            ${proj.tags.map(tag => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70">#${tag}</span>`).join('')}
+                            ${(proj.tags || []).map(tag => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70">#${tag}</span>`).join('')}
                         </div>
-                        <button onclick="viewProjectDetail(${proj.id})" class="text-xs font-semibold text-teal-600 hover:text-teal-900 flex items-center gap-1">
+                        <button onclick="viewProjectDetail('${proj.id}')" class="text-xs font-semibold text-teal-600 hover:text-teal-900 flex items-center gap-1">
                             ${t('viewDetails')} <i class="fa-solid fa-sparkles text-amber-500"></i>
                         </button>
                     </div>
@@ -1792,6 +2095,7 @@
         }
 
         function openAddProjectModal() {
+            if (!requireAdmin()) return;
             document.getElementById('modal-project-heading').textContent = t('modalProjAddTitle');
             document.getElementById('modal-project-form').classList.remove('hidden');
             document.getElementById('modal-project-view').classList.add('hidden');
@@ -1802,7 +2106,8 @@
             openModal('modal-project');
         }
 
-        function saveNewProject() {
+        async function saveNewProject() {
+            if (!requireAdmin()) return;
             const title = document.getElementById('proj-title').value.trim();
             const category = document.getElementById('proj-category').value;
             const icon = document.getElementById('proj-icon').value;
@@ -1814,25 +2119,29 @@
                 return;
             }
 
-            const tags = tagsRaw ? tagsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Magic', 'Creative'];
+            const tags = tagsRaw ? tagsRaw.split(',').map(s => s.trim()).filter(Boolean).slice(0, 20) : ['Magic', 'Creative'];
+            const now = Date.now();
 
-            appData.projects.unshift({
-                id: Date.now(),
-                title,
-                category,
-                icon,
-                desc: desc || (currentLang === 'en' ? 'A special creation in the realm of dreams.' : 'ผลงานสร้างสรรค์ชิ้นพิเศษในอาณาจักรแห่งความฝัน'),
-                tags
-            });
-
-            saveData();
-            renderProjects();
-            closeModal('modal-project');
-            showToast(t('toastProjAdded'));
+            try {
+                await addDoc(collection(db, 'projects'), {
+                    title,
+                    category,
+                    icon,
+                    desc: desc || (currentLang === 'en' ? 'A special creation in the realm of dreams.' : 'ผลงานสร้างสรรค์ชิ้นพิเศษในอาณาจักรแห่งความฝัน'),
+                    tags,
+                    createdAt: now,
+                    updatedAt: now
+                });
+                closeModal('modal-project');
+                showToast(t('toastProjAdded'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         function viewProjectDetail(id) {
-            const proj = appData.projects.find(p => p.id === id);
+            const proj = appData.projects.find(p => String(p.id) === String(id));
             if (!proj) return;
 
             document.getElementById('modal-project-heading').textContent = t('modalProjViewTitle');
@@ -1854,22 +2163,31 @@
                 <div>
                     <h5 class="text-xs font-semibold text-teal-800 uppercase mb-2">${t('projToolsHeading')}</h5>
                     <div class="flex flex-wrap gap-2">
-                        ${proj.tags.map(tag => `<span class="text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-medium">${tag}</span>`).join('')}
+                        ${(proj.tags || []).map(tag => `<span class="text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-medium">${tag}</span>`).join('')}
                     </div>
                 </div>
             `;
             openModal('modal-project');
         }
 
-        function deleteProject(id) {
-            appData.projects = appData.projects.filter(p => p.id !== id);
-            saveData();
-            renderProjects();
-            showToast(t('toastProjDeleted'));
+        async function deleteProject(id) {
+            if (!requireAdmin()) return;
+            try {
+                if (!String(id).startsWith('default-')) {
+                    await deleteDoc(doc(db, 'projects', String(id)));
+                } else {
+                    appData.projects = appData.projects.filter(p => p.id !== id);
+                    renderProjects();
+                }
+                showToast(t('toastProjDeleted'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         // ==========================================
-        // 6. MEMORY (สมุดบันทึกความทรงจำ + GRIMOIRE POPUP)
+        // 7. MEMORY (สมุดบันทึกความทรงจำ + GRIMOIRE POPUP)
         // ==========================================
         function getMemoryArtwork(theme, heightClass = 'h-36') {
             if (theme === 'starlight') {
@@ -1940,11 +2258,10 @@
 
             grid.innerHTML = appData.memories.map((mem, idx) => `
                 <div onclick="openGrimoire(${idx})" class="cursor-pointer bg-[#fffdf9] rounded-2xl p-4 border border-amber-300/70 shadow-md hover:shadow-xl hover:border-amber-400 relative flex flex-col justify-between transform ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'} hover:rotate-0 transition-all duration-300 group">
-                    <!-- Decorative Washi Tape -->
                     <div class="washi-tape w-24 h-5 mx-auto -mt-6 mb-2 rounded-sm"></div>
 
-                    ${isEditMode ? `
-                        <button onclick="event.stopPropagation(); deleteMemory(${mem.id})" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center transition z-10">
+                    ${(isAdminUser && isEditMode) ? `
+                        <button onclick="event.stopPropagation(); deleteMemory('${mem.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center transition z-10">
                             <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                     ` : ''}
@@ -2015,13 +2332,15 @@
         }
 
         function openAddMemoryModal() {
+            if (!requireAdmin()) return;
             document.getElementById('mem-title').value = '';
             document.getElementById('mem-date').value = currentLang === 'en' ? 'December 12, 2026' : '12 ธันวาคม 2026';
             document.getElementById('mem-story').value = '';
             openModal('modal-memory');
         }
 
-        function saveNewMemory() {
+        async function saveNewMemory() {
+            if (!requireAdmin()) return;
             const title = document.getElementById('mem-title').value.trim();
             const date = document.getElementById('mem-date').value.trim() || (currentLang === 'en' ? 'Today' : 'วันนี้');
             const theme = document.getElementById('mem-theme').value;
@@ -2032,29 +2351,42 @@
                 return;
             }
 
-            appData.memories.unshift({
-                id: Date.now(),
-                title,
-                date,
-                theme,
-                story: story || (currentLang === 'en' ? 'A special moment inscribed forever in the Grimoire of Time.' : 'ช่วงเวลาแสนพิเศษที่ถูกจารึกไว้ในสมุดบันทึกแห่งกาลเวลา')
-            });
-
-            saveData();
-            renderMemories();
-            closeModal('modal-memory');
-            showToast(t('toastMemAdded'));
+            const now = Date.now();
+            try {
+                await addDoc(collection(db, 'memories'), {
+                    title,
+                    date,
+                    theme,
+                    story: story || (currentLang === 'en' ? 'A special moment inscribed forever in the Grimoire of Time.' : 'ช่วงเวลาแสนพิเศษที่ถูกจารึกไว้ในสมุดบันทึกแห่งกาลเวลา'),
+                    createdAt: now,
+                    updatedAt: now
+                });
+                closeModal('modal-memory');
+                showToast(t('toastMemAdded'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
-        function deleteMemory(id) {
-            appData.memories = appData.memories.filter(m => m.id !== id);
-            saveData();
-            renderMemories();
-            showToast(t('toastMemDeleted'));
+        async function deleteMemory(id) {
+            if (!requireAdmin()) return;
+            try {
+                if (!String(id).startsWith('default-')) {
+                    await deleteDoc(doc(db, 'memories', String(id)));
+                } else {
+                    appData.memories = appData.memories.filter(m => m.id !== id);
+                    renderMemories();
+                }
+                showToast(t('toastMemDeleted'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         // ==========================================
-        // 7. ABOUT (เกี่ยวกับฉัน & รูปโปรไฟล์) LOGIC
+        // 8. ABOUT (เกี่ยวกับฉัน & รูปโปรไฟล์) LOGIC
         // ==========================================
         function renderAbout() {
             const a = appData.about;
@@ -2076,21 +2408,54 @@
             }
         }
 
-        function handleAvatarUpload(event) {
+        function compressImageToDataUrl(file, maxSize = 520, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAvatarUpload(event) {
+            if (!requireAdmin()) return;
             const file = event.target.files[0];
             if (!file) return;
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                appData.about.avatarDataUrl = e.target.result;
-                saveData();
-                renderAbout();
+            try {
+                const compressedDataUrl = await compressImageToDataUrl(file);
+                const payload = {
+                    name: appData.about.name,
+                    role: appData.about.role,
+                    bio: appData.about.bio,
+                    charClass: appData.about.charClass || 'Web Enchanter',
+                    likes: appData.about.likes || '',
+                    avatarDataUrl: compressedDataUrl,
+                    updatedAt: Date.now()
+                };
+                await setDoc(doc(db, 'portfolio', 'about'), payload);
                 showToast(t('toastAvatarUpdated'));
-            };
-            reader.readAsDataURL(file);
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         function openEditAboutModal() {
+            if (!requireAdmin()) return;
             const a = appData.about;
             document.getElementById('edit-about-name').value = loc(a.name);
             document.getElementById('edit-about-role').value = loc(a.role);
@@ -2100,21 +2465,30 @@
             openModal('modal-about');
         }
 
-        function saveAboutInfo() {
-            appData.about.name = document.getElementById('edit-about-name').value.trim() || appData.about.name;
-            appData.about.role = document.getElementById('edit-about-role').value.trim() || appData.about.role;
-            appData.about.bio = document.getElementById('edit-about-bio').value.trim() || appData.about.bio;
-            appData.about.charClass = document.getElementById('edit-about-class').value.trim() || appData.about.charClass;
-            appData.about.likes = document.getElementById('edit-about-likes').value.trim() || appData.about.likes;
+        async function saveAboutInfo() {
+            if (!requireAdmin()) return;
+            const payload = {
+                name: document.getElementById('edit-about-name').value.trim() || loc(appData.about.name),
+                role: document.getElementById('edit-about-role').value.trim() || loc(appData.about.role),
+                bio: document.getElementById('edit-about-bio').value.trim() || loc(appData.about.bio),
+                charClass: document.getElementById('edit-about-class').value.trim() || loc(appData.about.charClass),
+                likes: document.getElementById('edit-about-likes').value.trim() || loc(appData.about.likes),
+                avatarDataUrl: appData.about.avatarDataUrl || '',
+                updatedAt: Date.now()
+            };
 
-            saveData();
-            renderAbout();
-            closeModal('modal-about');
-            showToast(t('toastAboutSaved'));
+            try {
+                await setDoc(doc(db, 'portfolio', 'about'), payload);
+                closeModal('modal-about');
+                showToast(t('toastAboutSaved'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
         // ==========================================
-        // 8. SCHEDULE (GRID TABLE + DAILY + WEEKLY CARDS)
+        // 9. SCHEDULE (GRID TABLE + DAILY + WEEKLY CARDS)
         // ==========================================
         function getDayLabel(dayObj) {
             return currentLang === 'en' ? dayObj.en : `วัน${dayObj.th}`;
@@ -2163,7 +2537,6 @@
         function renderTimetableGrid() {
             const table = document.getElementById('schedule-grid-table');
 
-            // Header row: Day / Time + Time Slot Columns
             let thead = `
                 <thead>
                     <tr class="bg-gradient-to-r from-teal-700 via-teal-600 to-turquoise-600 text-white text-xs">
@@ -2179,7 +2552,6 @@
                 </thead>
             `;
 
-            // Body rows: Mon - Sun
             let tbody = '<tbody>' + daysOfWeek.map((d, rowIdx) => {
                 const dayItems = appData.schedule.filter(s => s.day === d.key);
                 const rowBg = rowIdx % 2 === 0 ? 'bg-white/90' : 'bg-turquoise-50/40';
@@ -2191,13 +2563,16 @@
                     });
 
                     if (slotItems.length === 0) {
-                        return `
-                            <td onclick="openScheduleModal(null, '${d.key}', '${slot.defaultTime}')" class="timetable-cell p-2 border-b border-r border-teal-100 last:border-r-0 cursor-pointer group">
-                                <div class="w-full h-full min-h-[72px] rounded-xl border border-dashed border-transparent group-hover:border-teal-300 flex items-center justify-center text-teal-400/0 group-hover:text-teal-500 transition text-xs">
-                                    <i class="fa-solid fa-plus"></i>
-                                </div>
-                            </td>
-                        `;
+                        if (isAdminUser) {
+                            return `
+                                <td onclick="openScheduleModal(null, '${d.key}', '${slot.defaultTime}')" class="timetable-cell p-2 border-b border-r border-teal-100 last:border-r-0 cursor-pointer group">
+                                    <div class="w-full h-full min-h-[72px] rounded-xl border border-dashed border-transparent group-hover:border-teal-300 flex items-center justify-center text-teal-400/0 group-hover:text-teal-500 transition text-xs">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </div>
+                                </td>
+                            `;
+                        }
+                        return `<td class="timetable-cell p-2 border-b border-r border-teal-100 last:border-r-0"></td>`;
                     }
 
                     return `
@@ -2214,9 +2589,11 @@
                                         : item.type === 'เรียน'
                                         ? 'bg-teal-500'
                                         : 'bg-purple-400';
+                                    const clickAttr = isAdminUser ? `onclick="openScheduleModal('${item.id}')"` : '';
+                                    const cursorClass = isAdminUser ? 'cursor-pointer' : '';
 
                                     return `
-                                        <div onclick="openScheduleModal(${item.id})" class="cursor-pointer rounded-xl p-2 border ${blockStyle} shadow-sm transition-all relative overflow-hidden">
+                                        <div ${clickAttr} class="${cursorClass} rounded-xl p-2 border ${blockStyle} shadow-sm transition-all relative overflow-hidden">
                                             <div class="absolute left-0 top-0 bottom-0 w-1 ${accentBar}"></div>
                                             <div class="pl-1.5">
                                                 <div class="text-[10px] font-semibold opacity-80 flex items-center justify-between gap-1">
@@ -2288,7 +2665,7 @@
                     <div class="text-center py-10 bg-white/50 rounded-2xl border border-dashed border-teal-300">
                         <div class="text-3xl mb-2">🌿</div>
                         <p class="text-sm text-teal-700">${t('emptyDay')}</p>
-                        <button onclick="openScheduleModal(null, '${selectedDay}')" class="mt-3 text-xs font-semibold text-teal-600 hover:underline">${t('addNewItem')}</button>
+                        ${isAdminUser ? `<button onclick="openScheduleModal(null, '${selectedDay}')" class="mt-3 text-xs font-semibold text-teal-600 hover:underline">${t('addNewItem')}</button>` : ''}
                     </div>
                 `;
                 return;
@@ -2321,14 +2698,16 @@
                         </div>
                     </div>
 
+                    ${isAdminUser ? `
                     <div class="flex items-center gap-2 self-end sm:self-center">
-                        <button onclick="openScheduleModal(${item.id})" class="px-3 py-1.5 rounded-xl bg-turquoise-50 hover:bg-turquoise-100 text-teal-700 text-xs font-medium transition flex items-center gap-1">
+                        <button onclick="openScheduleModal('${item.id}')" class="px-3 py-1.5 rounded-xl bg-turquoise-50 hover:bg-turquoise-100 text-teal-700 text-xs font-medium transition flex items-center gap-1">
                             <i class="fa-solid fa-pen"></i> ${t('btnEdit')}
                         </button>
-                        <button onclick="deleteScheduleItem(${item.id})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium transition flex items-center gap-1">
+                        <button onclick="deleteScheduleItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium transition flex items-center gap-1">
                             <i class="fa-solid fa-trash-can"></i> ${t('btnDelete')}
                         </button>
                     </div>
+                    ` : ''}
                 </div>
                 `;
             }).join('');
@@ -2347,7 +2726,7 @@
                             </div>
                             <div class="space-y-2">
                                 ${items.length === 0 ? `<p class="text-xs text-teal-400 italic">${t('freeRest')}</p>` : items.map(i => `
-                                    <div onclick="openScheduleModal(${i.id})" class="cursor-pointer p-2 rounded-xl bg-turquoise-50/80 hover:bg-turquoise-100/80 border border-turquoise-100 text-xs transition">
+                                    <div ${isAdminUser ? `onclick="openScheduleModal('${i.id}')"` : ''} class="${isAdminUser ? 'cursor-pointer hover:bg-turquoise-100/80' : ''} p-2 rounded-xl bg-turquoise-50/80 border border-turquoise-100 text-xs transition">
                                         <div class="font-semibold text-amber-700 text-[10px]">${i.time} • ${getTypeBadge(i.type)}</div>
                                         <div class="font-medium text-teal-900 mt-0.5">${loc(i.subject)}</div>
                                     </div>
@@ -2363,12 +2742,13 @@
         }
 
         function openScheduleModal(editId = null, prefillDay = null, prefillTime = null) {
+            if (!requireAdmin()) return;
             const heading = document.getElementById('modal-sched-heading');
             const idInput = document.getElementById('sched-edit-id');
             const delBtn = document.getElementById('btn-delete-sched-modal');
 
             if (editId) {
-                const item = appData.schedule.find(s => s.id === editId);
+                const item = appData.schedule.find(s => String(s.id) === String(editId));
                 if (!item) return;
                 heading.textContent = t('modalSchedEditTitle');
                 idInput.value = item.id;
@@ -2391,7 +2771,8 @@
             openModal('modal-schedule');
         }
 
-        function saveScheduleItem() {
+        async function saveScheduleItem() {
+            if (!requireAdmin()) return;
             const editId = document.getElementById('sched-edit-id').value;
             const day = document.getElementById('sched-day').value;
             const type = document.getElementById('sched-type').value;
@@ -2404,43 +2785,61 @@
                 return;
             }
 
-            if (editId) {
-                const idx = appData.schedule.findIndex(s => s.id === parseInt(editId));
-                if (idx !== -1) {
-                    appData.schedule[idx] = { id: parseInt(editId), day, type, time, subject, location };
+            const now = Date.now();
+            try {
+                if (editId && !String(editId).startsWith('default-')) {
+                    const existing = appData.schedule.find(s => String(s.id) === String(editId));
+                    await updateDoc(doc(db, 'schedule', String(editId)), {
+                        day,
+                        type,
+                        time,
+                        subject,
+                        location,
+                        createdAt: (existing && existing.createdAt) || now,
+                        updatedAt: now
+                    });
+                    showToast(t('toastSchedUpdated'));
+                } else {
+                    await addDoc(collection(db, 'schedule'), {
+                        day,
+                        type,
+                        time,
+                        subject,
+                        location,
+                        createdAt: now,
+                        updatedAt: now
+                    });
+                    showToast(t('toastSchedAdded'));
                 }
-                showToast(t('toastSchedUpdated'));
-            } else {
-                appData.schedule.push({
-                    id: Date.now(),
-                    day,
-                    type,
-                    time,
-                    subject,
-                    location
-                });
-                showToast(t('toastSchedAdded'));
+                selectedDay = day;
+                closeModal('modal-schedule');
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
             }
-
-            selectedDay = day;
-            saveData();
-            renderDayTabs();
-            renderScheduleAll();
-            closeModal('modal-schedule');
         }
 
-        function deleteScheduleItem(id) {
-            appData.schedule = appData.schedule.filter(s => s.id !== id);
-            saveData();
-            renderDayTabs();
-            renderScheduleAll();
-            showToast(t('toastSchedDeleted'));
+        async function deleteScheduleItem(id) {
+            if (!requireAdmin()) return;
+            try {
+                if (!String(id).startsWith('default-')) {
+                    await deleteDoc(doc(db, 'schedule', String(id)));
+                } else {
+                    appData.schedule = appData.schedule.filter(s => s.id !== id);
+                    renderDayTabs();
+                    renderScheduleAll();
+                }
+                showToast(t('toastSchedDeleted'));
+            } catch (err) {
+                console.error(err);
+                showToast(t('toastSaveError'));
+            }
         }
 
-        function deleteScheduleFromModal() {
+        async function deleteScheduleFromModal() {
             const editId = document.getElementById('sched-edit-id').value;
             if (editId) {
-                deleteScheduleItem(parseInt(editId));
+                await deleteScheduleItem(editId);
                 closeModal('modal-schedule');
             }
         }
@@ -2463,7 +2862,7 @@
         }
 
         // ==========================================
-        // 9. UTILITIES (Modals, Clipboard, Toast)
+        // 10. UTILITIES (Modals, Clipboard, Toast)
         // ==========================================
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
@@ -2473,11 +2872,10 @@
             document.getElementById(id).classList.add('hidden');
         }
 
-        // Keyboard shortcuts: Escape closes modals, Left/Right flips Grimoire pages
         document.addEventListener('keydown', (e) => {
             const grimoireOpen = !document.getElementById('modal-grimoire').classList.contains('hidden');
             if (e.key === 'Escape') {
-                ['modal-grimoire', 'modal-status', 'modal-project', 'modal-memory', 'modal-about', 'modal-schedule'].forEach(closeModal);
+                ['modal-admin-login', 'modal-grimoire', 'modal-status', 'modal-project', 'modal-memory', 'modal-about', 'modal-schedule'].forEach(closeModal);
             } else if (grimoireOpen && e.key === 'ArrowLeft') {
                 flipGrimoirePage(-1);
             } else if (grimoireOpen && e.key === 'ArrowRight') {
@@ -2505,11 +2903,11 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3000);
+            }, 3200);
         }
 
         // ==========================================
-        // 10. MAGICAL SPARKLES & FIREFLIES CANVAS
+        // 11. MAGICAL SPARKLES & FIREFLIES CANVAS
         // ==========================================
         function initSparkles() {
             const canvas = document.getElementById('sparkle-canvas');
@@ -2569,14 +2967,48 @@
             animate();
         }
 
-        // ==========================================
-        // 11. INITIALIZE APP ON LOAD
-        // ==========================================
-        window.onload = function() {
-            initSparkles();
-            setLanguage(currentLang, true);
-            setScheduleView('grid');
-        };
+        // Expose functions used by inline onclick handlers on window
+        Object.assign(window, {
+            t,
+            setLanguage,
+            switchPage,
+            toggleEditMode,
+            openAdminLoginModal,
+            handleAdminLogin,
+            handleAdminLogout,
+            setQuickPreset,
+            openCustomStatusModal,
+            saveCustomStatus,
+            filterProjects,
+            openAddProjectModal,
+            saveNewProject,
+            viewProjectDetail,
+            deleteProject,
+            openGrimoire,
+            flipGrimoirePage,
+            openAddMemoryModal,
+            saveNewMemory,
+            deleteMemory,
+            handleAvatarUpload,
+            openEditAboutModal,
+            saveAboutInfo,
+            setScheduleView,
+            selectScheduleDay,
+            openScheduleModal,
+            saveScheduleItem,
+            deleteScheduleItem,
+            deleteScheduleFromModal,
+            openModal,
+            closeModal,
+            copyContact,
+            showToast
+        });
+
+        // Initialize on load
+        initSparkles();
+        setLanguage(currentLang, true);
+        setScheduleView('grid');
+        initFirestoreListeners();
     </script>
 </body>
 </html>
