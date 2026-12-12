@@ -1146,7 +1146,13 @@
                             <div class="font-mono text-xs font-semibold uppercase text-amber-600">ADMIN INBOX • PRIVATE</div>
                             <h3 class="font-serif text-2xl font-bold text-teal-900" data-i18n="inboxHeading">กล่องข้อความจองคิว &amp; คำสั่งซื้อทั้งหมด</h3>
                         </div>
-                        <span id="inbox-count-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">0 รายการ</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="sendTestLineAlert()" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                                <i class="fa-brands fa-line text-sm"></i>
+                                <span data-i18n="btnTestLine">ทดสอบแจ้งเตือน LINE</span>
+                            </button>
+                            <span id="inbox-count-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">0 รายการ</span>
+                        </div>
                     </div>
                     <div id="admin-inquiries-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
@@ -1676,6 +1682,7 @@
         // 0. FIREBASE INITIALIZATION
         // ==========================================
         const ADMIN_EMAIL = 'pearwa510516@gmail.com';
+        const LINE_NOTIFY_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz01m_YXjtG_YY67HFB192E0c1QZv8uwD_7reowUgYHwB9TwqqjDbf2f1tZZHL_nLiRIg/exec';
         const firebaseConfig = {
             apiKey: "AIzaSyChWJV169AgKfAkuv2RkGLQsDzT6WYixXQ",
             authDomain: "fairy-tale-portfolio.firebaseapp.com",
@@ -1741,6 +1748,8 @@
                 bookMsgLabel: 'รายละเอียดเพิ่มเติม',
                 btnSendBooking: 'ส่งข้อความ',
                 inboxHeading: 'กล่องข้อความจองคิว & คำสั่งซื้อทั้งหมด',
+                btnTestLine: 'ทดสอบแจ้งเตือน LINE',
+                toastLineTestSent: 'ส่งข้อความทดสอบเข้า LINE (@955qyzdv) แล้ว! เช็กแชท LINE ได้เลย ✨',
                 inboxEmpty: 'ยังไม่มีข้อความจองคิวหรือคำสั่งซื้อเข้ามา',
                 modalProdAddTitle: 'โพสต์ขายสินค้า / หนังสือใหม่',
                 modalProdEditTitle: 'แก้ไขโพสต์สินค้า / หนังสือ',
@@ -1953,6 +1962,8 @@
                 bookMsgLabel: 'Additional Details',
                 btnSendBooking: 'Send Message',
                 inboxHeading: 'Incoming Bookings & Orders Inbox',
+                btnTestLine: 'Test LINE Alert',
+                toastLineTestSent: 'Test alert sent to LINE (@955qyzdv)! Check your LINE chat ✨',
                 inboxEmpty: 'No incoming bookings or orders yet.',
                 modalProdAddTitle: 'Post New Product / Book',
                 modalProdEditTitle: 'Edit Product / Book',
@@ -3901,6 +3912,10 @@
                     createdAt: now,
                     updatedAt: now
                 });
+
+                // Fire LINE Messaging API notification via Google Apps Script proxy
+                triggerLineNotification({ name, contact, type, preferredDate, item, message });
+
                 document.getElementById('booking-form').reset();
                 statusEl.textContent = t('toastBookingSent');
                 statusEl.classList.remove('hidden');
@@ -3911,6 +3926,29 @@
             } finally {
                 btn.disabled = false;
             }
+        }
+
+        function triggerLineNotification(payload) {
+            if (!LINE_NOTIFY_WEBHOOK_URL) return;
+            fetch(LINE_NOTIFY_WEBHOOK_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            }).catch((err) => console.warn('LINE webhook warning:', err));
+        }
+
+        function sendTestLineAlert() {
+            if (!requireAdmin()) return;
+            triggerLineNotification({
+                type: 'booking',
+                name: 'LOMA STUDY (ทดสอบระบบ)',
+                contact: 'pearwa510516@gmail.com',
+                item: 'ทดสอบการแจ้งเตือนบอท LINE',
+                preferredDate: new Date().toISOString().slice(0, 10),
+                message: 'ระบบแจ้งเตือน LINE Bot เชื่อมต่อกับเว็บไซต์เรียบร้อยแล้ว ✨'
+            });
+            showToast(t('toastLineTestSent'));
         }
 
         function getInquiryTypeBadge(type) {
@@ -4111,6 +4149,7 @@
             flipPresentCard,
             downloadVCard,
             submitInquiryForm,
+            sendTestLineAlert,
             updateInquiryStatus,
             deleteInquiry,
             openModal,
