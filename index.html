@@ -378,7 +378,7 @@
                     </button>
                     <button onclick="switchPage('schedule')" data-page="schedule" class="nav-btn px-3.5 py-2 rounded-2xl text-sm font-medium text-teal-800 hover:bg-turquoise-100/80 transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-hourglass-half text-teal-600"></i>
-                        <span data-i18n="navSchedule">ตารางเรียน/สอน</span>
+                        <span data-i18n="navSchedule">ตารางงาน/สอน</span>
                     </button>
                     <button onclick="switchPage('contact')" data-page="contact" class="nav-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-teal-900 text-amber-200 border border-amber-400/70 hover:bg-teal-800 transition-all flex items-center gap-1.5 shadow-sm">
                         <span data-i18n="navBook">BOOK / ติดต่อ</span>
@@ -462,7 +462,7 @@
                             </button>
                             <button onclick="switchPage('schedule')" class="px-5 py-2.5 rounded-2xl text-sm font-medium bg-white/90 text-teal-800 border border-teal-200 hover:bg-turquoise-50 transition-all flex items-center gap-2">
                                 <i class="fa-regular fa-calendar-check text-teal-600"></i>
-                                <span data-i18n="btnViewSchedule">ดูตารางเรียน/สอนวันนี้</span>
+                                <span data-i18n="btnViewSchedule">ดูตารางงานวันนี้</span>
                             </button>
                         </div>
                     </div>
@@ -866,12 +866,12 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-100 pb-5 mb-6">
                     <div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Weekly Astral Timetable</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 mt-1" data-i18n="scheduleHeading">ตารางเรียน & ตารางสอนประจำสัปดาห์</h2>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teal-900 mt-1" data-i18n="scheduleHeading">ตารางงาน & ตารางสอนประจำสัปดาห์</h2>
                         <p class="text-sm text-teal-700 mt-1" data-i18n="scheduleSub">จัดการตารางเวลาการเรียนรู้ การสอน และภารกิจสำคัญในแต่ละวัน</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="openScheduleModal()" class="admin-only btn-magic text-white px-4 py-2.5 rounded-2xl text-sm font-medium flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btnAddSchedule">เพิ่มตารางเรียน/สอน</span>
+                            <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btnAddSchedule">เพิ่มตารางงาน/สอน</span>
                         </button>
                     </div>
                 </div>
@@ -1458,7 +1458,7 @@
     <div id="modal-schedule" class="fixed inset-0 z-50 hidden bg-teal-950/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="fairy-card bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
             <div class="flex justify-between items-center border-b border-teal-100 pb-3">
-                <h3 id="modal-sched-heading" class="font-serif text-xl font-bold text-teal-900">เพิ่มตารางเรียน / ตารางสอน</h3>
+                <h3 id="modal-sched-heading" class="font-serif text-xl font-bold text-teal-900">เพิ่มตารางงาน / ตารางสอน</h3>
                 <button onclick="closeModal('modal-schedule')" class="text-teal-500 hover:text-teal-800"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <input type="hidden" id="sched-edit-id" value="">
@@ -1733,7 +1733,7 @@
                 navProjects: 'ผลงาน',
                 navMemory: 'ความทรงจำ',
                 navAbout: 'เกี่ยวกับฉัน',
-                navSchedule: 'ตารางเรียน/สอน',
+                navSchedule: 'ตารางงาน/สอน',
                 navBook: 'BOOK / ติดต่อ',
                 shopHeading: 'คลังสินค้า & หนังสือแนะนำ',
                 shopSub: 'หนังสือ ชีทสรุป และสินค้าจาก LOMA STUDY — กดสั่งซื้อหรือสอบถามได้ทันที',
@@ -1809,7 +1809,7 @@
                 heroTitle2: 'ขอให้ดวงดาวนำทางคุณ',
                 heroDesc: 'พื้นที่ส่วนตัวเล็กๆ ที่รวบรวมเวทมนตร์แห่งการสร้างสรรค์ ผลงานการออกแบบ บันทึกความทรงจำระหว่างการเดินทาง และตารางภารกิจในแต่ละสัปดาห์',
                 btnExploreProjects: 'สำรวจคลังผลงาน',
-                btnViewSchedule: 'ดูตารางเรียน/สอนวันนี้',
+                btnViewSchedule: 'ดูตารางงานวันนี้',
                 liveStatusHeader: 'สถานะการทำงาน (Work Status)',
                 acceptLabel: 'เปิดประตูเวทรับภารกิจ (พร้อมรับงาน)',
                 workLabel: 'พลังร่ายเวทสร้างสรรค์ (พร้อมทำงาน)',
@@ -1858,9 +1858,9 @@
                 attrRealmLabel: 'อาณาจักร',
                 skillsHeading: 'ทักษะเวทมนตร์ (Magical Skills)',
                 contactLabel: 'ช่องทางส่งสารนกพิราบ:',
-                scheduleHeading: 'ตารางเรียน & ตารางสอนประจำสัปดาห์',
-                scheduleSub: 'จัดการตารางเวลาการเรียนรู้ การสอน และภารกิจสำคัญในแต่ละวัน',
-                btnAddSchedule: 'เพิ่มตารางเรียน/สอน',
+                scheduleHeading: 'ตารางงาน & ตารางสอนประจำสัปดาห์',
+                scheduleSub: 'จัดการตารางงาน การสอน และภารกิจสำคัญในแต่ละวัน',
+                btnAddSchedule: 'เพิ่มตารางงาน/สอน',
                 viewGrid: 'ตารางช่องสี่เหลี่ยม',
                 viewDay: 'มุมมองรายวัน',
                 viewWeek: 'การ์ดทั้งสัปดาห์',
@@ -1869,7 +1869,7 @@
                 legendQuest: 'ภารกิจ',
                 gridHint: 'คลิกที่ช่องว่างเพื่อเพิ่มตาราง หรือคลิกที่การ์ดวิชาเพื่อแก้ไข',
                 gridDayCol: 'วัน / เวลา',
-                emptyDay: 'ไม่มีตารางเรียนหรือตารางสอนในวันนี้ เป็นวันแห่งการพักผ่อน!',
+                emptyDay: 'ไม่มีตารางงานหรือตารางสอนในวันนี้ เป็นวันแห่งการพักผ่อน!',
                 addNewItem: '+ เพิ่มรายการใหม่',
                 timeLabel: 'ช่วงเวลา',
                 btnEdit: 'แก้ไข',
@@ -1879,7 +1879,7 @@
                 itemsUnit: 'รายการ',
                 projectsUnit: 'ผลงาน',
                 memoriesUnit: 'บันทึก',
-                todayEmpty: 'วันนี้ไม่มีคาบเรียนหรือคาบสอน สามารถพักผ่อนได้เต็มที่',
+                todayEmpty: 'วันนี้ไม่มีตารางงานหรือคาบสอน สามารถพักผ่อนได้เต็มที่',
                 todayPrefix: 'มีทั้งหมด',
                 todayStartWith: 'เริ่มต้นด้วย',
                 modalStatusTitle: 'ร่ายเวทอัปเดตสถานะการทำงาน',
@@ -1915,8 +1915,8 @@
                 labelSchedSubject: 'ชื่อวิชา / หัวข้อ',
                 labelSchedLocation: 'สถานที่ / ห้องเรียน / ลิงก์',
                 btnSaveSchedule: 'บันทึกตาราง',
-                modalSchedAddTitle: 'เพิ่มตารางเรียน / ตารางสอน',
-                modalSchedEditTitle: 'แก้ไขตารางเรียน / ตารางสอน',
+                modalSchedAddTitle: 'เพิ่มตารางงาน / ตารางสอน',
+                modalSchedEditTitle: 'แก้ไขตารางงาน / ตารางสอน',
                 updatedJustNow: 'ซิงค์กับฐานข้อมูลแล้ว',
                 toastEditOn: 'เปิดโหมดแก้ไขแล้ว สามารถลบหรือปรับแต่งรายการต่างๆ ได้',
                 toastStatusChanged: 'บันทึกสถานะขึ้นฐานข้อมูลเรียบร้อย!',
@@ -1930,7 +1930,7 @@
                 toastAvatarUpdated: 'บันทึกรูปภาพโปรไฟล์ขึ้นฐานข้อมูลแล้ว!',
                 toastAboutSaved: 'บันทึกข้อมูลส่วนตัวขึ้นฐานข้อมูลแล้ว!',
                 toastSchedAdded: 'เพิ่มรายการลงในฐานข้อมูลแล้ว!',
-                toastSchedUpdated: 'อัปเดตตารางเรียน/สอนบนฐานข้อมูลแล้ว!',
+                toastSchedUpdated: 'อัปเดตตารางงาน/สอนบนฐานข้อมูลแล้ว!',
                 toastSchedDeleted: 'ลบรายการออกจากฐานข้อมูลแล้ว',
                 toastSchedNeedSubject: 'กรุณาระบุชื่อวิชาหรือหัวข้อก่อนบันทึก',
                 toastCopied: 'คัดลอกอีเมลเรียบร้อยแล้ว!',
@@ -2025,7 +2025,7 @@
                 heroBadge: 'Welcome to the Sanctuary of Turquoise Light',
                 heroTitle1: 'Greetings, Traveler...',
                 heroTitle2: 'May the Stars Guide You',
-                heroDesc: 'A cozy personal realm gathering creative magic, design works, cherished travel memories, and weekly study & teaching quests.',
+                heroDesc: 'A cozy personal realm gathering creative magic, design works, cherished travel memories, and weekly work & teaching quests.',
                 btnExploreProjects: 'Explore Projects',
                 btnViewSchedule: "View Today's Schedule",
                 liveStatusHeader: 'Enchanted Work Status',
@@ -2076,9 +2076,9 @@
                 attrRealmLabel: 'Realm',
                 skillsHeading: 'Magical Skills',
                 contactLabel: 'Send a Carrier Pigeon:',
-                scheduleHeading: 'Weekly Study & Teaching Timetable',
-                scheduleSub: 'Organize your classes, teaching sessions, and weekly quests at a glance',
-                btnAddSchedule: 'Add Class / Quest',
+                scheduleHeading: 'Weekly Work & Teaching Schedule',
+                scheduleSub: 'Organize your work schedule, teaching sessions, and weekly quests at a glance',
+                btnAddSchedule: 'Add Work / Teaching',
                 viewGrid: 'Timetable Grid',
                 viewDay: 'Daily View',
                 viewWeek: 'Weekly Cards',
@@ -2133,8 +2133,8 @@
                 labelSchedSubject: 'Subject / Topic',
                 labelSchedLocation: 'Location / Room / Link',
                 btnSaveSchedule: 'Save Schedule',
-                modalSchedAddTitle: 'Add Study / Teaching Entry',
-                modalSchedEditTitle: 'Edit Study / Teaching Entry',
+                modalSchedAddTitle: 'Add Work / Teaching Entry',
+                modalSchedEditTitle: 'Edit Work / Teaching Entry',
                 updatedJustNow: 'Synced with Cloud DB',
                 toastEditOn: 'Edit Mode enabled — you can now remove or adjust items.',
                 toastStatusChanged: 'Magical status saved to Firestore!',
