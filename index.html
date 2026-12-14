@@ -493,46 +493,55 @@
                                 </div>
                             </div>
 
-                            <!-- Mana & Energy Bars -->
+                            <!-- Work Readiness Bars (Spell-Casting Theme) -->
                             <div class="space-y-3 mb-5 bg-teal-950/40 p-3.5 rounded-2xl border border-teal-500/30">
                                 <div>
-                                    <div class="flex justify-between text-xs mb-1">
-                                        <span class="text-turquoise-200"><i class="fa-solid fa-bolt text-amber-300 mr-1"></i> <span data-i18n="manaLabel">พลังเวทมนตร์ (Mana)</span></span>
-                                        <span id="mana-text" class="font-medium text-amber-200">85%</span>
+                                    <div class="flex justify-between text-xs mb-1 gap-2">
+                                        <span class="text-turquoise-200"><i class="fa-solid fa-door-open text-amber-300 mr-1"></i> <span data-i18n="acceptLabel">เปิดประตูเวทรับภารกิจ (พร้อมรับงาน)</span></span>
+                                        <span id="accept-text" class="font-medium text-amber-200 shrink-0">95%</span>
                                     </div>
                                     <div class="w-full bg-teal-950 rounded-full h-2 overflow-hidden">
-                                        <div id="mana-bar" class="bg-gradient-to-r from-turquoise-300 to-amber-300 h-2 rounded-full transition-all duration-500" style="width: 85%"></div>
+                                        <div id="accept-bar" class="bg-gradient-to-r from-turquoise-300 to-amber-300 h-2 rounded-full transition-all duration-500" style="width: 95%"></div>
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-xs mb-1">
-                                        <span class="text-turquoise-200"><i class="fa-solid fa-heart text-rose-300 mr-1"></i> <span data-i18n="inspLabel">แรงบันดาลใจ (Inspiration)</span></span>
-                                        <span id="insp-text" class="font-medium text-turquoise-200">92%</span>
+                                    <div class="flex justify-between text-xs mb-1 gap-2">
+                                        <span class="text-turquoise-200"><i class="fa-solid fa-wand-sparkles text-turquoise-300 mr-1"></i> <span data-i18n="workLabel">พลังร่ายเวทสร้างสรรค์ (พร้อมทำงาน)</span></span>
+                                        <span id="work-text" class="font-medium text-turquoise-200 shrink-0">92%</span>
                                     </div>
                                     <div class="w-full bg-teal-950 rounded-full h-2 overflow-hidden">
-                                        <div id="insp-bar" class="bg-gradient-to-r from-emerald-300 to-turquoise-200 h-2 rounded-full transition-all duration-500" style="width: 92%"></div>
+                                        <div id="work-bar" class="bg-gradient-to-r from-emerald-300 to-turquoise-200 h-2 rounded-full transition-all duration-500" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1 gap-2">
+                                        <span class="text-turquoise-200"><i class="fa-solid fa-scroll text-yellow-200 mr-1"></i> <span data-i18n="deliverLabel">ผนึกอักขระส่งมอบ (พร้อมส่งงาน)</span></span>
+                                        <span id="deliver-text" class="font-medium text-yellow-200 shrink-0">90%</span>
+                                    </div>
+                                    <div class="w-full bg-teal-950 rounded-full h-2 overflow-hidden">
+                                        <div id="deliver-bar" class="bg-gradient-to-r from-amber-300 to-yellow-200 h-2 rounded-full transition-all duration-500" style="width: 90%"></div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Admin-Only Mood / Status Switcher -->
+                            <!-- Admin-Only Work Status Spell Switcher -->
                             <div class="admin-only">
-                                <p class="text-xs text-turquoise-200 mb-2" data-i18n="switchStatusPrompt">เปลี่ยนสถานะหรือส่งพลังเวทมนตร์:</p>
+                                <p class="text-xs text-turquoise-200 mb-2" data-i18n="switchStatusPrompt">ร่ายคาถาเปลี่ยนสถานะการทำงาน:</p>
                                 <div class="grid grid-cols-4 gap-2">
-                                    <button onclick="setQuickPreset('coding')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
+                                    <button onclick="setQuickPreset('open')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
+                                        <div class="text-lg">🪄</div>
+                                        <div class="text-[10px] mt-0.5" data-i18n="presetOpen">เปิดรับงาน</div>
+                                    </button>
+                                    <button onclick="setQuickPreset('casting')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
+                                        <div class="text-lg">🔮</div>
+                                        <div class="text-[10px] mt-0.5" data-i18n="presetCasting">กำลังร่ายเวท</div>
+                                    </button>
+                                    <button onclick="setQuickPreset('deliver')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
                                         <div class="text-lg">✨</div>
-                                        <div class="text-[10px] mt-0.5" data-i18n="presetCoding">เขียนโค้ด</div>
-                                    </button>
-                                    <button onclick="setQuickPreset('study')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
-                                        <div class="text-lg">📚</div>
-                                        <div class="text-[10px] mt-0.5" data-i18n="presetStudy">อ่านตำรา</div>
-                                    </button>
-                                    <button onclick="setQuickPreset('rest')" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-center transition-all">
-                                        <div class="text-lg">🌿</div>
-                                        <div class="text-[10px] mt-0.5" data-i18n="presetRest">พักผ่อน</div>
+                                        <div class="text-[10px] mt-0.5" data-i18n="presetDeliver">พร้อมส่งมอบ</div>
                                     </button>
                                     <button onclick="openCustomStatusModal()" class="p-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 text-center transition-all text-amber-200">
-                                        <div class="text-lg">🪄</div>
+                                        <div class="text-lg">⚡</div>
                                         <div class="text-[10px] mt-0.5" data-i18n="presetCustom">กำหนดเอง</div>
                                     </button>
                                 </div>
@@ -1282,31 +1291,34 @@
                 <div>
                     <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelIcon">เลือกไอคอนสัญลักษณ์</label>
                     <select id="input-status-icon" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm bg-turquoise-50/50 focus:outline-none focus:border-teal-500">
-                        <option value="✨">✨ Sparkles</option>
-                        <option value="💻">💻 Coding</option>
-                        <option value="📖">📖 Studying</option>
-                        <option value="👩‍🏫">👩‍🏫 Teaching</option>
-                        <option value="🎨">🎨 Creating Art</option>
-                        <option value="🍵">🍵 Tea Time</option>
-                        <option value="🌙">🌙 Resting</option>
+                        <option value="🪄">🪄 เปิดคัมภีร์รับงาน (Open)</option>
+                        <option value="🔮">🔮 กำลังร่ายเวทปั้นงาน (Casting)</option>
+                        <option value="✨">✨ ผนึกอักขระพร้อมส่ง (Delivering)</option>
+                        <option value="📜">📜 ตรวจคัมภีร์/แก้รายละเอียด (Reviewing)</option>
+                        <option value="⚡">⚡ เร่งร่ายเวทด่วน (Turbo Mode)</option>
+                        <option value="🌙">🌙 พักฟื้นพลังเวทชั่วคราว (Resting)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelStatusTitle">หัวข้อสถานะ</label>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelStatusTitle">หัวข้อสถานะการทำงาน</label>
                     <input type="text" id="input-status-title" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm focus:outline-none focus:border-teal-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelStatusNote">ข้อความเพิ่มเติม</label>
+                    <label class="block text-xs font-medium text-teal-800 mb-1" data-i18n="labelStatusNote">คำร่ายเวท / ข้อความเพิ่มเติม</label>
                     <input type="text" id="input-status-note" class="w-full rounded-xl border border-teal-200 p-2.5 text-sm focus:outline-none focus:border-teal-500">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-2.5">
                     <div>
-                        <label class="block text-xs font-medium text-teal-800 mb-1">Mana (%)</label>
-                        <input type="number" id="input-status-mana" min="0" max="100" value="90" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                        <label class="block text-[11px] font-medium text-teal-800 mb-1" data-i18n="labelAcceptPct">พร้อมรับงาน (%)</label>
+                        <input type="number" id="input-status-accept" min="0" max="100" value="95" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-teal-800 mb-1">Inspiration (%)</label>
-                        <input type="number" id="input-status-insp" min="0" max="100" value="95" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                        <label class="block text-[11px] font-medium text-teal-800 mb-1" data-i18n="labelWorkPct">พร้อมทำงาน (%)</label>
+                        <input type="number" id="input-status-work" min="0" max="100" value="92" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-teal-800 mb-1" data-i18n="labelDeliverPct">พร้อมส่งงาน (%)</label>
+                        <input type="number" id="input-status-deliver" min="0" max="100" value="90" class="w-full rounded-xl border border-teal-200 p-2 text-sm">
                     </div>
                 </div>
             </div>
@@ -1798,14 +1810,18 @@
                 heroDesc: 'พื้นที่ส่วนตัวเล็กๆ ที่รวบรวมเวทมนตร์แห่งการสร้างสรรค์ ผลงานการออกแบบ บันทึกความทรงจำระหว่างการเดินทาง และตารางภารกิจในแต่ละสัปดาห์',
                 btnExploreProjects: 'สำรวจคลังผลงาน',
                 btnViewSchedule: 'ดูตารางเรียน/สอนวันนี้',
-                liveStatusHeader: 'สถานะปัจจุบัน (Live Status)',
-                manaLabel: 'พลังเวทมนตร์ (Mana)',
-                inspLabel: 'แรงบันดาลใจ (Inspiration)',
-                switchStatusPrompt: 'เปลี่ยนสถานะหรือส่งพลังเวทมนตร์:',
-                presetCoding: 'เขียนโค้ด',
-                presetStudy: 'อ่านตำรา',
-                presetRest: 'พักผ่อน',
+                liveStatusHeader: 'สถานะการทำงาน (Work Status)',
+                acceptLabel: 'เปิดประตูเวทรับภารกิจ (พร้อมรับงาน)',
+                workLabel: 'พลังร่ายเวทสร้างสรรค์ (พร้อมทำงาน)',
+                deliverLabel: 'ผนึกอักขระส่งมอบ (พร้อมส่งงาน)',
+                switchStatusPrompt: 'ร่ายคาถาเปลี่ยนสถานะการทำงาน:',
+                presetOpen: 'เปิดรับงาน',
+                presetCasting: 'กำลังร่ายเวท',
+                presetDeliver: 'พร้อมส่งมอบ',
                 presetCustom: 'กำหนดเอง',
+                labelAcceptPct: 'พร้อมรับงาน (%)',
+                labelWorkPct: 'พร้อมทำงาน (%)',
+                labelDeliverPct: 'พร้อมส่งงาน (%)',
                 dashScheduleTitle: 'พันธกิจวันนี้ (Today\'s Schedule)',
                 dashScheduleLink: 'เปิดดูตารางทั้งหมด',
                 dashProjectsTitle: 'คลังสมบัติเวทมนตร์',
@@ -1866,10 +1882,10 @@
                 todayEmpty: 'วันนี้ไม่มีคาบเรียนหรือคาบสอน สามารถพักผ่อนได้เต็มที่',
                 todayPrefix: 'มีทั้งหมด',
                 todayStartWith: 'เริ่มต้นด้วย',
-                modalStatusTitle: 'อัปเดตสถานะเวทมนตร์',
-                labelIcon: 'เลือกไอคอนสัญลักษณ์',
-                labelStatusTitle: 'หัวข้อสถานะ',
-                labelStatusNote: 'ข้อความเพิ่มเติม',
+                modalStatusTitle: 'ร่ายเวทอัปเดตสถานะการทำงาน',
+                labelIcon: 'เลือกสัญลักษณ์เวทมนตร์',
+                labelStatusTitle: 'หัวข้อสถานะการทำงาน',
+                labelStatusNote: 'คำร่ายเวท / ข้อความเพิ่มเติม',
                 btnCancel: 'ยกเลิก',
                 btnSave: 'บันทึก',
                 btnClose: 'ปิดหน้าต่าง',
@@ -2012,14 +2028,18 @@
                 heroDesc: 'A cozy personal realm gathering creative magic, design works, cherished travel memories, and weekly study & teaching quests.',
                 btnExploreProjects: 'Explore Projects',
                 btnViewSchedule: "View Today's Schedule",
-                liveStatusHeader: 'Live Status',
-                manaLabel: 'Magical Energy (Mana)',
-                inspLabel: 'Inspiration',
-                switchStatusPrompt: 'Switch status or send magical energy:',
-                presetCoding: 'Coding',
-                presetStudy: 'Studying',
-                presetRest: 'Resting',
+                liveStatusHeader: 'Enchanted Work Status',
+                acceptLabel: 'Quest Portal (Accepting Work)',
+                workLabel: 'Spellcraft Power (Work Readiness)',
+                deliverLabel: 'Delivery Seal (Ready to Deliver)',
+                switchStatusPrompt: 'Cast a spell to switch work status:',
+                presetOpen: 'Open',
+                presetCasting: 'Casting',
+                presetDeliver: 'Delivering',
                 presetCustom: 'Custom',
+                labelAcceptPct: 'Accepting (%)',
+                labelWorkPct: 'Working (%)',
+                labelDeliverPct: 'Delivering (%)',
                 dashScheduleTitle: "Today's Schedule",
                 dashScheduleLink: 'View full timetable',
                 dashProjectsTitle: 'Enchanted Treasury',
@@ -2080,10 +2100,10 @@
                 todayEmpty: 'No classes or teaching today — enjoy a peaceful day!',
                 todayPrefix: 'You have',
                 todayStartWith: 'starting with',
-                modalStatusTitle: 'Update Magical Status',
-                labelIcon: 'Choose Symbol Icon',
-                labelStatusTitle: 'Status Title',
-                labelStatusNote: 'Short Note',
+                modalStatusTitle: 'Cast Work Status Update',
+                labelIcon: 'Choose Magical Symbol',
+                labelStatusTitle: 'Work Status Title',
+                labelStatusNote: 'Enchantment / Short Note',
                 btnCancel: 'Cancel',
                 btnSave: 'Save',
                 btnClose: 'Close',
@@ -2224,35 +2244,41 @@
         ];
 
         const statusPresets = {
-            coding: {
+            open: {
+                icon: '🪄',
+                title: { th: 'เปิดคัมภีร์รับภารกิจเต็มกำลัง!', en: 'Spellbook Open for New Quests!' },
+                note: { th: 'ประตูเวทเปิดกว้าง พร้อมร่ายคาถาเสกงานใหม่ ทักจองคิวได้เลย', en: 'The quest portal is wide open — ready to conjure your next project!' },
+                accept: 95,
+                work: 92,
+                deliver: 90
+            },
+            casting: {
+                icon: '🔮',
+                title: { th: 'กำลังร่ายเวทปั้นงานอย่างตั้งใจ', en: 'Channeling Magic into Active Quests' },
+                note: { th: 'กำลังเสกงานคิวปัจจุบันด้วยพลังเต็มเปี่ยม แต่ยังทักมาจองคิวล่วงหน้าได้นะ', en: 'Deeply crafting current commissions — pre-booking is still welcome!' },
+                accept: 65,
+                work: 98,
+                deliver: 80
+            },
+            deliver: {
                 icon: '✨',
-                title: { th: 'กำลังร่ายเวทมนตร์เขียนโค้ด', en: 'Casting Code Spells' },
-                note: { th: 'จิบชาสมุนไพรอุ่นๆ พร้อมสร้างสรรค์โปรเจกต์ใหม่', en: 'Sipping warm herbal tea while crafting a dream website' },
-                mana: 85,
-                insp: 92
-            },
-            study: {
-                icon: '📚',
-                title: { th: 'กำลังศึกษาตำราโบราณ', en: 'Studying Ancient Tomes' },
-                note: { th: 'เตรียมตัวสำหรับการเรียนและค้นคว้าความรู้', en: 'Preparing for classes and exploring new wisdom' },
-                mana: 70,
-                insp: 88
-            },
-            rest: {
-                icon: '🌿',
-                title: { th: 'พักผ่อนในป่าต้องมนต์', en: 'Resting in the Enchanted Woods' },
-                note: { th: 'ชาร์จพลังธรรมชาติ ฟังเสียงสายลมและใบไม้', en: 'Recharging with nature, listening to the breeze' },
-                mana: 100,
-                insp: 95
+                title: { th: 'ผนึกอักขระสมบูรณ์ พร้อมส่งมอบงาน!', en: 'Enchantment Complete — Ready to Deliver!' },
+                note: { th: 'ตรวจความวิบวับขั้นสุดท้ายและเตรียมส่งมอบคัมภีร์งานให้ลูกค้าแล้ว', en: 'Polishing final sparkles and preparing deliveries for clients.' },
+                accept: 80,
+                work: 90,
+                deliver: 100
             }
         };
 
         const defaultData = {
             status: {
-                icon: '✨',
-                title: { th: 'กำลังร่ายเวทมนตร์เขียนโค้ด', en: 'Casting Code Spells' },
-                note: { th: 'จิบชาสมุนไพรอุ่นๆ พร้อมสร้างสรรค์เว็บไซต์ในฝัน', en: 'Sipping warm herbal tea while crafting a dream website' },
-                mana: 85,
+                icon: '🪄',
+                title: { th: 'เปิดคัมภีร์รับภารกิจเต็มกำลัง!', en: 'Spellbook Open for New Quests!' },
+                note: { th: 'ประตูเวทเปิดกว้าง พร้อมร่ายคาถาเสกงานใหม่ ทักจองคิวได้เลย', en: 'The quest portal is wide open — ready to conjure your next project!' },
+                accept: 95,
+                work: 92,
+                deliver: 90,
+                mana: 95,
                 insp: 92
             },
             projects: [
@@ -2685,13 +2711,19 @@
         // ==========================================
         function renderStatus() {
             const s = appData.status;
-            document.getElementById('current-status-icon').textContent = s.icon;
+            const acceptVal = typeof s.accept === 'number' ? s.accept : (typeof s.mana === 'number' ? s.mana : 95);
+            const workVal = typeof s.work === 'number' ? s.work : (typeof s.insp === 'number' ? s.insp : 92);
+            const deliverVal = typeof s.deliver === 'number' ? s.deliver : 90;
+
+            document.getElementById('current-status-icon').textContent = s.icon || '🪄';
             document.getElementById('current-status-title').textContent = loc(s.title);
             document.getElementById('current-status-note').textContent = `"${loc(s.note)}"`;
-            document.getElementById('mana-text').textContent = `${s.mana}%`;
-            document.getElementById('mana-bar').style.width = `${s.mana}%`;
-            document.getElementById('insp-text').textContent = `${s.insp}%`;
-            document.getElementById('insp-bar').style.width = `${s.insp}%`;
+            document.getElementById('accept-text').textContent = `${acceptVal}%`;
+            document.getElementById('accept-bar').style.width = `${acceptVal}%`;
+            document.getElementById('work-text').textContent = `${workVal}%`;
+            document.getElementById('work-bar').style.width = `${workVal}%`;
+            document.getElementById('deliver-text').textContent = `${deliverVal}%`;
+            document.getElementById('deliver-bar').style.width = `${deliverVal}%`;
             document.getElementById('status-updated-time').textContent = t('updatedJustNow');
         }
 
@@ -2703,8 +2735,11 @@
                 icon: p.icon,
                 title: { ...p.title },
                 note: { ...p.note },
-                mana: p.mana,
-                insp: p.insp,
+                accept: p.accept,
+                work: p.work,
+                deliver: p.deliver,
+                mana: p.accept,
+                insp: p.work,
                 updatedAt: Date.now()
             };
             try {
@@ -2718,29 +2753,39 @@
 
         function openCustomStatusModal() {
             if (!requireAdmin()) return;
-            document.getElementById('input-status-icon').value = appData.status.icon;
-            document.getElementById('input-status-title').value = loc(appData.status.title);
-            document.getElementById('input-status-note').value = loc(appData.status.note);
-            document.getElementById('input-status-mana').value = appData.status.mana;
-            document.getElementById('input-status-insp').value = appData.status.insp;
+            const s = appData.status;
+            const acceptVal = typeof s.accept === 'number' ? s.accept : (typeof s.mana === 'number' ? s.mana : 95);
+            const workVal = typeof s.work === 'number' ? s.work : (typeof s.insp === 'number' ? s.insp : 92);
+            const deliverVal = typeof s.deliver === 'number' ? s.deliver : 90;
+
+            document.getElementById('input-status-icon').value = s.icon || '🪄';
+            document.getElementById('input-status-title').value = loc(s.title);
+            document.getElementById('input-status-note').value = loc(s.note);
+            document.getElementById('input-status-accept').value = acceptVal;
+            document.getElementById('input-status-work').value = workVal;
+            document.getElementById('input-status-deliver').value = deliverVal;
             openModal('modal-status');
         }
 
         async function saveCustomStatus() {
             if (!requireAdmin()) return;
             const icon = document.getElementById('input-status-icon').value;
-            const title = document.getElementById('input-status-title').value.trim() || loc(statusPresets.coding.title);
-            const note = document.getElementById('input-status-note').value.trim() || loc(statusPresets.coding.note);
-            const mana = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-mana').value) || 80));
-            const insp = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-insp').value) || 85));
+            const title = document.getElementById('input-status-title').value.trim() || loc(statusPresets.open.title);
+            const note = document.getElementById('input-status-note').value.trim() || loc(statusPresets.open.note);
+            const accept = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-accept').value) || 0));
+            const work = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-work').value) || 0));
+            const deliver = Math.min(100, Math.max(0, parseInt(document.getElementById('input-status-deliver').value) || 0));
 
             try {
                 await setDoc(doc(db, 'portfolio', 'status'), {
                     icon,
                     title,
                     note,
-                    mana,
-                    insp,
+                    accept,
+                    work,
+                    deliver,
+                    mana: accept,
+                    insp: work,
                     updatedAt: Date.now()
                 });
                 closeModal('modal-status');
